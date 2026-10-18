@@ -269,7 +269,7 @@ function note(slide, value, y = 610) {
   ];
   table(s, { x: M, y: 215, w: CW, rows: 4, values: rows, rowH: 64, size: 17 });
   text(s, { x: M, y: 480, w: CW, h: 100, value: "AUROC stays at 0.877 and 0.866, but the default threshold places unseen fakes below 0.5. Ranking survives; confidence does not.", size: 21, bold: true, color: ACCENT, leading: 1.35 });
-  note(s, "Recalibrate on the target distribution, or choose a threshold for a fixed false-positive rate.");
+  text(s, { x: M, y: 548, w: CW, h: 50, value: "A 30% target calibration set with isotonic regression restores ECE to 0.02-0.03 and accuracy to 0.83-0.84.", size: 17, bold: true, color: GREEN });
 }
 
 // ---------------------------------------------------------------- slide 13

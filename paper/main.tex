@@ -483,6 +483,16 @@ does not transfer: the model systematically places unseen fakes below $0.5$. A
 deployment therefore needs recalibration on the target distribution, or a threshold
 chosen for a fixed false-positive rate, before the confidence output can be used.
 
+A small target calibration set fixes this. Reserving 30\% of each target's data for
+calibration and evaluating on the rest, isotonic regression reduces ECE from
+$0.500$ to $0.024$ on ADM and from $0.543$ to $0.028$ on GLIDE. Accuracy at the
+recalibrated threshold rises from $0.483$ to $0.841$ and from $0.438$ to $0.827$,
+while AUROC is unchanged at $0.889$ and $0.866$ (a monotone transform cannot change
+ranking). Temperature scaling helps less (ECE $0.317$ and $0.308$) because the
+failure is a large bias, not only overconfidence. The practical recipe is therefore:
+treat AUROC as the transferable quantity, and recalibrate confidence on a small
+sample from the deployment generator.
+
 \section{Discussion}
 \textbf{What generalises.} A frozen CLIP representation carries transferable
 evidence. On matched-size ProGAN data it reaches $0.962$ in-distribution and

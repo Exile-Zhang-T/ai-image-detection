@@ -7,7 +7,7 @@ const SKILL_DIR = "/Users/zhangjintong/.codex/plugins/cache/openai-primary-runti
 const workspaceDir = "/Users/zhangjintong/HKUST/ai-image-detection";
 const buildDir = path.join(workspaceDir, "presentation/build");
 const candidatePath = path.join(buildDir, "deck_candidate.pptx");
-const FINAL_PPTX = path.join(workspaceDir, "presentation/out/CV_AI_Image_Detection_Talk_v2.pptx");
+const FINAL_PPTX = path.join(workspaceDir, "presentation/out/CV_AI_Image_Detection_Talk_v3.pptx");
 
 const { finalizePresentation } = await import(pathToFileURL(
   path.join(SKILL_DIR, "container_tools/artifact_tool_utils.mjs"),
@@ -40,7 +40,7 @@ const result = await finalizePresentation({
   ],
   fontPolicy: { basis: "design", families: ["Arial", "Aptos"] },
   verifyArtifactToolImport: true,
-  receiptPath: path.join(stagingDir, "CV_AI_Image_Detection_Talk_v2.validation.json"),
+  receiptPath: path.join(stagingDir, "CV_AI_Image_Detection_Talk_v3.validation.json"),
 });
 
 console.log(JSON.stringify(result, null, 2));
