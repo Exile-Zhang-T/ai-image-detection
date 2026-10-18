@@ -16,6 +16,7 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticD
 from sklearn.metrics import roc_auc_score
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -57,6 +58,9 @@ def main() -> int:
     ap.add_argument("--cache", default=os.path.join(ROOT, "experiments", "features_clip_layers_fine.npz"))
     ap.add_argument("--key", default="l10")
     ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--pca-dims", type=int, default=0)
+    ap.add_argument("--whiten-pca", action="store_true", help="standardise PCA outputs")
+    ap.add_argument("--no-pre-standardize", action="store_true", help="fit PCA on raw features")
     args = ap.parse_args()
 
     z = np.load(args.cache)
@@ -71,17 +75,31 @@ def main() -> int:
         gtr, gte = gi[: n["biggan"] // 2], gi[int(n["biggan"] * 0.65):]
         Xtr = np.concatenate([z["real_" + k][rtr], z["biggan_" + k][gtr]])
         ytr = np.r_[np.zeros(len(rtr)), np.ones(len(gtr))]
-        sc = StandardScaler().fit(Xtr)
-        A = sc.transform(Xtr)
-        real_te = sc.transform(z["real_" + k][rte])
+        sc = None if args.no_pre_standardize else StandardScaler().fit(Xtr)
+        A = Xtr if sc is None else sc.transform(Xtr)
+        pca = None
+        sc2 = None
+        if args.pca_dims:
+            pca = PCA(n_components=min(args.pca_dims, A.shape[1]), random_state=0).fit(A)
+            A = pca.transform(A)
+            if args.whiten_pca:
+                sc2 = StandardScaler().fit(A)
+                A = sc2.transform(A)
+
+        def T(X):
+            Z = X if sc is None else sc.transform(X)
+            Z = pca.transform(Z) if pca is not None else Z
+            return sc2.transform(Z) if sc2 is not None else Z
+
+        real_te = T(z["real_" + k][rte])
 
         for name, make in RULES.items():
             clf = make().fit(A, ytr)
-            seen_X = np.concatenate([real_te, sc.transform(z["biggan_" + k][gte])])
+            seen_X = np.concatenate([real_te, T(z["biggan_" + k][gte])])
             seen_y = np.r_[np.zeros(len(rte)), np.ones(len(gte))]
             res[name]["seen"].append(roc_auc_score(seen_y, scores(clf, seen_X)))
             for u in ["adm", "glide"]:
-                Xu = np.concatenate([real_te, sc.transform(z[u + "_" + k])])
+                Xu = np.concatenate([real_te, T(z[u + "_" + k])])
                 yu = np.r_[np.zeros(len(rte)), np.ones(n[u])]
                 res[name][u].append(roc_auc_score(yu, scores(clf, Xu)))
         print("seed", seed, "done", flush=True)
