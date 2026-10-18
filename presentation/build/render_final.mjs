@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { FileBlob, PresentationFile } from "@oai/artifact-tool";
 
-const finalPath = "/Users/zhangjintong/HKUST/ai-image-detection/presentation/out/CV_AI_Image_Detection_Talk.pptx";
+const finalPath = "/Users/zhangjintong/HKUST/ai-image-detection/presentation/out/CV_AI_Image_Detection_Talk_v2.pptx";
 const outDir = "/Users/zhangjintong/HKUST/ai-image-detection/presentation/build/final_renders";
 await fs.mkdir(outDir, { recursive: true });
 

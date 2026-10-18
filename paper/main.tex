@@ -470,6 +470,19 @@ slightly improve ADM. This is a positive result that survived the degradation
 controls, and it contrasts with the fragility of purely spectral detectors, whose
 cues are defined on the native pixel grid.
 
+\subsection{Calibration}
+AUROC measures ranking, not usable confidence. The fused detector is well
+calibrated in-distribution: expected calibration error (ECE) $0.004$ and accuracy
+$0.991$ at the default $0.5$ threshold. Under generator shift it is not. ADM has
+ECE $0.510$ and accuracy $0.473$ at the same threshold, with mean predicted
+confidence $0.230$. GLIDE has ECE $0.540$, accuracy $0.440$ and mean confidence
+$0.200$.
+
+The ranking remains useful (AUROC $0.877$ and $0.866$), but the default threshold
+does not transfer: the model systematically places unseen fakes below $0.5$. A
+deployment therefore needs recalibration on the target distribution, or a threshold
+chosen for a fixed false-positive rate, before the confidence output can be used.
+
 \section{Discussion}
 \textbf{What generalises.} A frozen CLIP representation carries transferable
 evidence. On matched-size ProGAN data it reaches $0.962$ in-distribution and

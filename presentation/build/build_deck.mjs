@@ -259,7 +259,22 @@ function note(slide, value, y = 610) {
 
 // ---------------------------------------------------------------- slide 12
 {
-  const s = slideBase(12, "Takeaway");
+  const s = slideBase(12, "Calibration");
+  title(s, "Confidence does not transfer with the threshold");
+  const rows = [
+    ["", "Seen", "ADM", "GLIDE"],
+    ["Expected calibration error", "0.004", "0.510", "0.540"],
+    ["Accuracy at threshold 0.5", "0.991", "0.473", "0.440"],
+    ["Mean predicted confidence", "0.572", "0.230", "0.200"],
+  ];
+  table(s, { x: M, y: 215, w: CW, rows: 4, values: rows, rowH: 64, size: 17 });
+  text(s, { x: M, y: 480, w: CW, h: 100, value: "AUROC stays at 0.877 and 0.866, but the default threshold places unseen fakes below 0.5. Ranking survives; confidence does not.", size: 21, bold: true, color: ACCENT, leading: 1.35 });
+  note(s, "Recalibrate on the target distribution, or choose a threshold for a fixed false-positive rate.");
+}
+
+// ---------------------------------------------------------------- slide 13
+{
+  const s = slideBase(13, "Takeaway");
   title(s, "Ask what the benchmark measures, and on how many independent samples");
   const items = [
     ["1", "Benchmark construction can dominate the result.", "Container, resolution, resampling and real-domain pairing each changed AUROC by more than a typical model gain."],

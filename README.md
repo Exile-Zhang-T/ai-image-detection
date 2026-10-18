@@ -17,7 +17,7 @@ unstable unless shard-level uncertainty is reported.
 | Item | File |
 |---|---|
 | 6-page CVPR-style report | [`paper/main.pdf`](paper/main.pdf) |
-| 12-slide presentation | [`presentation/out/CV_AI_Image_Detection_Talk.pptx`](presentation/out/CV_AI_Image_Detection_Talk.pptx) |
+| 13-slide presentation | [`presentation/out/CV_AI_Image_Detection_Talk_v2.pptx`](presentation/out/CV_AI_Image_Detection_Talk_v2.pptx) |
 | Experiment log | [`docs/results-2026-10-18.md`](docs/results-2026-10-18.md) |
 | Verification record | [`docs/verification.md`](docs/verification.md) |
 | Theory notes | [`docs/theory.md`](docs/theory.md) |
@@ -33,6 +33,7 @@ unstable unless shard-level uncertainty is reported.
 | Resampling kernel (bilinear vs Lanczos) | ADM 0.657 → 0.855 |
 | Per-generator real-domain pairing | CLIP 0.913 within generator → 0.407 leave-one-out |
 | Data-shard variance | ±0.07, versus ±0.01 seed variance |
+| Calibration | ECE 0.004 in-distribution, 0.51-0.54 under shift |
 
 ### Final detector
 
