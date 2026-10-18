@@ -39,10 +39,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default=os.path.join(ROOT, "experiments", "features_canon128_v2.npz"))
     ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--keys", default="global,patch_mean,patch_std,spectral")
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "multiseed.json"))
     args = ap.parse_args()
 
     z = np.load(args.cache)
+    global KEYS
+    KEYS = [k.strip() for k in args.keys.split(",") if k.strip()]
     results = {k: {"seen": [], "adm": [], "glide": []} for k in KEYS}
 
     for seed in range(args.seeds):

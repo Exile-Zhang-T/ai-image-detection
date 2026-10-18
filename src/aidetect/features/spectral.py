@@ -57,3 +57,33 @@ def spectral_features(image: Image.Image, size: int = 256, nbins: int = 64) -> n
         float(peak.std()),
     ])
     return np.concatenate([prof, stats, peak_stats])
+
+
+def spectral_shape_features(image: Image.Image, size: int = 128, nbins: int = 64) -> np.ndarray:
+    """Scale-invariant spectral shape.
+
+    The raw radial profile is dominated by total image energy (contrast), so two
+    different generators can appear collinear even when their spectral *shapes*
+    differ. Dividing by the total energy and centring the log-profile removes
+    that shared scale.
+    """
+    from scipy.ndimage import median_filter
+
+    gray = _gray(image.resize((size, size), Image.LANCZOS))
+    gray = gray - gray.mean()
+    wy = np.hanning(size)[:, None]
+    wx = np.hanning(size)[None, :]
+    spec = np.abs(np.fft.fftshift(np.fft.fft2(gray * wy * wx)))
+    prof = radial_profile(np.log1p(spec), nbins)
+    prof = prof / (prof.sum() + 1e-12)
+    logp = np.log(prof + 1e-12)
+    shape = logp - logp.mean()
+
+    freqs = np.linspace(0, 1.0, nbins)
+    m = (freqs >= 0.10) & (freqs <= 0.90)
+    slope = float(np.polyfit(np.log(freqs[m]), logp[m], 1)[0])
+    high = float(prof[freqs >= 0.5].sum())
+    mid = float(prof[(freqs >= 0.2) & (freqs < 0.5)].sum())
+    base = median_filter(logp, size=9, mode="nearest")
+    peak = float(np.max(logp - base))
+    return np.concatenate([shape, np.array([slope, high, mid, peak])])
