@@ -38,14 +38,15 @@ SOURCES = {
 }
 
 
-def canonicalize(im, size: int, quality: int):
+def canonicalize(im, size: int, quality: int, resample: str = "bilinear"):
     """Put every image through the same container and resolution.
 
     The raw GenImage mirror is strongly confounded: real images are JPEG at
     ~500x377 while synthetic images are PNG at 128 or 256. Without this step a
     classifier can separate the classes from the container format alone.
     """
-    im = im.convert("RGB").resize((size, size), Image.BILINEAR)
+    kernels = {"bilinear": Image.BILINEAR, "lanczos": Image.LANCZOS, "bicubic": Image.BICUBIC}
+    im = im.convert("RGB").resize((size, size), kernels.get(resample, Image.BILINEAR))
     buf = io.BytesIO()
     im.save(buf, format="JPEG", quality=quality)
     buf.seek(0)
@@ -53,21 +54,22 @@ def canonicalize(im, size: int, quality: int):
 
 
 def extract(source: str, limit: int, batch_size: int, clip: CLIPFeatureExtractor,
-            canonical_size: int | None, jpeg_quality: int):
+            canonical_size: int | None, jpeg_quality: int, resample: str):
     folder, fname, label = SOURCES[source]
     path = os.path.join(DATA, folder, fname)
     if not os.path.exists(path):
         raise FileNotFoundError(path)
 
-    g, pm, ps, sp, ys = [], [], [], [], []
+    g, pm, ps, sp, ys, cids = [], [], [], [], [], []
     buf, n = [], 0
     for sample in iter_parquet(path, source=source, label=label, limit=limit):
         im = sample.image.convert("RGB")
         if canonical_size:
-            im = canonicalize(im, canonical_size, jpeg_quality)
+            im = canonicalize(im, canonical_size, jpeg_quality, resample)
         sp.append(spectral_features(im, size=canonical_size or 256))
         buf.append(im)
         ys.append(label)
+        cids.append(sample.class_id if sample.class_id is not None else -1)
         n += 1
         if len(buf) >= batch_size:
             feats = clip.extract(buf, batch_size=batch_size)
@@ -84,6 +86,7 @@ def extract(source: str, limit: int, batch_size: int, clip: CLIPFeatureExtractor
         "patch_std": np.concatenate(ps, 0),
         "spectral": np.asarray(sp),
         "y": np.asarray(ys),
+        "class_id": np.asarray(cids),
     }
 
 
@@ -115,6 +118,7 @@ def main() -> int:
     ap.add_argument("--canonical-size", type=int, default=128,
                     help="resize+JPEG-reencode every image; 0 disables")
     ap.add_argument("--jpeg-quality", type=int, default=90)
+    ap.add_argument("--resample", default="bilinear", choices=["bilinear", "lanczos", "bicubic"])
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "pilot_results.json"))
     ap.add_argument("--cache", default=os.path.join(ROOT, "experiments", "pilot_features.npz"))
     args = ap.parse_args()
@@ -132,7 +136,7 @@ def main() -> int:
     ]:
         print(f"[extract] {name} (limit={lim})")
         feats[name] = extract(name, lim, args.batch_size, clip,
-                              canonical_size, args.jpeg_quality)
+                              canonical_size, args.jpeg_quality, args.resample)
 
     # deterministic split of the *seen* training material
     rng = np.random.RandomState(0)
