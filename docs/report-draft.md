@@ -361,6 +361,41 @@ cannot recover the full 0.938, because the remaining direction was never supervi
 almost entirely orthogonal to the training generator; GLIDE's is roughly half shared.
 The dashed line is the oracle AUROC with the target's own direction.
 
+### 5.8 A transfer curve across five generators
+
+We repeated the decomposition for five unseen generators (layer 10):
+
+| target | n | cos(BigGAN) | orthogonal | shared direction | residual | oracle | trained probe |
+|---|---|---|---|---|---|---|---|
+| ADM | 3000 | 0.215 | 0.954 | 0.678 | 0.938 | 0.945 | 0.851 |
+| GLIDE | 3000 | 0.685 | 0.530 | 0.877 | 0.937 | 0.940 | 0.937 |
+| VQDM | 3000 | 0.724 | 0.475 | 0.800 | 0.828 | 0.868 | 0.806 |
+| MidJourney | 403 | 0.335 | 0.887 | 0.741 | 0.962 | 0.948 | 0.536 |
+| Wukong | 1032 | 0.041 | 0.998 | 0.582 | 0.992 | 0.992 | 0.466 |
+
+Across the five targets, the orthogonal fraction predicts the shared-direction AUROC
+with Spearman **-0.90** (p = 0.037) and the residual AUROC with **+0.90** (p = 0.037).
+The relationship with the trained probe is much weaker (Spearman -0.50, p = 0.39).
+
+Two observations matter:
+
+1. **The geometry predicts accessibility, not the final detector.** How much of a
+   target's signal can be reached from the training direction follows cleanly from the
+   decomposition.
+2. **The trained probe introduces its own variance.** On MidJourney and Wukong it is
+   *worse* than the simple shared direction (0.536 vs 0.741; 0.466 vs 0.582), and on
+   Wukong it falls below chance. A learned boundary can become too specialised.
+
+![Transfer curve](figures/fig6_transfer_curve.png)
+
+**Figure 6.** Orthogonal fraction versus transfer for five unseen generators. Blue
+circles: the BigGAN mean-shift direction; red squares: the trained probe. The monotone
+trend is clear for the direction and much noisier for the probe.
+
+Caveats: five points only, and the MidJourney shard contains 403 images. The correlations
+are suggestive rather than conclusive, and are reported with Spearman rather than
+Pearson because the relationship need not be linear.
+
 ---
 
 ## 6. Discussion

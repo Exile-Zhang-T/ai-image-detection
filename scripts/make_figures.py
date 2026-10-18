@@ -123,6 +123,23 @@ def main() -> int:
     fig.savefig(os.path.join(OUT, "fig5_shift_decomposition.png"), bbox_inches="tight")
     plt.close(fig)
 
+    # Fig 6: orthogonal fraction vs transfer, five generators
+    T = d["transfer_curve"]
+    fig, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.scatter(T["orth"], T["shared"], color=C["seen"], s=28,
+               label="BigGAN-shared direction")
+    ax.scatter(T["orth"], T["probe"], color=C["adm"], s=28, marker="s",
+               label="trained probe")
+    for name, x, y in zip(T["targets"], T["orth"], T["shared"]):
+        ax.annotate(name, (x, y), textcoords="offset points", xytext=(4, 4), fontsize=7)
+    ax.set_xlabel("orthogonal fraction of target shift")
+    ax.set_ylabel("AUROC on unseen generator")
+    ax.set_title("Accessibility drops as evidence turns orthogonal", fontsize=10)
+    ax.set_ylim(0.4, 1.0)
+    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    fig.savefig(os.path.join(OUT, "fig6_transfer_curve.png"), bbox_inches="tight")
+    plt.close(fig)
+
     print("wrote figures to", OUT)
     return 0
 
