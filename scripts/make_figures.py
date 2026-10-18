@@ -86,7 +86,7 @@ def main() -> int:
         ax.plot(P["dims"], P[key], marker="o", ms=4, lw=1.6, color=C[key], label=label)
     ax.set_xscale("log", base=2)
     ax.set_xticks(P["dims"], [str(x) for x in P["dims"]])
-    style(ax, "PCA does not help with more data", "retained principal components", "AUROC")
+    style(ax, "PCA gains depend on the retained dimension", "retained principal components", "AUROC")
     ax.legend(frameon=False, fontsize=8, loc="lower center",
               bbox_to_anchor=(0.5, -0.42), ncol=3)
     fig.savefig(os.path.join(OUT, "fig3_pca_sweep.png"), bbox_inches="tight")
@@ -110,16 +110,17 @@ def main() -> int:
     # Fig 5: replication across shards
     R = d["replication"]
     x = np.arange(2)
-    w = 0.26
-    fig, ax = plt.subplots(figsize=(4.8, 3.0))
-    shades = ["#B8CBE3", "#6E93C4", "#244E86"]
+    nbar = len(R["data"])
+    w = 0.8 / nbar
+    fig, ax = plt.subplots(figsize=(5.2, 3.0))
+    shades = ["#D3DFEE", "#93B1D6", "#5A84BC", "#1F4E8C"]
     for i, name in enumerate(R["data"]):
         vals = [R["adm"][i], R["glide"][i]]
-        ax.bar(x + (i - 1) * w, vals, w, label=name, color=shades[i])
+        ax.bar(x + (i - (nbar - 1) / 2) * w, vals, w, label=name, color=shades[i % len(shades)])
     ax.set_xticks(x, ["ADM", "GLIDE"])
     ax.set_ylim(0.7, 1.0)
     style(ax, "Transfer does not replicate across data shards", "", "AUROC")
-    ax.legend(frameon=False, fontsize=8, ncol=3, loc="lower center",
+    ax.legend(frameon=False, fontsize=7, ncol=4, loc="lower center",
               bbox_to_anchor=(0.5, -0.28))
     fig.savefig(os.path.join(OUT, "fig5_replication.png"), bbox_inches="tight")
     plt.close(fig)

@@ -70,11 +70,11 @@ def main() -> int:
             return A[src + "_l10"][idx]
         if system == "concat" or system == "fused_pca64":
             return np.c_[A[src + "_l10"][idx], B[src + "_dino_patch_std"][idx]]
-        if system in ("pca64", "pca64_raw"):
+        if system in ("pca64", "pca64_raw", "pca256_raw"):
             return A[src + "_l10"][idx]
 
     comparisons = [("clip", "concat"), ("clip", "pca64"), ("clip", "pca64_raw"),
-                   ("clip", "fused_pca64")]
+                   ("clip", "pca256_raw")]
     print(f"{'comparison':22s} {'target':7s} {'dAUROC':>8s} {'95% CI':>20s} {'p(<=0)':>8s}")
     for base, new in comparisons:
         for target in ["adm", "glide"]:
@@ -94,10 +94,13 @@ def main() -> int:
 
                 Xtr_a, Xte_a = build(base)
                 Xtr_b, Xte_b = build(new)
-                kw_a = {"pca_dims": 64, "pre_standardize": base != "pca64_raw"} if base in ("pca64", "pca64_raw") else {}
-                kw_b = ({"pca_dims": 64, "blocks": new == "fused_pca64",
-                         "pre_standardize": new != "pca64_raw"}
-                        if new in ("pca64", "pca64_raw", "fused_pca64") else {})
+                kw_a = ({"pca_dims": 256 if base == "pca256_raw" else 64,
+                         "pre_standardize": base == "pca64"}
+                        if base in ("pca64", "pca64_raw", "pca256_raw") else {})
+                kw_b = ({"pca_dims": 256 if new == "pca256_raw" else 64,
+                         "blocks": new == "fused_pca64",
+                         "pre_standardize": new == "pca64"}
+                        if new in ("pca64", "pca64_raw", "pca256_raw", "fused_pca64") else {})
                 s1 = fit_scores(Xtr_a, ytr, Xte_a, **kw_a)
                 s2 = fit_scores(Xtr_b, ytr, Xte_b, **kw_b)
                 acc.append(paired(yte, s1, s2, n_boot=600, seed=seed))

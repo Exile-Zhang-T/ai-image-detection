@@ -34,12 +34,12 @@ different real-image domain. After controlling them, a frozen CLIP representatio
 is the strongest single detector: on matched-size ProGAN data it reaches $0.924$
 AUROC on object classes it has never seen, while 40 global image statistics and
 scale-invariant spectral shape are at chance. Concatenating DINOv2 patch
-statistics gives a small but replicated gain on both unseen generators
-($+0.017$ and $+0.013$ AUROC). We then replicate the full pipeline
+statistics gives a replicated gain on both unseen generators
+($+0.026$ and $+0.013$ AUROC). We then replicate the full pipeline
 on a second data shard and find that our fine-grained conclusions do not survive:
 which layer is best, how many principal components to retain, and which unseen
 generator is easier all change, and mean-shift directions estimated from a few
-thousand images are poorly determined. Shard-to-shard variation is 4--12 times
+thousand images are poorly determined. Shard-to-shard variation is 7--10 times
 larger than seed-to-seed variation. We argue that cross-generator benchmarks must
 report shard-level uncertainty, not only random-seed uncertainty.
 \end{abstract}
@@ -207,7 +207,8 @@ overstates practical performance by 12--16 points.
 \begin{table}[t]
 \centering
 \small
-\caption{AUROC on seen and unseen generators (5 seeds).}
+\caption{AUROC on seen and unseen generators, shard 0 only (5 seeds). Shard-level
+variation is reported in Table~\ref{tab:replication}.}
 \label{tab:main}
 \begin{tabular}{lccc}
 \toprule
@@ -240,14 +241,13 @@ GLIDE and layer 12 on ADM, but those orderings depend on which data shard is use
 \end{figure}
 
 \subsection{Dimensionality}
-PCA on shard 0 peaks at 64 components and a paired bootstrap
-gives $+0.022$ on ADM ($p=0.037$). On the combined data the optimum moves to
-128--256: ADM is $0.851$ at 256 components, $0.822$ at 64 and $0.830$ with the full
-feature (Fig.~\ref{fig:pca}). A paired bootstrap on the combined data shows that PCA does not help:
-ADM changes by $-0.049$ at 64 components and $-0.018$ with the raw-then-whiten
-ordering, both significant. The shard-0 gain was a sample-size artefact: with more
-training data the unprojected feature is better. Standardising before PCA changes
-the basis and does not recover the gain.
+PCA on shard 0 appears to help ($+0.022$ on ADM). The effect is entirely
+dimension-dependent. On the three-shard data (Fig.~\ref{fig:pca}), 64 components
+cost $0.03$--$0.05$ AUROC, while 256 components give $+0.016$ on both unseen
+generators (paired bootstrap $p<0.001$). The optimal dimension scales with the
+sample size, so a fixed ``64 components'' is not a property of the representation.
+In the final system we do not use PCA: applied to the fused feature it reduces ADM
+from $0.877$ to $0.858$.
 
 \begin{figure}[t]
 \centering
@@ -265,13 +265,13 @@ with a shared covariance. The earlier gap was covariance-estimation noise, not a
 property of the generative objective.
 
 \subsection{Fusion}
-On the combined data CLIP reaches $0.835$ ADM and $0.832$ GLIDE, while the
-concatenation with DINOv2 patch std reaches $0.850$ and $0.846$
-(Fig.~\ref{fig:fusion}). Paired bootstrap: $+0.017$ ADM
-(95\% CI $[0.012,0.022]$, $p<0.001$) and $+0.013$ GLIDE
-(CI $[0.008,0.019]$, $p=0.001$). This is the one learned component that replicates
-across shards and on both unseen generators. Adding PCA on top does not help on the
-combined data ($-0.018$ ADM), so the block-PCA variant is not recommended.
+On the three-shard combined data CLIP reaches $0.850$ ADM and $0.851$ GLIDE, while
+the concatenation with DINOv2 patch std reaches $0.877$ and $0.866$
+(Fig.~\ref{fig:fusion}). Paired bootstrap: $+0.026$ ADM
+(95\% CI $[0.022,0.030]$, $p<0.001$) and $+0.013$ GLIDE
+(CI $[0.009,0.017]$, $p=0.002$). This is the one learned component that replicates
+across shards and on both unseen generators. Adding PCA on top does not help
+($-0.021$ ADM, $-0.008$ GLIDE), so the block-PCA variant is not recommended.
 
 \begin{figure}[t]
 \centering
@@ -293,7 +293,7 @@ dimensions the mean-shift direction is simply not well determined.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig5_replication.png}
-\caption{Transfer on shard 0, shard 1 and the combined data. The ADM/GLIDE
+\caption{Transfer on shards 0, 1 and 2, and on the pooled data. The ADM/GLIDE
 contrast does not replicate.}
 \label{fig:replication}
 \end{figure}
@@ -424,8 +424,10 @@ repeated the entire pipeline. This changes the data, not only the random seed.
 \begin{table}[t]
 \centering
 \small
-\caption{Transfer on two independent data shards. Seed-to-seed std is 0.01--0.02;
-shard differences reach 0.12.}
+\caption{Transfer on three independent data shards. Seed-to-seed std is
+0.01--0.02; shard-to-shard std is $0.068$--$0.077$. The pooled row trains and
+tests on all nine thousand real images and all nine thousand images per unseen
+generator.}
 \label{tab:replication}
 \begin{tabular}{lccc}
 \toprule
@@ -433,15 +435,17 @@ Data & Seen BigGAN & ADM & GLIDE \\
 \midrule
 Shard 0 & 0.999 & 0.857 & 0.939 \\
 Shard 1 & 0.999 & 0.819 & 0.816 \\
-Combined & 0.999 & 0.835 & 0.832 \\
+Shard 2 & 0.999 & 0.678 & 0.781 \\
+Mean $\pm$ std & 0.999 & $0.784\pm0.077$ & $0.845\pm0.068$ \\
+Pooled (3 shards) & 0.999 & 0.850 & 0.851 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The ADM/GLIDE contrast does not replicate. On shard 0 GLIDE looked much easier
-than ADM; on shard 1 it is slightly harder; on the combined data they are
-indistinguishable (Table~\ref{tab:replication}). Shard variation is 4--12 times
-larger than the seed variation reported in Table~\ref{tab:main}. The layer ranking
+than ADM; on shard 1 it is slightly harder; on shard 2 ADM is substantially harder
+(Table~\ref{tab:replication}). The per-shard standard deviation is $0.077$ (ADM) and
+$0.068$ (GLIDE), 7--10 times the seed-level standard deviation. The layer ranking
 and the optimal PCA dimension change as well (Sections 5.4 and 5.5). The benchmark
 audits and the matched-size control are unaffected, because they do not depend on
 this estimate.
