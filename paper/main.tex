@@ -1,0 +1,433 @@
+% CVPR 2026 style report for MAIE5421 / ARIN5201
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{cvpr}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\title{What Are We Measuring?\\A Controlled Study of AI-Generated Image Detection under Generator Shift}
+
+\author{Jiacheng Bao \quad Jinzhang Li \quad Bingkun Zhang \quad Jintong Zhang \quad Yiran Zong\\
+Hong Kong University of Science and Technology\\
+MAIE5421 / ARIN5201 --- Computer Vision, Fall 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Detectors for AI-generated images are commonly evaluated on benchmarks that pair
+real images with outputs from several generators, and conclusions about
+generalisation to unseen generators are drawn from differences between those
+pairs. We show that, on two widely used benchmarks, the measured generalisation is
+dominated by properties of the benchmark rather than by generative artefacts.
+Three confounds are quantified: file container and native resolution, the
+resampling kernel used in preprocessing, and the pairing of each generator with a
+different real-image domain. After controlling them, we find that a frozen CLIP
+representation taken from an intermediate layer, reduced to 64 whitened principal
+components, is the strongest single detector. The reduction gives a $+0.022$ AUROC
+gain on the hardest unseen generator (paired bootstrap $p=0.037$); concatenating
+DINOv2 patch statistics adds $0.034$ ($p<0.001$), reaching $0.896$. Trivial global
+image statistics and scale-invariant spectral shape, which appear informative on
+the raw GenImage mirror, fall to chance on a matched-size benchmark. A geometric
+analysis explains the remaining transfer gap: $95.4\%$ of ADM's mean-shift energy
+is orthogonal to the direction learned from BigGAN, and that orthogonal fraction
+predicts accessibility with Spearman $-0.90$.
+\end{abstract}
+
+\section{Introduction}
+
+A detector that reports 99\% accuracy on synthetic images from a generator it has
+seen is of limited practical value. The interesting question is what happens on
+the next generator. Benchmarks such as GenImage~\cite{zhu2023genimage} and
+CNNDetection~\cite{wang2020cnn} are built to answer that question, and a large
+literature reports cross-generator accuracy on them.
+
+This paper starts from a different premise: before comparing detectors, establish
+what the benchmark itself contributes. We ran a sequence of controls, each of
+which changed the measured result by an amount comparable to, or larger than, the
+improvements reported in the literature:
+
+\begin{enumerate}
+\item On the GenImage mirror, real images are JPEG at roughly $500\times377$, while
+synthetic images are PNG at 128 or 256. Container format and resolution alone
+separate the classes.
+\item After equalising format and size, the resampling kernel remains a confound.
+Switching from bilinear to antialiased Lanczos changes unseen-generator AUROC by
+up to 20 points.
+\item In the CNNDetection cross-model set, each generator is paired with a
+different real domain. Leave-one-generator-out therefore shifts the real
+distribution as well.
+\end{enumerate}
+
+Once these are controlled, a simpler picture emerges. A frozen CLIP feature from
+layer 10 is the strongest single representation; a matched-size ProGAN control
+shows that it generalises to object classes it has never seen ($0.924$ AUROC)
+while trivial statistics and spectral shape are at chance; and the transferable
+signal occupies roughly 64 dimensions.
+
+Our contributions are: (i) a quantified audit of three benchmark confounds that
+can reverse conclusions; (ii) a matched-size control isolating genuine detection
+ability; (iii) a layer-wise analysis showing that intermediate CLIP layers
+transfer better than the final embedding; (iv) a simple, conditioned pipeline that
+reaches $0.879$ ADM and $0.949$ GLIDE AUROC and $0.896$ with a DINOv2 branch; and
+(v) several negative results, including ineffective flip TTA and a policy of
+discarding the ``directions align therefore they transfer'' explanation.
+
+\section{Related Work}
+\textbf{Foundation-model detectors.} Recent work replaces handcrafted forensic
+features with frozen or lightly adapted visual encoders, including CLIP and
+DINOv3~\cite{ojha2023universal,oquab2024dinov2}. The 2026 literature increasingly
+asks what these features encode rather than proposing new heads, for example by
+probing CLIP representations directly, adapting DINOv3 with anchor regularisation,
+and testing whether vision-language models carry usable forensic evidence.
+\textbf{Artefact and spectral cues.} Upsampling traces and periodic spectral peaks
+remain the classical GAN signal, but recent work documents that they are
+generator-specific~\cite{tan2024upsampling,yan2025sanity,cheng2025cospy}.
+Related results report that camera-noise residuals can be redundant rather than
+complementary to semantic features, and that frequency cues are strongest on the
+generator used for training.
+\textbf{Benchmark bias.} Grommelt et al.~\cite{grommelt2024fake} document container
+and processing biases. We reproduce the effect on an individual mirror and extend
+it to resampling kernel and real-domain pairing.
+\textbf{Continual and open-set detection.} A parallel line studies detectors that
+must adapt as new generators appear, including continual learning, test-time
+curricula and post-hoc selective classification. Our risk discussion is motivated
+by the same deployment concern, although we do not propose a continual method.
+\textbf{What is missing.} Across these threads, cross-generator numbers are
+reported without a shared protocol for preprocessing, native resolution or the
+real-image distribution. The contribution of this paper is to make those
+conditions explicit and to measure their effect.
+
+\section{Benchmark Audits}
+
+\subsection{Container and resolution}
+Table~\ref{tab:audit} summarises 600 images per source from the GenImage mirror.
+Real images are JPEG and every synthetic source is PNG; resolution also splits by
+generator. On a raw pipeline CLIP reaches $1.000$ on seen BigGAN, $0.888$ on ADM
+and $0.999$ on GLIDE. After canonicalising to $128\times128$ with Lanczos it gives
+$0.995$, $0.855$ and $0.920$. The eight-point GLIDE gap is a container artefact;
+raw spectral features even become worse on ADM ($0.557$ vs.\ $0.694$ controlled).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Data audit on the GenImage mirror (600 images per source).}
+\label{tab:audit}
+\begin{tabular}{lcccc}
+\toprule
+Source & Size & Format & KB & Pixel std \\
+\midrule
+ImageNet val & $500\times377$ & JPEG & 129.3 & 0.188 \\
+BigGAN & $128\times128$ & PNG & 22.5 & 0.107 \\
+VQDM & $256\times256$ & PNG & 91.9 & 0.135 \\
+ADM & $256\times256$ & PNG & 138.7 & 0.208 \\
+GLIDE & $256\times256$ & PNG & 61.9 & 0.148 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Resampling kernel}
+Even after size equalisation, interpolation matters. With BigGAN native at 128 and
+ADM/GLIDE native at 256, bilinear downsampling creates scale-dependent aliasing
+that the detector learns as a shortcut. Figure~\ref{fig:grid} shows the full grid.
+The 128-bilinear cell is an outlier ($0.657$ ADM, $0.716$ GLIDE); with antialiasing
+the result is stable across 96--256.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_preprocessing_grid.png}
+\caption{CLIP global AUROC for every canonical size and resampling kernel. The
+128-bilinear cell is an artefact of BigGAN being native at 128 while ADM and GLIDE
+are downsampled.}
+\label{fig:grid}
+\end{figure*}
+
+\subsection{Real-domain pairing}
+The CNNDetection cross-model set gives 100 real and 100 fake images per generator
+at $256\times256$ PNG. The real images are not shared: BigGAN uses indoor scenes,
+GauGAN baseball fields, StarGAN portraits, StyleGAN cats and StyleGAN2 horses.
+Within a generator CLIP averages $0.913$; leaving each generator out gives
+$0.407$, and $0.191$ on StyleGAN, below chance. The fold tests a simultaneous
+domain shift, not generator shift alone.
+
+\section{Method}
+\textbf{Frozen features.} CLIP ViT-B/32~\cite{radford2021clip} and DINOv2-small are
+frozen. Images are canonicalised to $128\times128$ with Lanczos and re-encoded as
+JPEG quality 90. We retain the CLS token and patch-token mean and std.
+\textbf{Layer selection.} We extract layers 4, 6, 8--12 in one forward pass.
+\textbf{Conditioning.} PCA is fitted on raw training features, 64 components are
+retained, then whitened. This ordering matters.
+\textbf{Decision rule.} L2 logistic regression trained on real plus BigGAN; LDA,
+QDA, nearest centroid and k-NN are compared on the same representation.
+\textbf{Fusion.} CLIP and DINO blocks are standardised separately before
+concatenation because their scales differ.
+
+\textbf{Implementation details.} CLIP layer 10 produces a 512-dimensional CLS token
+and 768-dimensional patch tokens; DINOv2-small produces a 384-dimensional CLS token
+and patch statistics of the same width. The pilot uses 3,000 real images from one
+ImageNet validation shard (67 classes), 4,000 BigGAN images and 3,000 images per
+unseen generator. The matched-size control uses 8,000 ProGAN images (20 classes).
+Logistic regression uses $C=0.1$, balanced class weights and at most 3,000
+iterations. PCA is computed by SVD on the training split; whitening standardises
+the retained components using training statistics. Paired bootstrap uses 600--800
+resamples per seed and reports the mean over five seeds. Feature extraction runs on
+an Apple M4 Max with the PyTorch MPS backend; all features are cached to disk so
+that downstream comparisons reuse identical arrays. The full pipeline, verification
+suite and cached-feature scripts are available in the project repository.
+
+\section{Experiments}
+\subsection{Setup}
+Real images are ImageNet validation (one shard, 3,334 images, 67 classes);
+synthetic images are one GenImage shard each for BigGAN, VQDM, ADM and GLIDE.
+BigGAN is the seen generator and ADM/GLIDE are unseen. Splits are 50/15/35 over
+five seeds. AUROC is reported as mean $\pm$ std.
+
+\subsection{Validation controls}
+A 19-check suite passes. Decisive negative controls: shuffling labels over 20 runs
+gives AUROC $0.494$; splitting real images into arbitrary halves gives held-out
+AUROC $0.481$. Train/validation/test are disjoint for all seeds; CLIP is
+deterministic and batch-size invariant (max diff $9.5\times10^{-7}$); a synthetic
+sinusoid peak is recovered at $0.701$ of Nyquist against an expected $0.700$.
+
+\subsection{Main results}
+Table~\ref{tab:main} reports the main comparison. The seen-generator number
+overstates practical performance by 12--16 points.
+
+\begin{table}[t]
+\centering
+\small
+\caption{AUROC on seen and unseen generators (5 seeds).}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Features & BigGAN & ADM & GLIDE \\
+\midrule
+CLIP global & 0.995 & 0.833 & 0.928 \\
+CLIP patch mean & 0.987 & 0.740 & 0.846 \\
+CLIP patch std & 0.962 & 0.735 & 0.825 \\
+Spectral & 0.957 & 0.694 & 0.918 \\
+DINOv2 CLS & 0.995 & 0.733 & 0.847 \\
+DINOv2 patch std & 0.983 & 0.788 & 0.795 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Layer-wise transfer}
+Layers 10--11 form a plateau (Fig.~\ref{fig:layer}); using the final layer costs
+about $3.5$ points on ADM. Paired bootstrap: layer 10 beats layer 8 significantly
+on GLIDE ($+0.041$, CI $[0.032,0.049]$) but not on ADM ($+0.010$,
+CI $[-0.000,0.020]$); layer 10 beats layer 12 significantly on ADM
+($+0.033$, CI $[0.023,0.044]$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_layer_transfer.png}
+\caption{Transfer by CLIP layer; shaded region marks the 10--11 plateau.}
+\label{fig:layer}
+\end{figure}
+
+\subsection{Dimensionality}
+PCA on layer-10 features peaks at 64 components (Fig.~\ref{fig:pca}); paired
+bootstrap gives $+0.022$ on ADM (CI $[0.014,0.029]$, $p=0.037$) and no significant
+GLIDE change. Standardising before PCA removes the gain entirely ($p=0.62$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_pca_sweep.png}
+\caption{Retained components vs.\ AUROC. Transfer peaks at 64 while in-distribution
+accuracy keeps improving.}
+\label{fig:pca}
+\end{figure}
+
+\subsection{Decision rules}
+At 512 dimensions logistic regression beats LDA ($0.855$ vs.\ $0.826$ on ADM).
+After PCA-64 and whitening, LDA and nearest centroid converge to $0.879$ / $0.949$:
+after whitening, Euclidean distance to a centroid \emph{is} Mahalanobis distance
+with a shared covariance. The earlier gap was covariance-estimation noise, not a
+property of the generative objective.
+
+\subsection{Fusion}
+CLIP layer 10 plus DINOv2 patch std reaches $0.889$ ADM and $0.949$ GLIDE; with
+block standardisation and PCA-64 it reaches $0.896$ ADM but $0.932$ GLIDE
+(Fig.~\ref{fig:fusion}). Paired bootstrap: $+0.034$ ADM ($p<0.001$), not
+significant on GLIDE; the fused PCA gains $+0.039$ ADM ($p<0.001$) and loses
+$-0.007$ GLIDE ($p=0.008$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_fusion.png}
+\caption{Fusion of CLIP layer 10 with DINOv2 patch statistics.}
+\label{fig:fusion}
+\end{figure}
+
+\subsection{Why ADM is hard}
+ADM is not intrinsically hard: with an oracle direction its AUROC is $0.945$,
+essentially GLIDE's $0.940$. Decomposing each target's mean shift into a BigGAN
+component and an orthogonal residual (Fig.~\ref{fig:decomp}) shows that $95.4\%$
+of ADM's shift energy is orthogonal. The shared component reaches only $0.678$,
+while the residual reaches $0.938$. GLIDE has $53\%$ orthogonal and a shared
+component of $0.877$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_shift_decomposition.png}
+\caption{Decomposition of each target's mean-shift direction; dashed line is the
+oracle.}
+\label{fig:decomp}
+\end{figure}
+
+Across five unseen generators (ADM, GLIDE, VQDM, MidJourney, Wukong), the
+orthogonal fraction predicts shared-direction AUROC with Spearman $-0.90$
+($p=0.037$) and residual AUROC with $+0.90$; the trained probe is much noisier
+($-0.50$, $p=0.39$) and can underperform the simple direction
+(Fig.~\ref{fig:curve}). The geometry predicts accessibility, not the final
+detector.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_transfer_curve.png}
+\caption{Orthogonal fraction vs.\ transfer for five generators.}
+\label{fig:curve}
+\end{figure}
+
+\subsection{Content subspace}
+To ask how much of a generator's signature is aligned with image content, we span a
+subspace from class-mean deviations of real training images (67 ImageNet classes,
+at least 20 samples each), project it out of every feature, and re-train. The
+confounding index $\kappa_g$ is the fraction of the generator mean shift that lies
+inside that subspace.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Content-subspace projection on the projected CLIP embedding, rank 40.
+$\kappa$ is the fraction of the shift inside the content subspace. Arrows give
+AUROC before and after projection.}
+\label{tab:content}
+\begin{tabular}{lccccc}
+\toprule
+Features & $\kappa_{\text{BG}}$ & $\kappa_{\text{ADM}}$ & $\kappa_{\text{GL}}$ & ADM & GLIDE \\
+\midrule
+CLIP global & .871 & .726 & .879 & .857$\to$.819 & .920$\to$.894 \\
+Patch mean & .932 & .791 & .922 & .726$\to$.678 & .860$\to$.772 \\
+Spectral & 1.00 & 1.00 & 1.00 & .705$\to$.515 & .921$\to$.586 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:content} shows a clear contrast. Removing the content subspace costs
+CLIP only $0.04$--$0.06$ AUROC, so its generator evidence is distributed across many
+directions. The same projection destroys the spectral detector. At rank two---two
+directions out of 71---spectral $\kappa$ is already $0.982$--$0.998$ and the AUROC
+drop is 12--20 points. The spectral signal is essentially two-dimensional and
+content-aligned, consistent with a global image-statistics axis rather than a
+generator fingerprint. A random-group control, replacing classes with random groups
+of the same sizes, removes roughly one third of the effect, so part of the collapse
+is generic real-image structure rather than semantics alone.
+
+\subsection{Native spectral structure}
+Measured at native resolution (no resizing), 200 images per source
+(Table~\ref{tab:spectra}). All synthetic generators place their dominant excess
+near $0.28$--$0.32$ of Nyquist while real images peak at $0.40$. GLIDE is
+qualitatively different: very little high-frequency energy and a much steeper
+spectrum. This single statistic explains why GLIDE is easy and ADM is hard.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Native-resolution spectral statistics (200 images per source). Peak is in
+units of Nyquist; high is the fraction of energy above half Nyquist.}
+\label{tab:spectra}
+\begin{tabular}{lcccc}
+\toprule
+Source & Size & Peak & High & Slope \\
+\midrule
+Real & $250\text{--}300\times500$ & .402 & .042 & $-1.24$ \\
+BigGAN & $128\times128$ & .283 & .054 & $-1.48$ \\
+VQDM & $256\times256$ & .307 & .042 & $-1.40$ \\
+ADM & $256\times256$ & .323 & .034 & $-1.48$ \\
+GLIDE & $256\times256$ & .299 & .010 & $-2.55$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Normalising the radial profile to a shape (dividing by total energy and centring
+the log-profile) makes the mean-shift directions of BigGAN, ADM and GLIDE nearly
+collinear: pairwise cosines are $0.978$--$0.989$, whereas the raw spectral
+directions range from $-0.19$ to $0.99$. There is therefore a generator-agnostic
+spectral shape direction. Its cost is discriminative power: shape features reach
+$0.949$ on seen BigGAN but only $0.646$ on ADM and $0.897$ on GLIDE, slightly below
+the raw spectrum. The universal direction is real but weak.
+
+\subsection{Matched-size control}
+The GenImage mirror confounds size and format, so we repeated the comparison on
+CNNDetection/ProGAN: 20 object classes, 200 real and 200 ProGAN images each, all
+$256\times256$ PNG. We use a random split and a class-held-out split with five
+unseen classes.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Matched-size ProGAN control. Random split and five held-out classes.}
+\label{tab:progan}
+\begin{tabular}{lcc}
+\toprule
+System & Random split & Held-out classes \\
+\midrule
+CLIP global & .962 & .924 \\
+40 global statistics & .551 & .534 \\
+Spectral shape & .518 & .504 \\
+CLIP + statistics & .962 & .923 \\
+CLIP + shape & .962 & .923 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On matched data, low-level statistics and spectral shape are at chance while CLIP
+remains at $0.924$ on object classes it has never seen (Table~\ref{tab:progan}).
+The strong trivial-statistics numbers on GenImage are therefore a property of that
+benchmark's construction, not of synthetic images in general. This is the
+decisive control behind our claim that CLIP learns genuine, class-generalizable
+evidence.
+
+\section{Discussion}
+\textbf{What generalises.} CLIP layers 10--11 carry transferable evidence. On
+matched-size ProGAN data they reach $0.962$ in-distribution and $0.924$ on five
+held-out object classes, while 40 global statistics and spectral shape are at
+chance ($0.53$--$0.55$ and $0.50$--$0.52$).
+\textbf{What does not.} Spectral cues are low-rank and generator-dependent;
+fusion is pair-specific (CLIP + shape helps GLIDE, CLIP + DINO helps ADM); flip
+TTA is ineffective; and a richer classifier does not help once the representation
+is conditioned.
+\textbf{Implications.} Detector comparisons should report the preprocessing
+pipeline, native size and format of every source, and whether real images are
+shared across generators. Without these a cross-generator number is not
+interpretable.
+
+\section{Limitations}
+One shard per generator; the ProGAN control uses a single generator; the
+cross-model subset has 100 images per class; ADM remains the hardest target; and
+no unseen GAN is tested. All heads are linear or covariance-based, so end-to-end
+fine-tuning is out of scope.
+
+\section{Conclusion}
+On two common benchmarks, a substantial part of what looks like cross-generator
+generalisation is benchmark construction. After controlling it, a frozen CLIP
+layer-10 feature reduced to 64 whitened components is a strong and simple
+detector, and a DINOv2 patch-statistics branch improves the hardest unseen
+generator to $0.896$. The transferable signal is low-dimensional, and elaborate
+decision rules do not improve on a well-conditioned linear boundary. Before asking
+which detector generalises, ask what the benchmark is measuring.
+
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+
+\end{document}

@@ -24,3 +24,11 @@ wandb/
 # model caches
 .cache/
 models/
+
+# LaTeX build artifacts (keep the PDF and sources)
+paper/*.aux
+paper/*.log
+paper/*.xdv
+paper/*.out
+paper/*.synctex.gz
+paper/*.blg
