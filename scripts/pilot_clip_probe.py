@@ -38,7 +38,7 @@ SOURCES = {
 }
 
 
-def canonicalize(im, size: int, quality: int, resample: str = "bilinear"):
+def canonicalize(im, size: int, quality: int, resample: str = "bilinear", cycles: int = 1):
     """Put every image through the same container and resolution.
 
     The raw GenImage mirror is strongly confounded: real images are JPEG at
@@ -47,14 +47,16 @@ def canonicalize(im, size: int, quality: int, resample: str = "bilinear"):
     """
     kernels = {"bilinear": Image.BILINEAR, "lanczos": Image.LANCZOS, "bicubic": Image.BICUBIC}
     im = im.convert("RGB").resize((size, size), kernels.get(resample, Image.BILINEAR))
-    buf = io.BytesIO()
-    im.save(buf, format="JPEG", quality=quality)
-    buf.seek(0)
-    return Image.open(buf).convert("RGB")
+    for _ in range(cycles):
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=quality)
+        buf.seek(0)
+        im = Image.open(buf).convert("RGB")
+    return im
 
 
 def extract(source: str, limit: int, batch_size: int, clip: CLIPFeatureExtractor,
-            canonical_size: int | None, jpeg_quality: int, resample: str):
+            canonical_size: int | None, jpeg_quality: int, resample: str, cycles: int):
     folder, fname, label = SOURCES[source]
     path = os.path.join(DATA, folder, fname)
     if not os.path.exists(path):
@@ -65,7 +67,7 @@ def extract(source: str, limit: int, batch_size: int, clip: CLIPFeatureExtractor
     for sample in iter_parquet(path, source=source, label=label, limit=limit):
         im = sample.image.convert("RGB")
         if canonical_size:
-            im = canonicalize(im, canonical_size, jpeg_quality, resample)
+            im = canonicalize(im, canonical_size, jpeg_quality, resample, cycles)
         sp.append(spectral_features(im, size=canonical_size or 256))
         buf.append(im)
         ys.append(label)
@@ -119,6 +121,7 @@ def main() -> int:
                     help="resize+JPEG-reencode every image; 0 disables")
     ap.add_argument("--jpeg-quality", type=int, default=90)
     ap.add_argument("--resample", default="bilinear", choices=["bilinear", "lanczos", "bicubic"])
+    ap.add_argument("--jpeg-cycles", type=int, default=1)
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "pilot_results.json"))
     ap.add_argument("--cache", default=os.path.join(ROOT, "experiments", "pilot_features.npz"))
     args = ap.parse_args()
@@ -136,7 +139,8 @@ def main() -> int:
     ]:
         print(f"[extract] {name} (limit={lim})")
         feats[name] = extract(name, lim, args.batch_size, clip,
-                              canonical_size, args.jpeg_quality, args.resample)
+                              canonical_size, args.jpeg_quality, args.resample,
+                              args.jpeg_cycles)
 
     # deterministic split of the *seen* training material
     rng = np.random.RandomState(0)
