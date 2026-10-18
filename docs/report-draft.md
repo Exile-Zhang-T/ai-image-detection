@@ -136,6 +136,12 @@ The 128-bilinear cell is an outlier because BigGAN is native at that size while 
 other sources are downsampled. With antialiasing the result is stable across 96-256.
 The choice of preprocessing is not a detail; it can change the headline claim.
 
+![Preprocessing grid](figures/fig1_preprocessing_grid.png)
+
+**Figure 1.** CLIP global AUROC for every combination of canonical size and resampling
+kernel. The 128-bilinear cell is an artefact of BigGAN being native at 128 while ADM and
+GLIDE are downsampled.
+
 ### 3.3 Real-domain pairing
 
 The CNNDetection cross-model set provides 100 real and 100 fake images for each of five
@@ -231,6 +237,10 @@ points. Reporting it alone would be misleading.
 
 Layers 10-11 form a plateau. Using the final layer costs about 3.5 points on ADM.
 
+![Layer-wise transfer](figures/fig2_layer_transfer.png)
+
+**Figure 2.** Transfer by CLIP layer. The shaded region marks the 10-11 plateau.
+
 Three candidate mechanisms were tested and none fully explains the ranking. The cosine
 between the BigGAN and ADM mean-shift directions *decreases* with depth (0.43 at layer
 4 to 0.18 at layer 12) while transfer improves. Oracle separability peaks at layer 8
@@ -253,6 +263,11 @@ PCA on layer-10 features, fitted on training data only:
 The transferable signal is low-dimensional but not tiny. Sixty-four components improve
 ADM by 2.5 points over the full feature while leaving in-distribution performance at
 0.995. Extra dimensions help in-distribution and hurt transfer.
+
+![PCA sweep](figures/fig3_pca_sweep.png)
+
+**Figure 3.** Retained principal components versus AUROC. Transfer peaks at 64
+components while in-distribution accuracy continues to improve.
 
 ### 5.5 Decision rules
 
@@ -286,6 +301,11 @@ objective.
 The weaker branch is complementary on the hardest generator. Naive joint PCA without
 block standardisation collapses to 0.793, because the higher-variance block dominates
 the principal directions.
+
+![Fusion](figures/fig4_fusion.png)
+
+**Figure 4.** Fusion of CLIP layer 10 with DINOv2 patch statistics. Concatenation helps
+ADM; PCA-64 after block standardisation gives the best ADM result at a small GLIDE cost.
 
 ---
 

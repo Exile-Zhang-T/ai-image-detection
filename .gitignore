@@ -18,6 +18,7 @@ experiments/*.log
 experiments/*.npz
 experiments/*.csv
 experiments/*.json
+!experiments/summary_metrics.json
 wandb/
 
 # model caches

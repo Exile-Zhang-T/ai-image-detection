@@ -1,0 +1,27 @@
+{
+  "_note": "Consolidated numbers for figures. Sources: pilot_canon*.json, multiseed_layers_fine.json, multiseed_dino.json, PCA/decision/fusion console runs recorded in docs/results-2026-10-18.md.",
+  "preprocessing_grid_clip_global": {
+    "sizes": [96, 128, 256],
+    "kernels": ["bilinear", "lanczos"],
+    "adm": [[0.762, 0.823], [0.657, 0.855], [0.698, 0.803]],
+    "glide": [[0.926, 0.930], [0.716, 0.920], [0.989, 0.996]]
+  },
+  "layers": {
+    "layer": [8, 9, 10, 11, 12],
+    "seen": [0.9994, 0.9992, 0.9986, 0.9972, 0.9969],
+    "adm": [0.8434, 0.8102, 0.8565, 0.8593, 0.8211],
+    "glide": [0.8955, 0.9053, 0.9387, 0.9370, 0.9314]
+  },
+  "pca": {
+    "dims": [8, 16, 32, 64, 128, 256],
+    "seen": [0.9297, 0.9611, 0.9862, 0.9949, 0.9974, 0.9985],
+    "adm": [0.7667, 0.7587, 0.8339, 0.8795, 0.8525, 0.8461],
+    "glide": [0.8899, 0.9181, 0.9498, 0.9460, 0.9326, 0.9271]
+  },
+  "fusion": {
+    "systems": ["CLIP L10", "DINOv2 patch std", "concat", "concat + PCA-64"],
+    "seen": [0.9986, 0.9834, 0.9994, 0.9975],
+    "adm": [0.8565, 0.7881, 0.8892, 0.8959],
+    "glide": [0.9387, 0.7948, 0.9490, 0.9324]
+  }
+}
