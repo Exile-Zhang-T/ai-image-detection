@@ -27,6 +27,9 @@ SHARDS = {
     "biggan": ("GenImage_BigGAN", "train-00000-of-00008.parquet", 1, 4000),
     "adm": ("GenImage_ADM", "train-00000-of-00046.parquet", 1, 3000),
     "glide": ("GenImage_glide", "train-00000-of-00021.parquet", 1, 3000),
+    "vqdm": ("GenImage_VQDM", "train-00000-of-00032.parquet", 1, 3000),
+    "midjourney": ("GenImage_MidJourney", "train-00000-of-00402.parquet", 1, 3000),
+    "wukong": ("GenImage_wukong", "train-00000-of-00157.parquet", 1, 3000),
 }
 LAYERS = [4, 6, 8, 10, 12]
 
@@ -44,6 +47,7 @@ def main() -> int:
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "features_clip_layers.npz"))
     ap.add_argument("--layers", default="4,6,8,10,12")
     ap.add_argument("--flip", action="store_true", help="extract from horizontally flipped images")
+    ap.add_argument("--sources", default="real,biggan,adm,glide,vqdm,midjourney,wukong")
     args = ap.parse_args()
     global LAYERS
     LAYERS = [int(x) for x in args.layers.split(",") if x.strip()]
@@ -54,9 +58,11 @@ def main() -> int:
     keys = []
     for L in LAYERS:
         keys += [f"l{L}", f"l{L}_patch_mean", f"l{L}_patch_std"]
-    arrays = {f"{src}_{k}": [] for src in SHARDS for k in keys}
+    sources = [s.strip() for s in args.sources.split(",") if s.strip()]
+    arrays = {f"{src}_{k}": [] for src in sources for k in keys}
 
-    for name, (folder, fname, label, limit) in SHARDS.items():
+    for name in sources:
+        folder, fname, label, limit = SHARDS[name]
         path = os.path.join(DATA, folder, fname)
         buf, ys, n = [], [], 0
         for s in iter_parquet(path, source=name, label=label, limit=limit):

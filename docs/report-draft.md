@@ -211,6 +211,27 @@ joint PCA is applied after block standardisation.
 - Split: 50% train, 15% validation, 35% test; five random seeds.
 - Metric: AUROC, reported as mean +- standard deviation across seeds.
 
+### 5.1.1 Validation controls
+
+Before interpreting any result we ran a 19-check verification suite
+(`scripts/verify_pipeline.py`); all checks pass. The two decisive controls are:
+
+| control | expected | observed |
+|---|---|---|
+| shuffle labels, retrain (20 shuffles) | AUROC = 0.5 | **0.494** |
+| split real images into two arbitrary halves, train/test | AUROC = 0.5 | **0.481** |
+
+Additional checks cover train/validation/test disjointness for all five seeds, CLIP
+determinism across repeated calls, batch-size invariance (max difference 9.5e-7), and a
+synthetic sinusoid whose spectral peak is recovered at 0.701 of Nyquist against an
+expected 0.700. Details are in `docs/verification.md`.
+
+Paired bootstrap (800 resamples per seed) supports the layer conclusion only in part:
+layer 10 beats layer 8 significantly on GLIDE (+0.041, CI [0.032, 0.049]) but not on
+ADM (+0.010, CI [-0.000, 0.020]); layer 10 beats layer 12 significantly on ADM
+(+0.033, CI [0.023, 0.044]). We therefore describe layers 10-11 as a plateau rather than
+claim a precise optimum.
+
 ### 5.2 Main results
 
 | features | seen BigGAN | unseen ADM | unseen GLIDE |

@@ -25,6 +25,12 @@ def tpr_at_fpr(y_true: np.ndarray, scores: np.ndarray, target_fpr: float = 0.01)
 
 
 def binary_metrics(y_true: np.ndarray, scores: np.ndarray, threshold: float = 0.5) -> dict:
+    """Classification metrics for probabilities in [0, 1].
+
+    AUROC is rank-based and would accept arbitrary scores, but Brier score,
+    accuracy and F1 require calibrated probabilities, so the contract is
+    probability-valued input.
+    """
     pred = (scores >= threshold).astype(int)
     return {
         "accuracy": float(accuracy_score(y_true, pred)),
