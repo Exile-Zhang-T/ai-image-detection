@@ -42,7 +42,10 @@ def canonicalize(im, size=128, quality=90):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "features_clip_layers.npz"))
+    ap.add_argument("--layers", default="4,6,8,10,12")
     args = ap.parse_args()
+    global LAYERS
+    LAYERS = [int(x) for x in args.layers.split(",") if x.strip()]
 
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     proc = CLIPImageProcessor.from_pretrained("openai/clip-vit-base-patch32")
