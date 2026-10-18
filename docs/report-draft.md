@@ -307,6 +307,39 @@ the principal directions.
 **Figure 4.** Fusion of CLIP layer 10 with DINOv2 patch statistics. Concatenation helps
 ADM; PCA-64 after block standardisation gives the best ADM result at a small GLIDE cost.
 
+### 5.7 Why ADM is hard: the evidence is orthogonal to what BigGAN teaches
+
+ADM is not intrinsically hard. With an oracle direction its AUROC is 0.945, essentially
+the same as GLIDE (0.940). The difficulty is transfer.
+
+Decompose each target's mean-shift direction `delta_g` into a component along the
+BigGAN direction `u_bg` and an orthogonal residual:
+
+| target | cos(BigGAN) | orthogonal fraction | AUROC, shared | AUROC, residual | AUROC, oracle |
+|---|---|---|---|---|---|
+| BigGAN | 1.000 | 0.000 | 0.890 | - | 0.890 |
+| ADM | 0.215 | **0.954** | 0.678 | **0.938** | 0.945 |
+| GLIDE | 0.685 | 0.530 | 0.877 | 0.937 | 0.940 |
+
+**95.4% of ADM's mean-shift energy is orthogonal to the BigGAN direction.** The shared
+component alone reaches only 0.678, while the orthogonal residual reaches 0.938. The
+information is present, but a detector trained on BigGAN has no way to learn that
+direction.
+
+GLIDE is the opposite case: only 53% of its shift is orthogonal, and the shared
+component alone already gives 0.877. This explains the entire transfer gap between the
+two unseen generators without appealing to "ADM looks more real".
+
+A trained probe reaches 0.855 on ADM, higher than the 0.678 shared-direction score, so
+the probe does recover some residual structure through its trained boundary. But it
+cannot recover the full 0.938, because the remaining direction was never supervised.
+
+![Shift decomposition](figures/fig5_shift_decomposition.png)
+
+**Figure 5.** Decomposition of each target's mean-shift direction. ADM's evidence is
+almost entirely orthogonal to the training generator; GLIDE's is roughly half shared.
+The dashed line is the oracle AUROC with the target's own direction.
+
 ---
 
 ## 6. Discussion

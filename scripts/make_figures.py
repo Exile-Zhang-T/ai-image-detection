@@ -105,6 +105,24 @@ def main() -> int:
     fig.savefig(os.path.join(OUT, "fig4_fusion.png"), bbox_inches="tight")
     plt.close(fig)
 
+    # Fig 5: shift decomposition
+    D = d["decomposition"]
+    x = np.arange(len(D["targets"]))
+    w = 0.3
+    fig, ax = plt.subplots(figsize=(5.0, 3.5))
+    ax.bar(x - w / 2, D["shared"], w, label="BigGAN-shared component", color=C["seen"])
+    ax.bar(x + w / 2, D["residual"], w, label="orthogonal residual", color=C["adm"])
+    for i, o in zip(x, D["oracle"]):
+        ax.hlines(o, i - 0.5, i + 0.5, color=C["grey"], ls="--", lw=1,
+                  label="oracle direction" if i == 0 else None)
+    ax.set_xticks(x, [f"{t}\n(orthogonal {f*100:.0f}%)"
+                      for t, f in zip(D["targets"], D["orth_frac"])], fontsize=8)
+    ax.set_ylim(0.5, 1.02)
+    style(ax, "Transfer fails because the evidence is orthogonal", "", "AUROC")
+    ax.legend(frameon=False, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, -0.48), ncol=1)
+    fig.savefig(os.path.join(OUT, "fig5_shift_decomposition.png"), bbox_inches="tight")
+    plt.close(fig)
+
     print("wrote figures to", OUT)
     return 0
 
