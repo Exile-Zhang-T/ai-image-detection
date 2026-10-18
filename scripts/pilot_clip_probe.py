@@ -35,6 +35,7 @@ SOURCES = {
     "biggan": ("GenImage_BigGAN", "train-00000-of-00008.parquet", 1),
     "adm": ("GenImage_ADM", "train-00000-of-00046.parquet", 1),
     "glide": ("GenImage_glide", "train-00000-of-00021.parquet", 1),
+    "vqdm": ("GenImage_VQDM", "train-00000-of-00032.parquet", 1),
 }
 
 
@@ -124,6 +125,7 @@ def main() -> int:
     ap.add_argument("--jpeg-cycles", type=int, default=1)
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "pilot_results.json"))
     ap.add_argument("--cache", default=os.path.join(ROOT, "experiments", "pilot_features.npz"))
+    ap.add_argument("--sources", default="real,biggan,adm,glide")
     args = ap.parse_args()
     canonical_size = args.canonical_size or None
 
@@ -131,12 +133,9 @@ def main() -> int:
     print("device:", clip.device)
 
     feats = {}
-    for name, lim in [
-        ("real", args.limit_real),
-        ("biggan", args.limit_train_gen),
-        ("adm", args.limit_unseen),
-        ("glide", args.limit_unseen),
-    ]:
+    limits = {"real": args.limit_real, "biggan": args.limit_train_gen}
+    for name in [x.strip() for x in args.sources.split(",") if x.strip()]:
+        lim = limits.get(name, args.limit_unseen)
         print(f"[extract] {name} (limit={lim})")
         feats[name] = extract(name, lim, args.batch_size, clip,
                               canonical_size, args.jpeg_quality, args.resample,
