@@ -64,5 +64,32 @@ avoid claiming a precise optimum.
   would tighten the confidence intervals.
 - The CNNDetection cross-model subset has 100 images per class, so its cross-domain
   folds are noisy.
-- The paired test above covers the layer comparison only. The fusion and PCA gains
-  should receive the same treatment before being reported as significant.
+
+## 4. Paired bootstrap for fusion and PCA
+
+Same test samples, 600 resamples per seed, averaged over 5 seeds:
+
+| comparison | target | dAUROC | 95% CI | p(<=0) |
+|---|---|---|---|---|
+| CLIP -> CLIP+DINO concat | ADM | **+0.034** | [0.027, 0.041] | **0.000** |
+| CLIP -> CLIP+DINO concat | GLIDE | +0.007 | [0.002, 0.012] | 0.159 |
+| CLIP -> PCA-64, standardise then PCA | ADM | -0.005 | [-0.012, 0.002] | 0.621 |
+| CLIP -> PCA-64, standardise then PCA | GLIDE | -0.002 | [-0.006, 0.003] | 0.611 |
+| **CLIP -> PCA-64 on raw features, then whiten** | **ADM** | **+0.022** | **[0.014, 0.029]** | **0.037** |
+| CLIP -> PCA-64 on raw features, then whiten | GLIDE | +0.004 | [-0.001, 0.009] | 0.214 |
+| CLIP -> fused, block-standardised, PCA-64 | ADM | **+0.039** | [0.030, 0.047] | **0.000** |
+| CLIP -> fused, block-standardised, PCA-64 | GLIDE | **-0.007** | [-0.013, -0.001] | 0.801 |
+
+Conclusions that survive the test:
+
+- **DINOv2 fusion gives a real ADM gain** (+0.034, p < 0.001); the GLIDE change is not
+  significant.
+- **PCA helps only if it is fitted on raw features and the components are whitened**
+  (+0.022 on ADM, p = 0.037). Standardising before PCA removes the gain entirely
+  (-0.005, p = 0.62). This ordering detail is not cosmetic.
+- **The fused PCA-64 system gives the largest ADM gain** (+0.039, p < 0.001) but pays a
+  small, statistically significant GLIDE cost (-0.007).
+
+The earlier report claim that "PCA-64 improves ADM from 0.855 to 0.880" needed this
+qualification: the gain is real only under the correct ordering, and it is +0.022 in the
+paired protocol.

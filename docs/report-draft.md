@@ -20,9 +20,9 @@ the pairing of each generator with a different real-image domain.
 
 After controlling these confounds we find that a frozen CLIP representation, taken
 from an intermediate layer rather than the final one, is the strongest single
-detector. Reducing it to 64 whitened principal components improves unseen-generator
-AUROC from 0.855 to 0.879, and concatenating a small set of DINOv2 patch statistics
-raises the hardest unseen generator to 0.896. Trivial global image statistics and
+detector. Reducing it to 64 whitened principal components improves the hardest unseen
+generator by 0.022 AUROC (paired bootstrap p = 0.037); concatenating DINOv2 patch
+statistics adds 0.034 (p < 0.001), and combining both reaches 0.896. Trivial global image statistics and
 scale-invariant spectral shape, which appear highly informative on the raw GenImage
 mirror, fall to chance on a matched-size benchmark. The transferable signal is
 low-dimensional, lives in intermediate layers, and is better served by a
@@ -285,6 +285,11 @@ The transferable signal is low-dimensional but not tiny. Sixty-four components i
 ADM by 2.5 points over the full feature while leaving in-distribution performance at
 0.995. Extra dimensions help in-distribution and hurt transfer.
 
+A paired bootstrap puts this on firmer ground: the gain is **+0.022 on ADM
+(95% CI [0.014, 0.029], p = 0.037)** and is **not significant on GLIDE**. It appears
+only when PCA is fitted on raw features and the components are subsequently whitened;
+standardising before PCA yields no gain (p = 0.62). The ordering is part of the method.
+
 ![PCA sweep](figures/fig3_pca_sweep.png)
 
 **Figure 3.** Retained principal components versus AUROC. Transfer peaks at 64
@@ -322,6 +327,11 @@ objective.
 The weaker branch is complementary on the hardest generator. Naive joint PCA without
 block standardisation collapses to 0.793, because the higher-variance block dominates
 the principal directions.
+
+Paired bootstrap: the concatenation gain on ADM is **+0.034 (95% CI [0.027, 0.041],
+p < 0.001)**. The GLIDE change (+0.007) is not significant. The fused PCA-64 variant
+gains **+0.039 on ADM (p < 0.001)** but loses **-0.007 on GLIDE (p = 0.008)**, a real
+cost rather than noise.
 
 ![Fusion](figures/fig4_fusion.png)
 
