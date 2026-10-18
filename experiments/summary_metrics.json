@@ -1,5 +1,5 @@
 {
-  "_note": "Consolidated numbers for figures. Sources: pilot_canon*.json, multiseed_layers_fine.json, multiseed_dino.json, PCA/decision/fusion console runs recorded in docs/results-2026-10-18.md.",
+  "_note": "Consolidated numbers for figures. Layers/PCA/fusion use the combined two-shard data; replication and stability are the shard-control results. Sources: experiments/multiseed_layers_combined.json, multiseed_combined.json, console runs recorded in docs/results-2026-10-18.md.",
   "preprocessing_grid_clip_global": {
     "sizes": [96, 128, 256],
     "kernels": ["bilinear", "lanczos"],
@@ -8,34 +8,30 @@
   },
   "layers": {
     "layer": [8, 9, 10, 11, 12],
-    "seen": [0.9994, 0.9992, 0.9986, 0.9972, 0.9969],
-    "adm": [0.8434, 0.8102, 0.8565, 0.8593, 0.8211],
-    "glide": [0.8955, 0.9053, 0.9387, 0.9370, 0.9314]
+    "seen": [0.9994, 0.9991, 0.9990, 0.9986, 0.9980],
+    "adm": [0.8490, 0.8149, 0.8354, 0.8256, 0.8040],
+    "glide": [0.8430, 0.8274, 0.8322, 0.7704, 0.7669]
   },
   "pca": {
     "dims": [8, 16, 32, 64, 128, 256],
-    "seen": [0.9297, 0.9611, 0.9862, 0.9949, 0.9974, 0.9985],
-    "adm": [0.7667, 0.7587, 0.8339, 0.8795, 0.8525, 0.8461],
-    "glide": [0.8899, 0.9181, 0.9498, 0.9460, 0.9326, 0.9271]
+    "seen": [0.9281, 0.9647, 0.9886, 0.9937, 0.9977, 0.9987],
+    "adm": [0.7242, 0.6854, 0.7605, 0.8217, 0.8368, 0.8507],
+    "glide": [0.6750, 0.7403, 0.8241, 0.8102, 0.8424, 0.8379]
   },
   "fusion": {
-    "systems": ["CLIP L10", "DINOv2 patch std", "concat", "concat + PCA-64"],
-    "seen": [0.9986, 0.9834, 0.9994, 0.9975],
-    "adm": [0.8565, 0.7881, 0.8892, 0.8959],
-    "glide": [0.9387, 0.7948, 0.9490, 0.9324]
+    "systems": ["CLIP L10", "DINOv2 patch std", "concat"],
+    "seen": [0.9990, 0.9812, 0.9996],
+    "adm": [0.8354, 0.7489, 0.8501],
+    "glide": [0.8322, 0.6528, 0.8460]
   },
-  "decomposition": {
-    "targets": ["ADM", "GLIDE"],
-    "shared": [0.678, 0.877],
-    "residual": [0.938, 0.937],
-    "oracle": [0.945, 0.940],
-    "orth_frac": [0.954, 0.530]
+  "replication": {
+    "data": ["Shard 0", "Shard 1", "Combined"],
+    "seen": [0.999, 0.999, 0.999],
+    "adm": [0.857, 0.819, 0.835],
+    "glide": [0.939, 0.816, 0.832]
   },
-  "transfer_curve": {
-    "targets": ["ADM", "GLIDE", "VQDM", "MidJourney", "Wukong"],
-    "orth": [0.954, 0.530, 0.475, 0.887, 0.998],
-    "shared": [0.678, 0.877, 0.800, 0.741, 0.582],
-    "residual": [0.938, 0.937, 0.828, 0.962, 0.992],
-    "probe": [0.851, 0.937, 0.806, 0.536, 0.466]
+  "stability": {
+    "generators": ["BigGAN", "ADM", "GLIDE"],
+    "cos": [0.729, 0.572, 0.137]
   }
 }

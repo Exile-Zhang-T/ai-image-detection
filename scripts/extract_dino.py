@@ -36,13 +36,16 @@ def canonicalize(im, size=128, quality=90):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "features_dino.npz"))
+    ap.add_argument("--data-root", default=DATA)
+    ap.add_argument("--shard-index", type=int, default=0)
     args = ap.parse_args()
 
     ex = DINOFeatureExtractor()
     print("device:", ex.device)
     arrays = {}
     for name, (folder, fname, label, limit) in SHARDS.items():
-        path = os.path.join(DATA, folder, fname)
+        actual = fname.replace("00000", f"{args.shard_index:05d}")
+        path = os.path.join(args.data_root, folder, actual)
         buf, out, ys = [], {"dino": [], "dino_patch_mean": [], "dino_patch_std": []}, []
         n = 0
         for s in iter_parquet(path, source=name, label=label, limit=limit):

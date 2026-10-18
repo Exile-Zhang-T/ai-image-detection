@@ -30,16 +30,18 @@ pairs. We show that, on two widely used benchmarks, the measured generalisation 
 dominated by properties of the benchmark rather than by generative artefacts.
 Three confounds are quantified: file container and native resolution, the
 resampling kernel used in preprocessing, and the pairing of each generator with a
-different real-image domain. After controlling them, we find that a frozen CLIP
-representation taken from an intermediate layer, reduced to 64 whitened principal
-components, is the strongest single detector. The reduction gives a $+0.022$ AUROC
-gain on the hardest unseen generator (paired bootstrap $p=0.037$); concatenating
-DINOv2 patch statistics adds $0.034$ ($p<0.001$), reaching $0.896$. Trivial global
-image statistics and scale-invariant spectral shape, which appear informative on
-the raw GenImage mirror, fall to chance on a matched-size benchmark. A geometric
-analysis explains the remaining transfer gap: $95.4\%$ of ADM's mean-shift energy
-is orthogonal to the direction learned from BigGAN, and that orthogonal fraction
-predicts accessibility with Spearman $-0.90$.
+different real-image domain. After controlling them, a frozen CLIP representation
+is the strongest single detector: on matched-size ProGAN data it reaches $0.924$
+AUROC on object classes it has never seen, while 40 global image statistics and
+scale-invariant spectral shape are at chance. Concatenating DINOv2 patch
+statistics gives a small but replicated gain on both unseen generators
+($+0.017$ and $+0.013$ AUROC). We then replicate the full pipeline
+on a second data shard and find that our fine-grained conclusions do not survive:
+which layer is best, how many principal components to retain, and which unseen
+generator is easier all change, and mean-shift directions estimated from a few
+thousand images are poorly determined. Shard-to-shard variation is 4--12 times
+larger than seed-to-seed variation. We argue that cross-generator benchmarks must
+report shard-level uncertainty, not only random-seed uncertainty.
 \end{abstract}
 
 \section{Introduction}
@@ -75,11 +77,12 @@ signal occupies roughly 64 dimensions.
 
 Our contributions are: (i) a quantified audit of three benchmark confounds that
 can reverse conclusions; (ii) a matched-size control isolating genuine detection
-ability; (iii) a layer-wise analysis showing that intermediate CLIP layers
-transfer better than the final embedding; (iv) a simple, conditioned pipeline that
-reaches $0.879$ ADM and $0.949$ GLIDE AUROC and $0.896$ with a DINOv2 branch; and
-(v) several negative results, including ineffective flip TTA and a policy of
-discarding the ``directions align therefore they transfer'' explanation.
+ability; (iii) a layer-wise analysis showing that the final CLIP layer is
+consistently among the worst for transfer; (iv) a replication on a second data
+shard showing that finer-grained conclusions---which layer is optimal, how many
+components to retain, which unseen generator is easier---are not stable; and (v)
+several negative results, including ineffective flip TTA and a rejection of the
+``directions align therefore they transfer'' explanation.
 
 \section{Related Work}
 \textbf{Foundation-model detectors.} Recent work replaces handcrafted forensic
@@ -221,11 +224,13 @@ DINOv2 patch std & 0.983 & 0.788 & 0.795 \\
 \end{table}
 
 \subsection{Layer-wise transfer}
-Layers 10--11 form a plateau (Fig.~\ref{fig:layer}); using the final layer costs
-about $3.5$ points on ADM. Paired bootstrap: layer 10 beats layer 8 significantly
-on GLIDE ($+0.041$, CI $[0.032,0.049]$) but not on ADM ($+0.010$,
-CI $[-0.000,0.020]$); layer 10 beats layer 12 significantly on ADM
-($+0.033$, CI $[0.023,0.044]$).
+On the first shard layers 10--11 form a plateau. This does not replicate. On the
+combined two-shard data (Fig.~\ref{fig:layer}) layer 8 is best (ADM $0.849$,
+GLIDE $0.843$), layer 10 gives $0.835$/$0.832$, and layer 12 gives
+$0.804$/$0.767$. The ranking within layers 8--11 is unstable. The only layer
+statement that survives is weaker: the final layer is consistently among the worst
+for transfer. A paired bootstrap on shard 0 suggested layer 10 beats layer 8 on
+GLIDE and layer 12 on ADM, but those orderings depend on which data shard is used.
 
 \begin{figure}[t]
 \centering
@@ -235,9 +240,14 @@ CI $[-0.000,0.020]$); layer 10 beats layer 12 significantly on ADM
 \end{figure}
 
 \subsection{Dimensionality}
-PCA on layer-10 features peaks at 64 components (Fig.~\ref{fig:pca}); paired
-bootstrap gives $+0.022$ on ADM (CI $[0.014,0.029]$, $p=0.037$) and no significant
-GLIDE change. Standardising before PCA removes the gain entirely ($p=0.62$).
+PCA on shard 0 peaks at 64 components and a paired bootstrap
+gives $+0.022$ on ADM ($p=0.037$). On the combined data the optimum moves to
+128--256: ADM is $0.851$ at 256 components, $0.822$ at 64 and $0.830$ with the full
+feature (Fig.~\ref{fig:pca}). A paired bootstrap on the combined data shows that PCA does not help:
+ADM changes by $-0.049$ at 64 components and $-0.018$ with the raw-then-whiten
+ordering, both significant. The shard-0 gain was a sample-size artefact: with more
+training data the unprojected feature is better. Standardising before PCA changes
+the basis and does not recover the gain.
 
 \begin{figure}[t]
 \centering
@@ -255,11 +265,13 @@ with a shared covariance. The earlier gap was covariance-estimation noise, not a
 property of the generative objective.
 
 \subsection{Fusion}
-CLIP layer 10 plus DINOv2 patch std reaches $0.889$ ADM and $0.949$ GLIDE; with
-block standardisation and PCA-64 it reaches $0.896$ ADM but $0.932$ GLIDE
-(Fig.~\ref{fig:fusion}). Paired bootstrap: $+0.034$ ADM ($p<0.001$), not
-significant on GLIDE; the fused PCA gains $+0.039$ ADM ($p<0.001$) and loses
-$-0.007$ GLIDE ($p=0.008$).
+On the combined data CLIP reaches $0.835$ ADM and $0.832$ GLIDE, while the
+concatenation with DINOv2 patch std reaches $0.850$ and $0.846$
+(Fig.~\ref{fig:fusion}). Paired bootstrap: $+0.017$ ADM
+(95\% CI $[0.012,0.022]$, $p<0.001$) and $+0.013$ GLIDE
+(CI $[0.008,0.019]$, $p=0.001$). This is the one learned component that replicates
+across shards and on both unseen generators. Adding PCA on top does not help on the
+combined data ($-0.018$ ADM), so the block-PCA variant is not recommended.
 
 \begin{figure}[t]
 \centering
@@ -268,34 +280,38 @@ $-0.007$ GLIDE ($p=0.008$).
 \label{fig:fusion}
 \end{figure}
 
-\subsection{Why ADM is hard}
-ADM is not intrinsically hard: with an oracle direction its AUROC is $0.945$,
-essentially GLIDE's $0.940$. Decomposing each target's mean shift into a BigGAN
-component and an orthogonal residual (Fig.~\ref{fig:decomp}) shows that $95.4\%$
-of ADM's shift energy is orthogonal. The shared component reaches only $0.678$,
-while the residual reaches $0.938$. GLIDE has $53\%$ orthogonal and a shared
-component of $0.877$.
+\subsection{Direction geometry is not stable across shards}
+On shard 0, $95.4\%$ of ADM's mean shift is orthogonal to the BigGAN direction
+while GLIDE's is $53\%$, and this appears to explain a large transfer gap.
+It does not replicate. On shard 1 the fractions are
+$84.6\%$ (ADM) and $97.5\%$ (GLIDE); on the combined data both are $90$--$94\%$ and
+transfer is nearly identical (ADM $0.835$, GLIDE $0.832$). The cosine between the
+direction estimated from the two shards for the same generator is $0.729$
+(BigGAN), $0.572$ (ADM) and $0.137$ (GLIDE). With 1,500--3,000 images in 512
+dimensions the mean-shift direction is simply not well determined.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig5_shift_decomposition.png}
-\caption{Decomposition of each target's mean-shift direction; dashed line is the
-oracle.}
-\label{fig:decomp}
+\includegraphics[width=\linewidth]{figures/fig5_replication.png}
+\caption{Transfer on shard 0, shard 1 and the combined data. The ADM/GLIDE
+contrast does not replicate.}
+\label{fig:replication}
 \end{figure}
 
-Across five unseen generators (ADM, GLIDE, VQDM, MidJourney, Wukong), the
-orthogonal fraction predicts shared-direction AUROC with Spearman $-0.90$
-($p=0.037$) and residual AUROC with $+0.90$; the trained probe is much noisier
-($-0.50$, $p=0.39$) and can underperform the simple direction
-(Fig.~\ref{fig:curve}). The geometry predicts accessibility, not the final
-detector.
+The five-generator curve reported Spearman $-0.90$ between
+orthogonal fraction and shared-direction AUROC on shard 0, but the direction
+estimates are not stable across shards. That correlation is therefore suggestive,
+not established. What survives is a caution: a single-shard estimate of the
+generator direction should not be used to predict transfer.
+
+Figure~\ref{fig:stability} quantifies the instability directly.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig6_transfer_curve.png}
-\caption{Orthogonal fraction vs.\ transfer for five generators.}
-\label{fig:curve}
+\includegraphics[width=\linewidth]{figures/fig6_direction_stability.png}
+\caption{Cosine between the mean-shift directions estimated from the two shards for
+the same generator.}
+\label{fig:stability}
 \end{figure}
 
 \subsection{Content subspace}
@@ -331,14 +347,17 @@ drop is 12--20 points. The spectral signal is essentially two-dimensional and
 content-aligned, consistent with a global image-statistics axis rather than a
 generator fingerprint. A random-group control, replacing classes with random groups
 of the same sizes, removes roughly one third of the effect, so part of the collapse
-is generic real-image structure rather than semantics alone.
+is generic real-image structure rather than semantics alone. These values are from
+shard 0; the qualitative contrast is large enough that it is unlikely to be a shard
+artefact, but the exact numbers should not be over-interpreted.
 
 \subsection{Native spectral structure}
 Measured at native resolution (no resizing), 200 images per source
 (Table~\ref{tab:spectra}). All synthetic generators place their dominant excess
 near $0.28$--$0.32$ of Nyquist while real images peak at $0.40$. GLIDE is
 qualitatively different: very little high-frequency energy and a much steeper
-spectrum. This single statistic explains why GLIDE is easy and ADM is hard.
+spectrum. This statistic differs sharply between GLIDE and ADM, although it does not
+fully predict transfer once the data shard changes.
 
 \begin{table}[t]
 \centering
@@ -398,19 +417,55 @@ benchmark's construction, not of synthetic images in general. This is the
 decisive control behind our claim that CLIP learns genuine, class-generalizable
 evidence.
 
+\subsection{Replication across data shards}
+Every result above uses shard 0. We downloaded a second shard for each source and
+repeated the entire pipeline. This changes the data, not only the random seed.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Transfer on two independent data shards. Seed-to-seed std is 0.01--0.02;
+shard differences reach 0.12.}
+\label{tab:replication}
+\begin{tabular}{lccc}
+\toprule
+Data & Seen BigGAN & ADM & GLIDE \\
+\midrule
+Shard 0 & 0.999 & 0.857 & 0.939 \\
+Shard 1 & 0.999 & 0.819 & 0.816 \\
+Combined & 0.999 & 0.835 & 0.832 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ADM/GLIDE contrast does not replicate. On shard 0 GLIDE looked much easier
+than ADM; on shard 1 it is slightly harder; on the combined data they are
+indistinguishable (Table~\ref{tab:replication}). Shard variation is 4--12 times
+larger than the seed variation reported in Table~\ref{tab:main}. The layer ranking
+and the optimal PCA dimension change as well (Sections 5.4 and 5.5). The benchmark
+audits and the matched-size control are unaffected, because they do not depend on
+this estimate.
+
+The practical consequence is that cross-generator results must report variance
+across data shards in addition to random seeds. On this benchmark, seed-only error
+bars understate the uncertainty by an order of magnitude.
+
 \section{Discussion}
-\textbf{What generalises.} CLIP layers 10--11 carry transferable evidence. On
-matched-size ProGAN data they reach $0.962$ in-distribution and $0.924$ on five
-held-out object classes, while 40 global statistics and spectral shape are at
-chance ($0.53$--$0.55$ and $0.50$--$0.52$).
-\textbf{What does not.} Spectral cues are low-rank and generator-dependent;
-fusion is pair-specific (CLIP + shape helps GLIDE, CLIP + DINO helps ADM); flip
-TTA is ineffective; and a richer classifier does not help once the representation
-is conditioned.
+\textbf{What generalises.} A frozen CLIP representation carries transferable
+evidence. On matched-size ProGAN data it reaches $0.962$ in-distribution and
+$0.924$ on five held-out object classes, while 40 global statistics and spectral
+shape are at chance ($0.53$--$0.55$ and $0.50$--$0.52$).
+\textbf{What does not.} Spectral cues are low-rank and generator-dependent, and
+their fusion with CLIP helps only one generator. Flip TTA is ineffective; PCA and
+richer classifiers do not help once the representation is conditioned. More
+importantly, fine-grained conclusions---the optimal layer, the optimal PCA
+dimension, and the ordering of unseen generators---do not survive a second data
+shard. The CLIP + DINOv2 concatenation is the exception: its gain replicates on
+both unseen generators.
 \textbf{Implications.} Detector comparisons should report the preprocessing
 pipeline, native size and format of every source, and whether real images are
-shared across generators. Without these a cross-generator number is not
-interpretable.
+shared across generators. They should also report shard-level variance. Without
+these a cross-generator number is not interpretable.
 
 \section{Limitations}
 One shard per generator; the ProGAN control uses a single generator; the
@@ -421,11 +476,14 @@ fine-tuning is out of scope.
 \section{Conclusion}
 On two common benchmarks, a substantial part of what looks like cross-generator
 generalisation is benchmark construction. After controlling it, a frozen CLIP
-layer-10 feature reduced to 64 whitened components is a strong and simple
-detector, and a DINOv2 patch-statistics branch improves the hardest unseen
-generator to $0.896$. The transferable signal is low-dimensional, and elaborate
-decision rules do not improve on a well-conditioned linear boundary. Before asking
-which detector generalises, ask what the benchmark is measuring.
+representation is a strong and simple detector, and it generalises to unseen
+object classes on matched-size data where low-level statistics fail. Concatenating
+DINOv2 patch statistics gives a small gain that replicates on both unseen
+generators. Fine-grained conclusions about layers, dimensionality and generator
+ordering do not survive replication on a second shard; shard-level variation is
+several times larger than seed-level variation. Before asking which detector
+generalises, ask what the benchmark is measuring---and on how many independent
+samples.
 
 \bibliographystyle{ieeenat_fullname}
 \bibliography{references}

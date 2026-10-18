@@ -48,6 +48,8 @@ def main() -> int:
     ap.add_argument("--layers", default="4,6,8,10,12")
     ap.add_argument("--flip", action="store_true", help="extract from horizontally flipped images")
     ap.add_argument("--sources", default="real,biggan,adm,glide,vqdm,midjourney,wukong")
+    ap.add_argument("--data-root", default=DATA)
+    ap.add_argument("--shard-index", type=int, default=0)
     args = ap.parse_args()
     global LAYERS
     LAYERS = [int(x) for x in args.layers.split(",") if x.strip()]
@@ -63,7 +65,11 @@ def main() -> int:
 
     for name in sources:
         folder, fname, label, limit = SHARDS[name]
-        path = os.path.join(DATA, folder, fname)
+        actual = fname.replace("00000", f"{args.shard_index:05d}")
+        path = os.path.join(args.data_root, folder, actual)
+        if not os.path.exists(path):
+            print(f"[skip] {name}: {path} not found", flush=True)
+            continue
         buf, ys, n = [], [], 0
         for s in iter_parquet(path, source=name, label=label, limit=limit):
             im = canonicalize(s.image)
