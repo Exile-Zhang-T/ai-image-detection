@@ -32,3 +32,11 @@ paper/*.xdv
 paper/*.out
 paper/*.synctex.gz
 paper/*.blg
+
+# Presentation build intermediates (keep the final PPTX)
+presentation/build/renders/
+presentation/build/final_renders/
+presentation/build/deck_candidate.pptx
+presentation/build/*.ndjson
+presentation/build/node_modules
+presentation/build/.codex-finalizer/
