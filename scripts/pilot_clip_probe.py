@@ -10,11 +10,13 @@ decision rules, fixed splits. See docs/research-plan.md.
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import sys
 
 import numpy as np
+from PIL import Image
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
@@ -36,7 +38,22 @@ SOURCES = {
 }
 
 
-def extract(source: str, limit: int, batch_size: int, clip: CLIPFeatureExtractor):
+def canonicalize(im, size: int, quality: int):
+    """Put every image through the same container and resolution.
+
+    The raw GenImage mirror is strongly confounded: real images are JPEG at
+    ~500x377 while synthetic images are PNG at 128 or 256. Without this step a
+    classifier can separate the classes from the container format alone.
+    """
+    im = im.convert("RGB").resize((size, size), Image.BILINEAR)
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=quality)
+    buf.seek(0)
+    return Image.open(buf).convert("RGB")
+
+
+def extract(source: str, limit: int, batch_size: int, clip: CLIPFeatureExtractor,
+            canonical_size: int | None, jpeg_quality: int):
     folder, fname, label = SOURCES[source]
     path = os.path.join(DATA, folder, fname)
     if not os.path.exists(path):
@@ -46,7 +63,9 @@ def extract(source: str, limit: int, batch_size: int, clip: CLIPFeatureExtractor
     buf, n = [], 0
     for sample in iter_parquet(path, source=source, label=label, limit=limit):
         im = sample.image.convert("RGB")
-        sp.append(spectral_features(im))
+        if canonical_size:
+            im = canonicalize(im, canonical_size, jpeg_quality)
+        sp.append(spectral_features(im, size=canonical_size or 256))
         buf.append(im)
         ys.append(label)
         n += 1
@@ -93,9 +112,13 @@ def main() -> int:
     ap.add_argument("--limit-train-gen", type=int, default=2500)
     ap.add_argument("--limit-unseen", type=int, default=1500)
     ap.add_argument("--batch-size", type=int, default=32)
+    ap.add_argument("--canonical-size", type=int, default=128,
+                    help="resize+JPEG-reencode every image; 0 disables")
+    ap.add_argument("--jpeg-quality", type=int, default=90)
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "pilot_results.json"))
     ap.add_argument("--cache", default=os.path.join(ROOT, "experiments", "pilot_features.npz"))
     args = ap.parse_args()
+    canonical_size = args.canonical_size or None
 
     clip = CLIPFeatureExtractor()
     print("device:", clip.device)
@@ -108,7 +131,8 @@ def main() -> int:
         ("glide", args.limit_unseen),
     ]:
         print(f"[extract] {name} (limit={lim})")
-        feats[name] = extract(name, lim, args.batch_size, clip)
+        feats[name] = extract(name, lim, args.batch_size, clip,
+                              canonical_size, args.jpeg_quality)
 
     # deterministic split of the *seen* training material
     rng = np.random.RandomState(0)
@@ -151,6 +175,14 @@ def main() -> int:
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(results, f, indent=2)
+    if args.cache:
+        os.makedirs(os.path.dirname(args.cache), exist_ok=True)
+        np.savez_compressed(
+            args.cache,
+            **{f"{src}_{key}": val for src, d in feats.items()
+               for key, val in d.items()},
+        )
+        print(f"cached features -> {args.cache}")
 
     print("\n=== AUROC ===")
     print(f"{'features':12s} {'seen-BigGAN':>12s} {'unseen-ADM':>11s} {'unseen-GLIDE':>13s}")
