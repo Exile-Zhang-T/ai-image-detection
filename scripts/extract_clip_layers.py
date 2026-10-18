@@ -43,6 +43,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "experiments", "features_clip_layers.npz"))
     ap.add_argument("--layers", default="4,6,8,10,12")
+    ap.add_argument("--flip", action="store_true", help="extract from horizontally flipped images")
     args = ap.parse_args()
     global LAYERS
     LAYERS = [int(x) for x in args.layers.split(",") if x.strip()]
@@ -59,7 +60,10 @@ def main() -> int:
         path = os.path.join(DATA, folder, fname)
         buf, ys, n = [], [], 0
         for s in iter_parquet(path, source=name, label=label, limit=limit):
-            buf.append(canonicalize(s.image)); ys.append(label); n += 1
+            im = canonicalize(s.image)
+            if args.flip:
+                im = im.transpose(Image.FLIP_LEFT_RIGHT)
+            buf.append(im); ys.append(label); n += 1
             if len(buf) >= 32:
                 with torch.no_grad():
                     inp = proc(images=buf, return_tensors="pt")

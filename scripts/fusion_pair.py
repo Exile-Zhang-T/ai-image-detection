@@ -9,6 +9,7 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -32,6 +33,8 @@ def main() -> int:
     ap.add_argument("--cache-b", required=True)
     ap.add_argument("--key-b", required=True)
     ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--pca-dims", type=int, default=0, help="joint PCA on concatenated features")
+    ap.add_argument("--standardize-blocks", action="store_true")
     args = ap.parse_args()
 
     A, B = np.load(args.cache_a), np.load(args.cache_b)
@@ -56,9 +59,23 @@ def main() -> int:
         ar, ag, br, bg = blocks(rva, gva)
         XAv = np.concatenate([ar, ag]); XBv = np.concatenate([br, bg])
         yva = np.concatenate([np.zeros(len(rva)), np.ones(len(gva))])
+        pca = None
+        sa = sb = None
+        if args.standardize_blocks:
+            sa, sb = StandardScaler().fit(XA), StandardScaler().fit(XB)
+        if args.pca_dims:
+            Ztr = np.c_[sa.transform(XA) if sa is not None else XA,
+                        sb.transform(XB) if sb is not None else XB]
+            pca = PCA(n_components=min(args.pca_dims, Ztr.shape[1]), random_state=0).fit(Ztr)
+
+        def C_(X, Y):
+            Z = np.c_[sa.transform(X) if sa is not None else X,
+                      sb.transform(Y) if sb is not None else Y]
+            return pca.transform(Z) if pca is not None else Z
+
         scA, clfA = probe(XA, ytr, XAv, yva)
         scB, clfB = probe(XB, ytr, XBv, yva)
-        scC, clfC = probe(np.c_[XA, XB], ytr, np.c_[XAv, XBv], yva)
+        scC, clfC = probe(C_(XA, XB), ytr, C_(XAv, XBv), yva)
 
         def ev(sc, clf, X, y):
             return roc_auc_score(y, sc.transform(X) @ clf.coef_[0] + clf.intercept_[0])
@@ -68,14 +85,14 @@ def main() -> int:
         y = np.concatenate([np.zeros(len(rte)), np.ones(len(gte))])
         out["A"]["seen"].append(ev(scA, clfA, XA, y))
         out["B"]["seen"].append(ev(scB, clfB, XB, y))
-        out["concat"]["seen"].append(ev(scC, clfC, np.c_[XA, XB], y))
+        out["concat"]["seen"].append(ev(scC, clfC, C_(XA, XB), y))
         for u in ["adm", "glide"]:
             XAu = np.concatenate([A["real_" + args.key_a][rte], A[u + "_" + args.key_a][:n[u]]])
             XBu = np.concatenate([B["real_" + args.key_b][rte], B[u + "_" + args.key_b][:n[u]]])
             yu = np.concatenate([np.zeros(len(rte)), np.ones(n[u])])
             out["A"][u].append(ev(scA, clfA, XAu, yu))
             out["B"][u].append(ev(scB, clfB, XBu, yu))
-            out["concat"][u].append(ev(scC, clfC, np.c_[XAu, XBu], yu))
+            out["concat"][u].append(ev(scC, clfC, C_(XAu, XBu), yu))
 
     print(f"\n{'system':10s} {'seen':>16s} {'adm':>16s} {'glide':>16s}")
     for k, d in out.items():
