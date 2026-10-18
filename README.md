@@ -1,97 +1,138 @@
 # AI-Generated Image Detection
 
-Research sandbox for **Topic 6 (AI-Generated Image Detection)** of MAIE5421 / ARIN5201
-Computer Vision (Fall 2026), and for asking a broader question:
+Final project for **MAIE5421 / ARIN5201 Computer Vision (Fall 2026), Topic 6**.
 
-> When a detector says "AI-generated", what is it actually looking at?
-
-This repository is deliberately *not* just an implementation of the course proposal.
-The proposal is the safety net. Here we explore the problem from several angles —
-empirical, spectral, information-theoretic, and decision-theoretic — and keep the
+The question is not "can we build a detector". It is "what is the benchmark
+actually measuring?" We audited two public benchmarks, controlled four sources of
+artefact, replicated every result on three independent data shards, and kept the
 negative results.
 
-## Status
+**Short answer:** much of what looks like cross-generator generalisation is
+benchmark construction. A frozen CLIP representation does learn genuine,
+class-generalizable evidence, but fine-grained architecture conclusions are
+unstable unless shard-level uncertainty is reported.
 
-| Area | State |
+## Deliverables
+
+| Item | File |
 |---|---|
-| Repository scaffold | done |
-| Literature scan (2024-2026) | 114 papers screened, see `docs/literature-survey.md` |
-| Research plan | see `docs/research-plan.md` |
-| Data acquisition | in progress (GenImage subsets) |
-| Baselines | pending |
+| 6-page CVPR-style report | [`paper/main.pdf`](paper/main.pdf) |
+| 12-slide presentation | [`presentation/out/CV_AI_Image_Detection_Talk.pptx`](presentation/out/CV_AI_Image_Detection_Talk.pptx) |
+| Experiment log | [`docs/results-2026-10-18.md`](docs/results-2026-10-18.md) |
+| Verification record | [`docs/verification.md`](docs/verification.md) |
+| Theory notes | [`docs/theory.md`](docs/theory.md) |
+| Literature survey (114 papers) | [`docs/literature-survey.md`](docs/literature-survey.md) |
 
-## Research questions
+## Key results
 
-**RQ1 — Content shortcut.** How much of a frozen foundation model's cross-generator
-accuracy is explained by content and class priors rather than generator-specific
-evidence? Content-matched and content-held-out splits should give different answers;
-we measure the gap.
+### Benchmark confounds
 
-**RQ2 — Independence of cues.** Do spectral residuals and semantic features carry
-*independent* information about the generator? We test this with conditional mutual
-information estimates, CCA, and per-sample error overlap rather than assuming that
-"different features" means "complementary features".
+| Confound | Measured effect |
+|---|---|
+| Container and native resolution | GLIDE 0.999 → 0.920 |
+| Resampling kernel (bilinear vs Lanczos) | ADM 0.657 → 0.855 |
+| Per-generator real-domain pairing | CLIP 0.913 within generator → 0.407 leave-one-out |
+| Data-shard variance | ±0.07, versus ±0.01 seed variance |
 
-**RQ3 — Decision rule under shift.** For a fixed frozen representation, which decision
-rule degrades least when the generator changes: a trained linear probe, a k-NN rule,
-a class-conditional Gaussian (Mahalanobis) rule, or a calibrated ensemble?
+### Final detector
 
-**RQ4 — Risk control.** Can an abstention rule give a usable guarantee on false-positive
-rate for generators never seen during training? This is the decision-theoretic thread,
-and the one most likely to produce a genuinely novel contribution.
+Frozen CLIP ViT-B/32 layer-10 CLS (512-d) concatenated with DINOv2-small
+patch-token standard deviation (384-d), followed by an L2 logistic probe. No
+fine-tuning and no PCA in the final system.
+
+| System | Seen | ADM | GLIDE |
+|---|---|---|---|
+| CLIP layer 10 | 0.999 | 0.850 | 0.851 |
+| DINOv2 patch std | 0.972 | 0.767 | 0.652 |
+| **Concatenation** | **0.999** | **0.877** | **0.866** |
+
+Pooled over three shards. Paired bootstrap: **+0.026 on ADM** (p < 0.001) and
+**+0.013 on GLIDE** (p = 0.002). The fusion gain replicates on both unseen
+generators.
+
+### What did not survive replication
+
+- The single-shard claim that GLIDE is much easier than ADM.
+- The claim that layer 10 is the unique optimum (the ranking changes with data).
+- The claim that PCA-64 improves transfer (the optimum depends on sample size).
+- The claim that mean-shift geometry predicts transfer (direction estimates from
+  a few thousand images are too noisy).
+
+These are documented rather than hidden. See Section 17 of the experiment log.
 
 ## Repository map
 
 ```
-docs/            research plan, literature survey, experiment notes
-src/aidetect/    library code
-  data/          dataset adapters and split construction
-  features/      frozen-backbone and spectral feature extractors
-  models/        probes, discriminants, small detectors
-  eval/          metrics, calibration, conformal/risk control
-scripts/         runnable entry points
-configs/         experiment configs
-experiments/     results, logs, figures (git-ignored except summaries)
-notebooks/       exploratory analysis
+paper/                  CVPR 2026 LaTeX source and compiled PDF
+presentation/           12-slide deck and its build scripts
+docs/                   results, verification, theory, literature, figures
+src/aidetect/           data adapters, feature extractors, metrics
+scripts/                runnable experiments and verification
+experiments/            cached features and result JSON (features are git-ignored)
+data/                   downloaded shards (git-ignored)
 ```
 
-## Data
-
-Primary benchmark: **GenImage** (Zhu et al., NeurIPS 2023 D&B).
-
-| Generator | Family | Role |
-|---|---|---|
-| BigGAN | GAN | training / seen |
-| Stable Diffusion 1.4 | diffusion | training / seen |
-| ADM | diffusion | unseen test |
-| GLIDE | diffusion | unseen test |
-
-Public mirrors on Hugging Face: `jzousz/GenImage` (all eight generators) and
-per-generator `bitmind/GenImage_*` datasets. Real images are ImageNet-class aligned;
-we still audit resolution, compression and class distributions before drawing any
-cross-generator conclusion.
-
-Note on the held-out set: ADM and GLIDE are both diffusion models, so this split tests
-generalisation to unseen *diffusion* generators, not to unseen GANs. Any claim beyond
-that needs an additional GAN source.
-
-## Hardware
-
-Apple M4 Max, 48 GB unified memory. PyTorch MPS backend. Experiments are sized for a
-single machine: frozen-feature extraction plus lightweight probes, not end-to-end
-training of large backbones.
-
-## Quick start
+## Reproduction
 
 ```bash
-python -m venv .venv
+# 1. environment
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/check_env.py
+
+# 2. data (about 5 GB for three shards of real/BigGAN/ADM/GLIDE)
+python scripts/fetch_data.py --pilot
+# shard 1 and shard 2 are downloaded similarly; see the fetch script
+
+# 3. audit and features
+python scripts/audit_data.py --limit 600
+python scripts/extract_clip_layers.py --layers 8,9,10,11,12
+python scripts/extract_dino.py
+
+# 4. experiments
+python scripts/multiseed_eval.py --cache experiments/features_3shard.npz --keys l10
+python scripts/fusion_pair.py \
+  --cache-a experiments/features_3shard.npz --key-a l10 \
+  --cache-b experiments/features_3shard.npz --key-b dino_patch_std
+python scripts/paired_systems.py \
+  --clip experiments/features_3shard.npz --dino experiments/features_3shard.npz
+python scripts/degradation_eval.py --limit 800
+
+# 5. verification
+python scripts/verify_pipeline.py
+python scripts/shard_summary.py --key l10 \
+  --inputs experiments/multiseed_layers_fine.json \
+           experiments/multiseed_rep_l10.json \
+           experiments/multiseed_shard2.json
+
+# 6. figures and paper
+python scripts/make_figures.py
+cd paper && tectonic -X compile main.tex
 ```
 
-## Principle
+## Verification
 
-Every number in this repository should be reproducible from a script in `scripts/`
-and a config in `configs/`. Analyses that cannot be reproduced are labelled as
-exploratory in `docs/`.
+`scripts/verify_pipeline.py` runs 19 checks; all pass. The decisive negative
+controls are a label-shuffle test (AUROC 0.494 over 20 shuffles) and a
+real-versus-real test on arbitrary halves (AUROC 0.481). Train, validation and
+test splits are disjoint for every seed; CLIP features are deterministic and
+invariant to batch size (max difference 9.5e-7); a synthetic sinusoid is recovered
+at 0.701 of Nyquist against an expected 0.700.
+
+## Data
+
+- **GenImage** (Zhu et al., NeurIPS 2023 D&B), public Hugging Face mirrors:
+  `bitmind/GenImage_*` per generator; real images from
+  `Tsomaros/Imagenet-1k_validation`.
+- **CNNDetection** (Wang et al., CVPR 2020): matched-size ProGAN control and the
+  cross-model test set, read selectively from the 20 GB archive through HTTP range
+  requests.
+
+Only three shards per generator are used here. The point of the exercise is that
+this is *not enough* for stable fine-grained conclusions.
+
+## Environment
+
+Apple M4 Max, 48 GB unified memory, PyTorch MPS backend. All features are frozen
+and cached to disk; downstream comparisons reuse identical arrays.
