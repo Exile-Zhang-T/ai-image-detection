@@ -41,3 +41,4 @@ presentation/build/*.ndjson
 presentation/build/node_modules
 presentation/build/.codex-finalizer/
 presentation/build/presentation/
+.chart-data-*/
