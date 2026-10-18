@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage{caption}
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 
@@ -423,7 +424,7 @@ repeated the entire pipeline. This changes the data, not only the random seed.
 
 \begin{table}[t]
 \centering
-\small
+\footnotesize
 \caption{Transfer on three independent data shards. Seed-to-seed std is
 0.01--0.02; shard-to-shard std is $0.068$--$0.077$. The pooled row trains and
 tests on all nine thousand real images and all nine thousand images per unseen
@@ -431,7 +432,7 @@ generator.}
 \label{tab:replication}
 \begin{tabular}{lccc}
 \toprule
-Data & Seen BigGAN & ADM & GLIDE \\
+Data & Seen & ADM & GLIDE \\
 \midrule
 Shard 0 & 0.999 & 0.857 & 0.939 \\
 Shard 1 & 0.999 & 0.819 & 0.816 \\
@@ -453,6 +454,21 @@ this estimate.
 The practical consequence is that cross-generator results must report variance
 across data shards in addition to random seeds. On this benchmark, seed-only error
 bars understate the uncertainty by an order of magnitude.
+
+\subsection{Degradation robustness}
+The project brief requires robustness to JPEG compression, resizing, blur and
+noise. We train the fused detector on clean images and evaluate it after each
+degradation, applied to the native image before canonicalisation (800 images per
+source, shard 0).
+
+The fused detector is stable. On ADM the AUROC is $0.805$ clean, $0.811$ under
+JPEG q70, $0.835$ after $2\times$ downsampling, $0.832$ under Gaussian blur and
+$0.805$ under additive noise. On GLIDE the corresponding values are $0.909$,
+$0.916$, $0.903$, $0.897$ and $0.921$. On the seen generator it stays between
+$0.991$ and $0.995$. Every change is within $\pm0.03$ AUROC, and some degradations
+slightly improve ADM. This is a positive result that survived the degradation
+controls, and it contrasts with the fragility of purely spectral detectors, whose
+cues are defined on the native pixel grid.
 
 \section{Discussion}
 \textbf{What generalises.} A frozen CLIP representation carries transferable
