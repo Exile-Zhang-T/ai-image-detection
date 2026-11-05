@@ -16,6 +16,10 @@ The script is self-contained on purpose: it does not import ``aidetect``, becaus
 ``src/aidetect/data/`` is missing on main and would make a clean clone fail at
 import time. Run mode needs numpy and scikit-learn; render-only needs only the
 standard library.
+
+Run mode implements the GenImage G-FIX single-key protocol only (50/15/35,
+seeds 0-4). It does not implement the WildFake 70/15/15 adapter or late fusion;
+those rows must come from a dedicated run or the frozen report.
 """
 
 from __future__ import annotations
@@ -29,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SUMMARY = ROOT / "experiments" / "summary_metrics.json"
 DEFAULT_CACHE = ROOT / "experiments" / "features_3shard.npz"
-DEFAULT_OUT = ROOT / "experiments" / "ablation_matrix.json"
+DEFAULT_OUT = ROOT / "results" / "ablation_summary.json"
 
 SOURCES = ("real", "biggan", "adm", "glide")
 SEEN_SOURCE = "biggan"
@@ -219,6 +223,16 @@ def parse_args() -> argparse.Namespace:
         default="l10,dino_patch_std",
         help="comma-separated feature keys that exist in the cache",
     )
+    parser.add_argument(
+        "--data-id",
+        default="repo-2026-10-18",
+        help="data identifier recorded in the output",
+    )
+    parser.add_argument(
+        "--protocol",
+        default="genimage-50-15-35",
+        help="protocol identifier; WildFake 70/15/15 is not implemented here",
+    )
     parser.add_argument("--seeds", type=int, default=5, help="number of seeds")
     parser.add_argument(
         "--out",
@@ -246,6 +260,14 @@ def main() -> int:
     keys = [key.strip() for key in args.keys.split(",") if key.strip()]
     if not keys:
         print("error: --keys is empty", file=sys.stderr)
+        return 2
+
+    if "wildfake" in args.protocol.lower():
+        print(
+            "PENDING_ADAPTER: the WildFake 70/15/15 protocol is not implemented "
+            "in this harness; see docs/ablation-plan.md",
+            file=sys.stderr,
+        )
         return 2
 
     import numpy as np
@@ -283,7 +305,10 @@ def main() -> int:
         "cache_bytes": args.cache.stat().st_size,
         "keys": list(results),
         "missing_keys": missing,
-        "protocol": {
+        "data_id": args.data_id,
+        "protocol": args.protocol,
+        "seed_set": list(range(args.seeds)),
+        "protocol_detail": {
             "split": "50/15/35",
             "seeds": args.seeds,
             "metric": "auroc",

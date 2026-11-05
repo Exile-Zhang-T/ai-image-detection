@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "status": "provisional",
+  "generated_at": null,
+  "owner": "BK",
+  "plan": "docs/ablation-plan.md",
+  "data_ids": {
+    "repo-2026-10-18": {
+      "description": "GenImage pilot artifacts tracked in the repository (Oct 18 snapshot)",
+      "protocols": [
+        "genimage-50-15-35-two-shard",
+        "genimage-50-15-35-shard0"
+      ]
+    },
+    "research-handoff-wildfake-30k": {
+      "description": "WildFake 30k handoff; the final table uses this data",
+      "protocols": [
+        "wildfake-70-15-15"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "S0",
+      "system": "clip_l10",
+      "features": "CLIP ViT-B/32 hidden_states[10][:, 0]",
+      "dim": 768,
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-two-shard",
+      "seed_set": [0, 1, 2, 3, 4],
+      "source_path": "experiments/summary_metrics.json#fusion",
+      "seen": 0.9991,
+      "adm": 0.85,
+      "glide": 0.851,
+      "status": "reference"
+    },
+    {
+      "id": "S1",
+      "system": "dino_cls",
+      "features": "DINOv2-small CLS (native input)",
+      "dim": 384,
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-shard0",
+      "seed_set": [0, 1, 2, 3, 4],
+      "source_path": "docs/results-2026-10-18.md#12",
+      "seen": 0.995,
+      "adm": 0.733,
+      "glide": 0.847,
+      "status": "reference"
+    },
+    {
+      "id": "S2",
+      "system": "dino_patch_std",
+      "features": "DINOv2-small patch-token std (native input)",
+      "dim": 384,
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-two-shard",
+      "seed_set": [0, 1, 2, 3, 4],
+      "source_path": "experiments/summary_metrics.json#fusion",
+      "seen": 0.9717,
+      "adm": 0.7672,
+      "glide": 0.6518,
+      "status": "reference"
+    },
+    {
+      "id": "S3",
+      "system": "dino_mean",
+      "features": "DINOv2-small patch-token mean (native input)",
+      "dim": 384,
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-shard0",
+      "seed_set": [0, 1, 2, 3, 4],
+      "source_path": "docs/results-2026-10-18.md#12",
+      "seen": 0.997,
+      "adm": 0.749,
+      "glide": 0.86,
+      "status": "reference"
+    },
+    {
+      "id": "S4",
+      "system": "clip_plus_patch_std_concat",
+      "features": "CLIP L10 + DINO patch std, block-standardised",
+      "dim": 1152,
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-two-shard",
+      "seed_set": [0, 1, 2, 3, 4],
+      "source_path": "experiments/summary_metrics.json#fusion",
+      "seen": 0.9995,
+      "adm": 0.8774,
+      "glide": 0.8657,
+      "status": "reference"
+    },
+    {
+      "id": "S5",
+      "system": "clip_plus_dino_mean_late_fusion",
+      "features": "CLIP L10 + DINO mean, separate probes, 50:50 probability average",
+      "dim": "768 + 384",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35",
+      "seed_set": [0, 1, 2, 3, 4],
+      "source_path": "PR #4 docs/MODEL_FREEZE.md",
+      "seen": null,
+      "adm": null,
+      "glide": null,
+      "status": "PENDING_ASSET"
+    },
+    {
+      "id": "S6",
+      "system": "canonicalised_fusion",
+      "features": "CLIP L10 + DINO mean on canonical images, 50:50 late fusion",
+      "dim": "768 + 384",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35",
+      "seed_set": [0, 1, 2, 3, 4],
+      "source_path": "artifacts/manifests/wildfake-30k.json#wildfake_dino_canon_mean.npz",
+      "seen": null,
+      "adm": null,
+      "glide": null,
+      "status": "PENDING_ASSET"
+    },
+    {
+      "id": "S7",
+      "system": "frequency_spectral",
+      "features": "68-d scale-invariant spectral shape",
+      "dim": 68,
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-shard0",
+      "seed_set": [0, 1, 2, 3, 4],
+      "source_path": "docs/results-2026-10-18.md#4",
+      "seen": 0.957,
+      "adm": 0.694,
+      "glide": 0.918,
+      "status": "reference"
+    }
+  ],
+  "wildfake_reference": {
+    "data_id": "research-handoff-wildfake-30k",
+    "protocol": "wildfake-70-15-15",
+    "seed_set": [0],
+    "model_version": "wildfake-clipdino-mean-latefusion-v1",
+    "clip_val_auroc": 0.9701,
+    "dino_mean_val_auroc": 0.9598,
+    "fusion_val_auroc": 0.9785,
+    "heldout_test_auroc": 0.9761,
+    "test_tpr_at_1pct_fpr": 0.6837,
+    "threshold": 0.8605600703803945,
+    "source_path": "PR #4 docs/MODEL_FREEZE.md"
+  },
+  "notes": [
+    "Provisional scaffold. Values are orientation values copied from tracked artifacts; regenerate before citing.",
+    "S0/S2/S4 use the two-shard fusion table; S1/S3/S7 use shard-0 runs. Do not compare across these scopes.",
+    "S2 has a shard-0 alternative: 0.788 ADM / 0.795 GLIDE in docs/results-2026-10-18.md section 12.",
+    "S4 is a comparison row; S5 is the frozen final model.",
+    "S5/S6 are late-fusion systems and have no frozen GenImage numbers yet.",
+    "Never mix GenImage rows with the WildFake reference block."
+  ]
+}
