@@ -7,9 +7,9 @@ As of 2026-11-05 HKT.
 | Workstream | Branch | PR | State |
 |---|---|---|---|
 | JT: model freeze, evaluation, handoff | `member/jt/model-freeze` | #4 | Open, latest head verified; LJ re-review requested |
-| LJ: single-image CLI | `member/ljz/inference-cli` | #7 | Draft, depends on #4 |
+| LJ: single-image CLI | `member/ljz/inference-cli` | #7 | Draft, JT-approved; depends on #4 |
 | BK: ablation matrix | `member/bk/ablation` | #3 | Draft, decisions incorporated; one provenance correction requested |
-| JC: data provenance | `member/jc/data-manifest` | #5 | Open |
+| JC: data provenance | `member/jc/data-manifest` | #5 | Open, JT-approved; rebase after #4 |
 | JC: evaluation protocol | `member/jc/evaluation-protocol` | #6 | Draft |
 
 ## Verified integration
@@ -20,9 +20,12 @@ As of 2026-11-05 HKT.
   `git diff --check main...HEAD` is clean on PR #4.
 - PR #3 head `651f708` passed `--render-only` and a cache-backed
   `l10,dino_patch_std` smoke run with seeds 0-1 and no missing keys.
-- An earlier PR #4 + PR #3 + PR #7 merge at `ef8b8cd` passed **22/22 tests** with
-  both integration groups enabled. Later changes to these branches are
-  documentation-only apart from PR #3's harness output routing.
+- The latest temporary PR #4 (`9e96a0c`) + PR #3 (`651f708`) + PR #7
+  (`e4c4c20`) merge passes **22/22 tests** with both integration groups enabled.
+  Its original pipeline passes **19/19 checks** when the local caches and raw data
+  are mounted.
+- PR #5 and PR #7 each have a JT approval. PR #3 still needs its provenance
+  correction, and PR #6 still awaits its requested independent review.
 - PR #4 contains a versioned model, test fixtures, `docs/FINAL_RESULTS.md`, and
   the research handoff.
 
