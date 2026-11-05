@@ -138,3 +138,9 @@ this is *not enough* for stable fine-grained conclusions.
 
 Apple M4 Max, 48 GB unified memory, PyTorch MPS backend. All features are frozen
 and cached to disk; downstream comparisons reuse identical arrays.
+
+## Single-image inference
+
+For the frozen detector CLI, model assets, offline operation and tests, see
+[the inference guide](docs/inference-cli.md). This CLI requires the frozen model
+handoff in PR #4.
