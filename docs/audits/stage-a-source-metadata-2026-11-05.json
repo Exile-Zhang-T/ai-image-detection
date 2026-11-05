@@ -1,0 +1,378 @@
+[
+  {
+    "dataset_id": "bitmind/GenImage_BigGAN",
+    "metadata_url": "https://huggingface.co/api/datasets/bitmind/GenImage_BigGAN?blobs=true",
+    "checked_at_utc": "2026-11-05T08:20:15.008448+00:00",
+    "revision": "5a839a1a0b695edaf95923d971ab86e9d40125f7",
+    "license_tag": null,
+    "gated": false,
+    "private": false,
+    "selected_files": [
+      {
+        "rfilename": "README.md",
+        "blobId": "b196036c5893deaaffc51a516bfe2ba9d6f02ac6",
+        "size": 289
+      },
+      {
+        "rfilename": "data/train-00000-of-00008.parquet",
+        "blobId": "9aff651eedaca34da9a3790b31d8dc4c25b5964d",
+        "size": 652468032,
+        "lfs": {
+          "sha256": "5af83a1052860a9904ebde555b4f05e8807724ef1edbe7b8d5c332bd83bfdacb",
+          "size": 652468032,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00001-of-00008.parquet",
+        "blobId": "1267d76310528b03ff991b67fb77fcbcc2412ba1",
+        "size": 629408910,
+        "lfs": {
+          "sha256": "15ad7cdb73238a453d95020be5c85e6509cbf72f37415f79e932148207d1d104",
+          "size": 629408910,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00002-of-00008.parquet",
+        "blobId": "a098b6e3840e2e4bf641d731bbe5ac5869150ed8",
+        "size": 656920795,
+        "lfs": {
+          "sha256": "7ab32c1245310bc62c7a4e0cfa827b991149aa57e7041b9651099a8923d07f27",
+          "size": 656920795,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "file_count": 10
+  },
+  {
+    "dataset_id": "bitmind/GenImage_VQDM",
+    "metadata_url": "https://huggingface.co/api/datasets/bitmind/GenImage_VQDM?blobs=true",
+    "checked_at_utc": "2026-11-05T08:20:16.230948+00:00",
+    "revision": "864fb24bdd342f6a5345b969b2f5ef8927067520",
+    "license_tag": null,
+    "gated": false,
+    "private": false,
+    "selected_files": [
+      {
+        "rfilename": "README.md",
+        "blobId": "9aebcfd1286f34c97404910c015b3610a7290967",
+        "size": 292
+      },
+      {
+        "rfilename": "data/train-00000-of-00032.parquet",
+        "blobId": "dfe4264d2eccc9a2793312e47e0705ba94c3544b",
+        "size": 577553851,
+        "lfs": {
+          "sha256": "e4975eb9729f3f65798bab3602e6b57486aade9c86ce45d830f83ae0aa0af4bf",
+          "size": 577553851,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00001-of-00032.parquet",
+        "blobId": "49cb3c644f80fcdce7ddbcfcd0ba08191f9e853f",
+        "size": 646090384,
+        "lfs": {
+          "sha256": "c01a4962f6ee70a8b767c0ff5d68c5fd993614b520a269205731a5f24b1c792c",
+          "size": 646090384,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00002-of-00032.parquet",
+        "blobId": "59bc4f14c0163da45f165aa225d6c645f32ff4cc",
+        "size": 608048956,
+        "lfs": {
+          "sha256": "13afede293d8b8fdf5f00ea845021a9eb9aa6eb7728ac8db7fd09502949c86dc",
+          "size": 608048956,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "file_count": 34
+  },
+  {
+    "dataset_id": "bitmind/GenImage_ADM",
+    "metadata_url": "https://huggingface.co/api/datasets/bitmind/GenImage_ADM?blobs=true",
+    "checked_at_utc": "2026-11-05T08:20:17.395803+00:00",
+    "revision": "1995f2193243dca5d2ccbe1fba4a932119ed6925",
+    "license_tag": null,
+    "gated": false,
+    "private": false,
+    "selected_files": [
+      {
+        "rfilename": "README.md",
+        "blobId": "7eba48227be4d8d1cab2eed595f72ff5c2de598a",
+        "size": 292
+      },
+      {
+        "rfilename": "data/train-00000-of-00046.parquet",
+        "blobId": "80ad4e6d90a8b2645a48099702582f6a34a15a02",
+        "size": 474198845,
+        "lfs": {
+          "sha256": "3288abf4e5e666f6fd691a93995983afd6a00d969a41ce97a94331e57f6e098c",
+          "size": 474198845,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00001-of-00046.parquet",
+        "blobId": "bac848364e566803d6b8bf1fe835fa5b778cd04a",
+        "size": 456336153,
+        "lfs": {
+          "sha256": "bb1139db8f6612d6571821003fc4bbe25114533d99927a936b8c0dc3496de4df",
+          "size": 456336153,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00002-of-00046.parquet",
+        "blobId": "ac5549df2530033d01ca60fe641d137d5411b322",
+        "size": 392592276,
+        "lfs": {
+          "sha256": "13ef05656b877cf2e15a06b71f3de6c5fb9507035dafe307d73f85d7a8717145",
+          "size": 392592276,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "file_count": 48
+  },
+  {
+    "dataset_id": "bitmind/GenImage_glide",
+    "metadata_url": "https://huggingface.co/api/datasets/bitmind/GenImage_glide?blobs=true",
+    "checked_at_utc": "2026-11-05T08:20:18.735227+00:00",
+    "revision": "86339ebc9f48265f699b44084c50f3569724da32",
+    "license_tag": null,
+    "gated": false,
+    "private": false,
+    "selected_files": [
+      {
+        "rfilename": "README.md",
+        "blobId": "95e3789713787c02c7c0549501a726f8a6f997e7",
+        "size": 292
+      },
+      {
+        "rfilename": "data/train-00000-of-00021.parquet",
+        "blobId": "48c76b791db3fd60d1f3975e1f9f93b37b6b4eb0",
+        "size": 608182090,
+        "lfs": {
+          "sha256": "5fa94bc3d39e373eca55bd29603b0d833ba37a5f4252198448b1a28fb9ac039d",
+          "size": 608182090,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00001-of-00021.parquet",
+        "blobId": "4b89f7b94cf0110e68efeb0707b884b23dac438c",
+        "size": 671646064,
+        "lfs": {
+          "sha256": "d9f703123bfa6e37778682525adedf88c4622eadb864be8062e9ed50a8197ff6",
+          "size": 671646064,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00002-of-00021.parquet",
+        "blobId": "8cf7c72412712c9ac5c1554efb2f787b84fab041",
+        "size": 652010767,
+        "lfs": {
+          "sha256": "d10b71dc3e0777ee5c2552dc58ac4152f8f3a414ccddb655b04517a80c2d3be4",
+          "size": 652010767,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "file_count": 23
+  },
+  {
+    "dataset_id": "Tsomaros/Imagenet-1k_validation",
+    "metadata_url": "https://huggingface.co/api/datasets/Tsomaros/Imagenet-1k_validation?blobs=true",
+    "checked_at_utc": "2026-11-05T08:20:19.997307+00:00",
+    "revision": "55405c49dece42420e68ddd5f80174f19b29ebaf",
+    "license_tag": null,
+    "gated": false,
+    "private": false,
+    "selected_files": [
+      {
+        "rfilename": "README.md",
+        "blobId": "1ea3ff0bb57729c73d953e822c6e9d2b2137c4d6",
+        "size": 27254
+      },
+      {
+        "rfilename": "data/validation-00000-of-00015.parquet",
+        "blobId": "b3a3c58413b4c669e681ed29362abf2cc0a3b722",
+        "size": 495278643,
+        "lfs": {
+          "sha256": "834de65c4e8fd824bdf621b95419d49f6ef01afced1e56d926325df49c55ba59",
+          "size": 495278643,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/validation-00001-of-00015.parquet",
+        "blobId": "f262e66e76a92294008a89f06e33181f7730caa5",
+        "size": 497264176,
+        "lfs": {
+          "sha256": "efe54de12806906a3711967505048ff9ad94ee8ceed6ff77399a12953bcb095c",
+          "size": 497264176,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/validation-00002-of-00015.parquet",
+        "blobId": "c593b1b6b4a038f1627481adfa77dbf172edb481",
+        "size": 467228537,
+        "lfs": {
+          "sha256": "e426145767e350731abe7ad610b0603b18f52df57cab2861b659007c34b5f71e",
+          "size": 467228537,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "file_count": 17
+  },
+  {
+    "dataset_id": "bitmind/GenImage_MidJourney",
+    "metadata_url": "https://huggingface.co/api/datasets/bitmind/GenImage_MidJourney?blobs=true",
+    "checked_at_utc": "2026-11-05T08:20:21.389205+00:00",
+    "revision": "583d750ace927061a1159de64ca65b82f784f661",
+    "license_tag": null,
+    "gated": false,
+    "private": false,
+    "selected_files": [
+      {
+        "rfilename": "README.md",
+        "blobId": "988c0509d03eea904d49af5831a24713608adc67",
+        "size": 295
+      },
+      {
+        "rfilename": "data/train-00000-of-00402.parquet",
+        "blobId": "40809fac6916ce408094130543cede8a77cebe82",
+        "size": 525957217,
+        "lfs": {
+          "sha256": "0451648aab92a46fd072b1bf3c02049483ad4002ef8f67c45e5e5b1f704266bd",
+          "size": 525957217,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00001-of-00402.parquet",
+        "blobId": "2c1e9949ec36f2787f9be08ae4e8198e18927613",
+        "size": 476053571,
+        "lfs": {
+          "sha256": "a4f0f98ca73840f04256676f347f2b65f455c116a4b67491fcef6cd1a187d1b9",
+          "size": 476053571,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00002-of-00402.parquet",
+        "blobId": "3b26d4fcefe048ef541951d43b92ac0a1620d321",
+        "size": 518075630,
+        "lfs": {
+          "sha256": "0e778ee9e0a89b08b2d5d5a7f0811f0cd54faf031e0ea1da68aae0609e2b0898",
+          "size": 518075630,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "file_count": 404
+  },
+  {
+    "dataset_id": "bitmind/GenImage_wukong",
+    "metadata_url": "https://huggingface.co/api/datasets/bitmind/GenImage_wukong?blobs=true",
+    "checked_at_utc": "2026-11-05T08:20:23.129090+00:00",
+    "revision": "49d7f5e14a5b8fd4e2dfffb88e6c4fc39de51e1d",
+    "license_tag": null,
+    "gated": false,
+    "private": false,
+    "selected_files": [
+      {
+        "rfilename": "README.md",
+        "blobId": "1640f6a73ac3ce9754e07a591bfe00a7f9f9250a",
+        "size": 292
+      },
+      {
+        "rfilename": "data/train-00000-of-00157.parquet",
+        "blobId": "57d9a827e79d9f0ecd55aff4f1db537e6bb2e92f",
+        "size": 499494839,
+        "lfs": {
+          "sha256": "660026732f2d840f679bc94decd8a879263ee586428f06a21e25c5c019ba26e6",
+          "size": 499494839,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00001-of-00157.parquet",
+        "blobId": "313b9fc47184ec3363d58649d469f10c932fa39e",
+        "size": 519691475,
+        "lfs": {
+          "sha256": "447821f0effcf3bf6780f6181d5611cf80f749224df99b769a1f9a3334eda145",
+          "size": 519691475,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "data/train-00002-of-00157.parquet",
+        "blobId": "c76e685f5c3e34ba0dc2910edc2bd3ce57802966",
+        "size": 524278618,
+        "lfs": {
+          "sha256": "ce6ba5e8237d7ae2f59117765145bf7de605d5bd65b8918f5b292e0fcf330d1c",
+          "size": 524278618,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "file_count": 159
+  },
+  {
+    "dataset_id": "sywang/CNNDetection",
+    "metadata_url": "https://huggingface.co/api/datasets/sywang/CNNDetection?blobs=true",
+    "checked_at_utc": "2026-11-05T08:20:24.645344+00:00",
+    "revision": "f287cf3c3e92ca2e5451ce200bab8b6f5e0175b2",
+    "license_tag": "cc-by-nc-sa-4.0",
+    "gated": false,
+    "private": false,
+    "selected_files": [
+      {
+        "rfilename": "CNN_synth_testset.zip",
+        "blobId": "aa07223304225ebcbdb3b2b55b010ce9fe9cf61b",
+        "size": 20052866587,
+        "lfs": {
+          "sha256": "d87eeff4eb6d1061f57620aa1bd54e699a18cc9860fcdc6a55bf4cf643008d85",
+          "size": 20052866587,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "c305af17d2fcaf52c00b125a2dfabfbe16e71454",
+        "size": 32
+      },
+      {
+        "rfilename": "progan_testset.zip",
+        "blobId": "445a8f629026df2663f22ef13be115effdf62054",
+        "size": 834177578,
+        "lfs": {
+          "sha256": "206c39e2b12395680c50cc631cfeecc6ca51db0cb1ac543b0a9558e4a11e7d8b",
+          "size": 834177578,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "progan_val.zip",
+        "blobId": "a7c8216e4e1966c693b9bdc895bd8f60c17b6455",
+        "size": 830792545,
+        "lfs": {
+          "sha256": "7bce9385bde5407875bb829e321f812db53587e59611e105caf6175cf323f002",
+          "size": 830792545,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "file_count": 12
+  }
+]
