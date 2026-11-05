@@ -1,6 +1,6 @@
 # AI 图像检测探索阶段报告
 
-日期：2026-10-19  
+日期：2026-10-19<br>
 工作目录：`/Users/zhangjintong/HKUST/HKUST-CV/Uncharted`
 
 ## 结论摘要
