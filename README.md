@@ -23,6 +23,7 @@ unstable unless shard-level uncertainty is reported.
 | Theory notes | [`docs/theory.md`](docs/theory.md) |
 | Literature survey (114 papers) | [`docs/literature-survey.md`](docs/literature-survey.md) |
 | Final results and claim boundary | [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) |
+| Team branch and merge status | [`docs/TEAM_STATUS.md`](docs/TEAM_STATUS.md) |
 
 ## Key results
 
