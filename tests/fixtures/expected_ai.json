@@ -1,0 +1,7 @@
+{
+  "sample": "ai_biggan_sample.jpg",
+  "source": "GenImage BigGAN, first sample",
+  "expected_label": "ai",
+  "model_score": 0.9897354599926206,
+  "absolute_tolerance": 0.0005
+}

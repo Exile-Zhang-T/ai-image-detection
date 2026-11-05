@@ -1,0 +1,132 @@
+{
+  "protocol": {
+    "train": "WildFake 30k, all generators",
+    "test": "parent GenImage two 3000-row real shards",
+    "seeds": 1,
+    "genimage_rows": 6000
+  },
+  "results": {
+    "ADM/dino_mean": [
+      {
+        "seed": 0,
+        "auroc": 0.6269755277777778,
+        "real_mean": 0.5965054631233215,
+        "fake_mean": 0.4432205259799957
+      }
+    ],
+    "ADM/clip": [
+      {
+        "seed": 0,
+        "auroc": 0.8827438055555555,
+        "real_mean": 0.49518460035324097,
+        "fake_mean": 0.08905494213104248
+      }
+    ],
+    "ADM/clip_mean_concat": [
+      {
+        "seed": 0,
+        "auroc": 0.8748146944444444,
+        "real_mean": 0.6215165853500366,
+        "fake_mean": 0.14979900419712067
+      }
+    ],
+    "ADM/patch_clean": [
+      {
+        "seed": 0,
+        "auroc": 0.6551109375,
+        "real_mean": 0.5251367688179016,
+        "fake_mean": 0.4030793011188507
+      }
+    ],
+    "ADM/mean_clip_0.5": [
+      {
+        "seed": 0,
+        "auroc": 0.7894256527777778,
+        "real_mean": 0.5458450317382812,
+        "fake_mean": 0.2661377489566803
+      }
+    ],
+    "GLIDE/dino_mean": [
+      {
+        "seed": 0,
+        "auroc": 0.6702461944444444,
+        "real_mean": 0.5965054631233215,
+        "fake_mean": 0.3952591121196747
+      }
+    ],
+    "GLIDE/clip": [
+      {
+        "seed": 0,
+        "auroc": 0.8788644444444446,
+        "real_mean": 0.49518460035324097,
+        "fake_mean": 0.09071915596723557
+      }
+    ],
+    "GLIDE/clip_mean_concat": [
+      {
+        "seed": 0,
+        "auroc": 0.8604823611111112,
+        "real_mean": 0.6215165853500366,
+        "fake_mean": 0.1670011579990387
+      }
+    ],
+    "GLIDE/patch_clean": [
+      {
+        "seed": 0,
+        "auroc": 0.42337109375,
+        "real_mean": 0.5251367688179016,
+        "fake_mean": 0.5682233572006226
+      }
+    ],
+    "GLIDE/mean_clip_0.5": [
+      {
+        "seed": 0,
+        "auroc": 0.8117374444444445,
+        "real_mean": 0.5458450317382812,
+        "fake_mean": 0.24298913776874542
+      }
+    ]
+  },
+  "summary": {
+    "ADM/dino_mean": {
+      "auroc_mean": 0.6269755277777778,
+      "auroc_std": 0.0
+    },
+    "ADM/clip": {
+      "auroc_mean": 0.8827438055555555,
+      "auroc_std": 0.0
+    },
+    "ADM/clip_mean_concat": {
+      "auroc_mean": 0.8748146944444444,
+      "auroc_std": 0.0
+    },
+    "ADM/patch_clean": {
+      "auroc_mean": 0.6551109375,
+      "auroc_std": 0.0
+    },
+    "ADM/mean_clip_0.5": {
+      "auroc_mean": 0.7894256527777778,
+      "auroc_std": 0.0
+    },
+    "GLIDE/dino_mean": {
+      "auroc_mean": 0.6702461944444444,
+      "auroc_std": 0.0
+    },
+    "GLIDE/clip": {
+      "auroc_mean": 0.8788644444444446,
+      "auroc_std": 0.0
+    },
+    "GLIDE/clip_mean_concat": {
+      "auroc_mean": 0.8604823611111112,
+      "auroc_std": 0.0
+    },
+    "GLIDE/patch_clean": {
+      "auroc_mean": 0.42337109375,
+      "auroc_std": 0.0
+    },
+    "GLIDE/mean_clip_0.5": {
+      "auroc_mean": 0.8117374444444445,
+      "auroc_std": 0.0
+    }
+  }
+}

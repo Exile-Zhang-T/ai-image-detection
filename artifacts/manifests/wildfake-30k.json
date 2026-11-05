@@ -1,0 +1,78 @@
+{
+  "data_id": "research-handoff-wildfake-30k",
+  "created_at": "2026-11-05",
+  "source_workspace": "local Uncharted research workspace",
+  "tracked_handoff": "research/wildfake",
+  "feature_caches": [
+    {
+      "name": "wildfake_features.npz",
+      "rows": 30000,
+      "bytes": 126099511,
+      "sha256": "e77d55a50a8308f1bf6c469c2f608c96da27a7c6110000154243fda354831089",
+      "contains": "CLIP layer-10 CLS, DINO patch std, labels, groups, conditions"
+    },
+    {
+      "name": "wildfake_patch_features_corrected.npz",
+      "rows": 30000,
+      "bytes": 88875052,
+      "sha256": "6946d17ea99b8a7218a54fa64ea41e260db480abd76d68663fb0d029811f15e7",
+      "contains": "29 patch statistics, native DINO CLS and mean-token features"
+    },
+    {
+      "name": "wildfake_dino_canon_mean.npz",
+      "rows": 30000,
+      "bytes": 85657760,
+      "sha256": "0460137a2d0e4e204f42acc022d82de82fd7eac02594c63c702ef58b3e87cb48",
+      "contains": "canonical DINO CLS and mean-token features"
+    }
+  ],
+  "result_files": {
+    "tracked_directory": "research/wildfake/results",
+    "count": 114
+  },
+  "scripts": {
+    "tracked_directory": "research/wildfake/scripts",
+    "count": 118
+  },
+  "datasets": {
+    "wildfake_sample": {
+      "rows": 30000,
+      "fake": 19500,
+      "real": 10500,
+      "generators": 26,
+      "real_sources": 6
+    },
+    "external_validation": [
+      "OpenFakeTiny",
+      "GenImage ADM/GLIDE",
+      "StyleGAN3",
+      "ProGAN",
+      "OpenFake Reddit"
+    ]
+  },
+  "protocol": {
+    "wildfake_split": "70/15/15 group x condition stratified",
+    "wildfake_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "repository_genimage_split": "50/15/35",
+    "repository_genimage_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "feature_cache_distribution": {
+    "platform": "Kaggle dataset",
+    "id": "exile86/uncharted-wildfake-30k-feature-handoff",
+    "url": "https://www.kaggle.com/datasets/exile86/uncharted-wildfake-30k-feature-handoff",
+    "visibility": "private",
+    "status": "ready"
+  }
+}

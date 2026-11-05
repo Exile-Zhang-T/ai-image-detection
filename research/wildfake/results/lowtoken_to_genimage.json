@@ -1,0 +1,31 @@
+{
+  "rows": 200,
+  "results": {
+    "low32": {
+      "per_fake": {
+        "ADM": {
+          "auroc_mean": 0.43282499999999996,
+          "auroc_std": 0.030369326630664696
+        },
+        "GLIDE": {
+          "auroc_mean": 0.318905,
+          "auroc_std": 0.022675953122195332
+        }
+      },
+      "pooled_mean": 0.375865
+    },
+    "mean": {
+      "per_fake": {
+        "ADM": {
+          "auroc_mean": 0.4065,
+          "auroc_std": 0.05009295609165026
+        },
+        "GLIDE": {
+          "auroc_mean": 0.5861799999999999,
+          "auroc_std": 0.03702741686912551
+        }
+      },
+      "pooled_mean": 0.49634
+    }
+  }
+}
