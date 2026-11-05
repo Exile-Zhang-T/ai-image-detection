@@ -27,3 +27,18 @@ Append contributions under the relevant member heading; preserve other members' 
 - Expanded the initial manifest with explicit identity requirements and a claim-status matrix. No pipeline, results, paper or teammate implementation changed.
 - Cross-member questions for JT/LJ/BK/YR are recorded in the audit/PR for confirmation; no resolution or experimental PASS is implied.
 - This entry is carried by the A2 commit; its push evidence is appended after publication succeeds.
+
+### A2 publication evidence
+
+- Commit: [`fd99b0d774a686c755b6886d41bbbedc91a796e5`](https://github.com/Exile-Zhang-T/ai-image-detection/commit/fd99b0d774a686c755b6886d41bbbedc91a796e5), `docs(data): map pipeline provenance and audit gaps [JC]`.
+- Remote branch verified at **2026-11-05 16:27:09 +08:00** by `git ls-remote`; returned the same full SHA. Draft PR #5 updated after this push.
+- Before commit: five fetch/audit/source-metadata mappings agreed; 12 local Markdown links and 19 baseline-pinned source references resolved; protected implementation/result/paper paths had no diff; staged/unstaged `diff --check` passed.
+
+### 2026-11-05 — Stage A / unit A3: validation and handoff
+
+- Added exact timestamped bounded-check commands, exit codes and outputs, plus the [Stage A report](docs/audits/stage-a-report-2026-11-05.md).
+- Successfully parsed 43 tracked Python files and checked five source mappings. Ran existing rank-AUC and canonicalization functions in isolation on synthetic inputs; scope explicitly excludes models, real images and cache alignment.
+- Actual environment/audit/pipeline commands failed on missing dependencies; direct `aidetect.data` import failed independently. No 19-check PASS claimed; no real-data experiment or new leakage-control implementation run.
+- Stage A status PARTIAL. Historical `docs/verification.md`, teammate code, experimental numbers, paper and presentation remain unchanged. Stage B-E and teammate review/merge remain pending.
+- A3's full SHA and actual remote verification timestamp are published in Draft PR #5 and the final handoff after push; a commit cannot contain its own final hash.
+- Final artifact gate resolved 22 local Markdown links and 19 baseline-pinned source references, validated eight metadata records and retained all four actual failed runtime/import outcomes. Protected paths remained unchanged.

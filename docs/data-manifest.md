@@ -97,3 +97,13 @@ The [Stage A code audit](audits/stage-a-code-audit-2026-11-05.md) provides basel
 | Do all documents describe the same shard population? | UNVERIFIED. Verification's one-shard scope, summary JSON's two-shard note and README's three-shard claims require per-result lineage. |
 
 A future approved per-sample manifest should bind `dataset_id`, immutable dataset revision, shard/archive member, row/source-image ID, local raw SHA-256, binary label and its rule, semantic class/domain, generator, parent identity for variants, processing condition, split/seed/fold and feature-cache row. These fields are requirements for follow-up, **not a claim that such a sample manifest exists today**. Actual row inventory and source-level leakage testing remain outstanding.
+
+## 8. Current validation evidence and handoff
+
+See the [Stage A report](audits/stage-a-report-2026-11-05.md) and [exact bounded-validation commands/results](audits/stage-a-validation-2026-11-05.json).
+
+Actual attempts to run `check_env.py`, `audit_data.py` and `verify_pipeline.py` exited 1 on missing dependencies. A direct adapter import independently failed with `No module named 'aidetect.data'`. `data/raw` and the four inspected feature caches are absent. **None of the full pipeline's 19 checks ran.**
+
+Available checks passed at their limited scope: all 43 tracked Python files parse; five configured pilot paths agree with audit configuration and fetched metadata; the existing rank-AUC function agrees with a pairwise reference on three synthetic cases; three existing canonicalizers agree on one synthetic image. These do not establish real-image deduplication, cache alignment, historical metrics or full experiment reproducibility.
+
+Stage A status is **PARTIAL** due to the explicit evidence/reproduction gaps. [Draft PR #5](https://github.com/Exile-Zhang-T/ai-image-detection/pull/5) is the review surface. Stage B-E remain pending the user's independent review and authorization.
