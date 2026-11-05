@@ -11,7 +11,7 @@ YYYY-MM-DD | Member [TAG] | Branch | Commit/PR | Delivered artifact | Reviewer
 
 ## Entries
 
-2026-11-05 | ZHANG, Jintong [JT] | `member/jt/model-freeze` | PR #4 (`266af9d`, `83b2943`, `4611012`, `0d068a3`, `6149d47`, `abf33f8`) | Packaged data module, frozen detector, runtime backend, reference fixtures, WildFake handoff, diffusion-residual negative result, strict LORSO correction, and explicit cache-index alignment | Reviewer: LI, Jinzhang (`lijz0128`)
+2026-11-05 | ZHANG, Jintong [JT] | `member/jt/model-freeze` | PR #4 (`266af9d`, `83b2943`, `4611012`, `0d068a3`, `6149d47`, `abf33f8`, `ef8b8cd`, `522bd5b`) | Packaged data module, frozen detector, runtime backend, reference fixtures, WildFake handoff, diffusion and LORSO corrections, cache-index alignment, Python floor, and paper-safe result map | Reviewer: LI, Jinzhang (`lijz0128`)
 
 ## Audit rules
 
