@@ -6,6 +6,8 @@ Model version: `wildfake-clipdino-mean-latefusion-v1`
 
 Freeze date: 2026-11-05
 
+Runtime requirement: Python 3.10 or newer.
+
 ## Final detector
 
 The final detector is a two-branch late fusion:

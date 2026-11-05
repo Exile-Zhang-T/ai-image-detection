@@ -152,5 +152,8 @@ this is *not enough* for stable fine-grained conclusions.
 
 ## Environment
 
+Python **3.10 or newer** is required. The contributor and integration tests
+target Python 3.10+ and the latest NumPy/PyTorch dependency ranges.
+
 Apple M4 Max, 48 GB unified memory, PyTorch MPS backend. All features are frozen
 and cached to disk; downstream comparisons reuse identical arrays.
