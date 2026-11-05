@@ -28,7 +28,7 @@
   ],
   "result_files": {
     "tracked_directory": "research/wildfake/results",
-    "count": 114
+    "count": 115
   },
   "scripts": {
     "tracked_directory": "research/wildfake/scripts",
@@ -74,5 +74,20 @@
     "url": "https://www.kaggle.com/datasets/exile86/uncharted-wildfake-30k-feature-handoff",
     "visibility": "private",
     "status": "ready"
+  },
+  "diffusion_residual_pilot": {
+    "features": "research/wildfake/results/wildfake_diffusion_residual.npz",
+    "features_sha256": "eddc95d714d3c7e2d3bb7f4a3a9c90bcd0255c8cb2f5da66e31d096216714a6d",
+    "evaluation": "research/wildfake/results/wildfake_diffusion_eval.json",
+    "evaluation_sha256": "2189f8d89e52ca45fb32e8d2e3a085f1a4663d06d3bc48899dfb68caddabfe7a",
+    "rows": 980,
+    "model": "CompVis/stable-diffusion-v1-4",
+    "timesteps": [
+      100,
+      300,
+      500,
+      700
+    ],
+    "verdict": "Weak as a standalone detector; lowers LOGO macro when added to CLIP+DINO"
   }
 }

@@ -48,6 +48,7 @@ kaggle datasets download \
 | OpenFake/Reddit transfer | `research/wildfake/results/wildfake_to_openfake_with_reddit.json` |
 | StyleGAN3 transfer | `research/wildfake/results/wildfake_to_stylegan3.json` |
 | spectral negative result | `research/wildfake/results/wildfake_spectral_eval.json` |
+| diffusion-prior residual | `research/wildfake/results/wildfake_diffusion_eval.json` |
 
 ## Feature-cache verification
 
@@ -88,3 +89,21 @@ The evidence supports a bounded result:
   problem is solved.
 
 The final model freeze is in `docs/MODEL_FREEZE.md`.
+
+## Diffusion-prior residual verdict
+
+The SD1.4 UNet residual pilot contains 980 selected WildFake samples and four
+timesteps: 100, 300, 500 and 700. Its corrected group-stratified evaluation gives:
+
+| Method | Pooled AUROC | Macro AUROC | GAN macro | Diffusion macro |
+|---|---:|---:|---:|---:|
+| residual, all 22 features | 0.593 | 0.612 | 0.447 | 0.703 |
+| residual, MSE columns | 0.563 | 0.576 | 0.432 | 0.647 |
+| residual, profile columns | 0.536 | 0.549 | 0.401 | 0.618 |
+| CLIP + DINO patch-std baseline | 0.965 | 0.979 | 0.932 | 0.992 |
+| CLIP+DINO plus residual | 0.976 | 0.984 | 0.960 | 0.990 |
+
+Leave-one-generator-out residual macro is 0.592 (GAN 0.416, diffusion 0.688).
+The CLIP+DINO patch-std baseline reaches LOGO macro 0.947; adding the residual
+reduces it to 0.942. The residual is a weak standalone cue with no reliable
+incremental benefit, so it is not accepted as a new primary mechanism.

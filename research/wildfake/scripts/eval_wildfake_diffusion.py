@@ -1,4 +1,4 @@
-"""Evaluate the SD2.1 diffusion-prior residual pilot on WildFake."""
+"""Evaluate the public SD1.4 diffusion-prior residual pilot on WildFake."""
 
 from __future__ import annotations
 
@@ -13,11 +13,40 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from eval_wildfake import fit, predict, stratified_split
+from eval_wildfake import fit, predict
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAN = {"BigGAN", "starGAN", "styleGAN", "DF-GAN", "GALIP", "GigaGAN"}
 OTHER = {"VQGAN", "VQVAE", "MAGE", "MAE"}
+
+
+def group_stratified_split(groups, conditions, seed, val_frac=0.15, test_frac=0.15):
+    """Split each group while preserving its condition mix.
+
+    The diffusion pilot has two samples per group x condition, which is too
+    small for a three-way cell split. Splitting at the group level keeps every
+    generator in train, validation and test while retaining conditions within
+    each split.
+    """
+    rng = np.random.RandomState(seed)
+    train, val, test = [], [], []
+    for group in sorted(set(groups)):
+        idx = np.flatnonzero(groups == group)
+        rng.shuffle(idx)
+        n = len(idx)
+        n_test = max(1, int(round(test_frac * n)))
+        n_val = max(1, int(round(val_frac * n)))
+        while n_test + n_val >= n:
+            if n_test >= n_val and n_test > 1:
+                n_test -= 1
+            elif n_val > 1:
+                n_val -= 1
+            else:
+                break
+        test.extend(idx[:n_test].tolist())
+        val.extend(idx[n_test:n_test + n_val].tolist())
+        train.extend(idx[n_test + n_val:].tolist())
+    return np.asarray(train), np.asarray(val), np.asarray(test)
 
 
 def macro(per):
@@ -50,7 +79,7 @@ def main():
     x_res = s["features"].astype(np.float32)
     x_clip = np.c_[c["l10"][idx], c["dino"][idx]]
     print("residual", x_res.shape, "clip", x_clip.shape)
-    tr, va, te = stratified_split(groups, conditions, 0)
+    tr, va, te = group_stratified_split(groups, conditions, 0)
     result = {}
     feature_sets = {
         "mse": x_res[:, [0, 4, 8, 12]],
@@ -61,6 +90,7 @@ def main():
         ("residual_all", feature_sets["all"]),
         ("residual_mse", feature_sets["mse"]),
         ("residual_profile", feature_sets["profile"]),
+        ("clip_dino_patchstd", x_clip),
         ("fusion", np.c_[x_clip, feature_sets["all"]]),
     ):
         sc, clf = fit(x[tr], y[tr], x[va], y[va], 0)
@@ -80,8 +110,9 @@ def main():
               "gan", result[name]["gan"],
               "diffusion", result[name]["diffusion"])
 
-    # LOGO on residual only and fusion.
+    # LOGO on residual only, the existing core representation, and fusion.
     for name, x in (("residual", feature_sets["all"]),
+                    ("clip_dino_patchstd", x_clip),
                     ("fusion", np.c_[x_clip, feature_sets["all"]])):
         heldout = {}
         for g in sorted(set(groups[y == 1])):

@@ -143,3 +143,5 @@ Source cache checksums are recorded in
   generator performance must be read from the separate LOGO experiments.
 - This freeze chooses one implementation artifact. It does not erase the
   negative evidence for patch-only, low-token, spectral, or one-class methods.
+- The separately evaluated SD1.4 diffusion-prior residual is weak as a standalone
+  detector and is not part of the frozen inference bundle.
