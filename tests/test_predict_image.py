@@ -5,6 +5,7 @@ import json
 import os
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -82,6 +83,17 @@ class InferenceContractTests(unittest.TestCase):
         factory.assert_called_once_with(self.model, device='cpu', allow_download=True)
         detector.predict.assert_called_once_with(self.image)
         self.assertEqual(result['prediction'], 'ai')
+
+    def test_corrupt_bundle_reports_error_without_traceback(self):
+        import sys
+        import types
+        module = types.ModuleType('aidetect.model_runner')
+        module.FrozenDetector = mock.Mock(side_effect=zipfile.BadZipFile('invalid zip'))
+        package = types.ModuleType('aidetect')
+        package.__path__ = []
+        with mock.patch.dict(sys.modules, {'aidetect': package, 'aidetect.model_runner': module}):
+            with self.assertRaisesRegex(cli.InferenceError, 'invalid zip'):
+                cli.predict(self.image, self.model)
 
 
 @unittest.skipUnless(os.environ.get('RUN_MODEL_INTEGRATION') == '1', 'requires model weights in local cache')
