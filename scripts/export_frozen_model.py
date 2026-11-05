@@ -39,6 +39,10 @@ def parse_args() -> argparse.Namespace:
         "--model-version",
         default="wildfake-clipdino-mean-latefusion-v1",
     )
+    parser.add_argument(
+        "--feature-cache-dataset-id",
+        default="exile86/uncharted-wildfake-30k-feature-handoff",
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--threshold-quantile", type=float, default=0.99)
     return parser.parse_args()
@@ -52,6 +56,7 @@ def main() -> int:
         args.model_out,
         args.report_out,
         model_version=args.model_version,
+        feature_cache_dataset_id=args.feature_cache_dataset_id,
         random_state=args.seed,
         threshold_quantile=args.threshold_quantile,
     )

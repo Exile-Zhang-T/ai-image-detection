@@ -125,12 +125,19 @@ class FreezeModelTests(unittest.TestCase):
                 model_path,
                 report_path,
                 model_version="test-cache-v1",
+                feature_cache_dataset_id="owner/private-features",
                 random_state=0,
             )
             bundle = load_model_bundle(model_path)
             self.assertTrue(model_path.exists())
             self.assertTrue(report_path.exists())
             self.assertEqual(report["model_version"], "test-cache-v1")
+            self.assertEqual(
+                report["data"]["feature_cache_dataset_id"],
+                "owner/private-features",
+            )
+            self.assertEqual(report["data"]["clip_cache"], "clip.npz")
+            self.assertEqual(report["data"]["dino_cache"], "dino.npz")
             self.assertEqual(report["data"]["fake"], int(np.sum(ai)))
             self.assertEqual(report["data"]["real"], int(np.sum(cache_real)))
             self.assertEqual(report["label_mapping"], {"0": "real", "1": "ai"})

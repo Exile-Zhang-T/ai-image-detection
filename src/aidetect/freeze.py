@@ -213,6 +213,7 @@ def build_bundle_from_caches(
     report_path: str | Path,
     *,
     model_version: str,
+    feature_cache_dataset_id: str | None = None,
     random_state: int = 0,
     threshold_quantile: float = 0.99,
 ) -> dict:
@@ -305,10 +306,11 @@ def build_bundle_from_caches(
             },
         },
         "data": {
-            "clip_cache": str(clip_cache),
+            "clip_cache": clip_cache.name,
             "clip_cache_sha256": _sha256(clip_cache),
-            "dino_cache": str(dino_cache),
+            "dino_cache": dino_cache.name,
             "dino_cache_sha256": _sha256(dino_cache),
+            "feature_cache_dataset_id": feature_cache_dataset_id,
             "rows": int(len(index)),
             "fake": int(np.sum(ai_labels == 1)),
             "real": int(np.sum(ai_labels == 0)),
