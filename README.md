@@ -22,6 +22,7 @@ unstable unless shard-level uncertainty is reported.
 | Verification record | [`docs/verification.md`](docs/verification.md) |
 | Theory notes | [`docs/theory.md`](docs/theory.md) |
 | Literature survey (114 papers) | [`docs/literature-survey.md`](docs/literature-survey.md) |
+| Final results and claim boundary | [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) |
 
 ## Key results
 
