@@ -57,3 +57,16 @@ Append contributions under the relevant member heading; preserve other members' 
 - Added the protocol matrix and source/split/condition/selection contract, separating fixed BigGAN transfer, shared-real LOGO, unverified paired-domain holdout, class holdout, WildFake W-SEEN/LOGO and target-calibrated/target-informed diagnostics.
 - Inspected original adapter and frozen model in JT PR4 at `c252df621956f0d226cc96714d8b0de2aaf06b67`; no replacement adapter, production change, large download or global environment mutation.
 - This entry is carried by B1; publication receipt follows after actual push. Stage C is not authorized.
+
+### B1 publication receipt
+
+- Commit [`a69707f937dd3ec8b4cce38649dfc99119378470`](https://github.com/Exile-Zhang-T/ai-image-detection/commit/a69707f937dd3ec8b4cce38649dfc99119378470), `docs(eval): define evaluation protocol governance [JC]`; remote SHA verified at 2026-11-05 16:48:55 +08:00.
+- Immediately created separate [Draft PR #6](https://github.com/Exile-Zhang-T/ai-image-detection/pull/6) at 16:49:21 +08:00, base main. Four local links, main merge base and absence of Stage A ancestry checked; staged/unstaged diff checks passed.
+
+### 2026-11-05 — Stage B / B2: identity contract and synthetic validation
+
+- Added the cache identity contract and standalone read-only standard-library CLI; no production fusion, adapter, inference or ablation implementation changed.
+- Added 20 synthetic CLI tests for reordered/missing/truncated rows, absent/invalid metadata, identity/label/parent/split mismatches and valid branch-specific preprocessing. Full discovery passes at the stated synthetic scope.
+- TDD evidence: initial CLI test failed for missing implementation; added rejection cases failed against the minimal accepting implementation (17 tests, 61 failed subcase assertions). Additional parent/assignment cases exposed four failed assertions; final 20 tests pass after strict validation. Initial host TEMP permission error was isolated; scratch moved inside workspace. Seed/fold mismatch fixtures were made uniform per sidecar to distinguish schema rejection from cross-cache mismatch.
+- The output explicitly states declared-metadata scope and `feature_bytes_verified=false`; it cannot certify actual cache bytes, complete population or real-image leakage.
+- Noted PR4's partial index checks and conditional common-coordinate risk for JT confirmation; did not modify the exporter. Publication receipt follows after push.
