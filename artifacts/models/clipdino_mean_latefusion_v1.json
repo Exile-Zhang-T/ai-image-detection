@@ -5,6 +5,8 @@
     "clip_cache_sha256": "e77d55a50a8308f1bf6c469c2f608c96da27a7c6110000154243fda354831089",
     "dino_cache": "wildfake_patch_features_corrected.npz",
     "dino_cache_sha256": "6946d17ea99b8a7218a54fa64ea41e260db480abd76d68663fb0d029811f15e7",
+    "dino_cache_rows": 30000,
+    "dino_index_identity": true,
     "feature_cache_dataset_id": "exile86/uncharted-wildfake-30k-feature-handoff",
     "fake": 19500,
     "protocol": "group x condition stratified 70/15/15",

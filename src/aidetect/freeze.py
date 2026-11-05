@@ -234,14 +234,21 @@ def build_bundle_from_caches(
 
     if index.ndim != 1 or np.any(index < 0) or np.any(index >= len(clip)):
         raise ValueError("DINO cache index is outside the CLIP cache")
-    if len(np.unique(index)) != len(index):
-        raise ValueError("DINO cache index contains duplicates")
+    if len(index) != len(clip) or len(np.unique(index)) != len(clip):
+        raise ValueError("DINO cache must cover each CLIP row exactly once")
     if not np.array_equal(clip_y[index], dino_y):
         raise ValueError("clip and dino labels do not align")
     if not np.array_equal(groups[index], dino_groups):
         raise ValueError("clip and dino groups do not align")
     if not np.array_equal(conditions[index], dino_conditions):
         raise ValueError("clip and dino conditions do not align")
+
+    # The corrected DINO cache can be stored in a different row order. Reorder
+    # it to CLIP's canonical index before positional training.
+    identity_index = bool(np.array_equal(index, np.arange(len(clip))))
+    order = np.argsort(index)
+    dino = dino[order]
+    dino_y = dino_y[order]
 
     # Cached WildFake labels use 0=fake and 1=real. The frozen model uses
     # 0=real and 1=AI, so invert the label before fitting.
@@ -310,6 +317,8 @@ def build_bundle_from_caches(
             "clip_cache_sha256": _sha256(clip_cache),
             "dino_cache": dino_cache.name,
             "dino_cache_sha256": _sha256(dino_cache),
+            "dino_cache_rows": int(len(index)),
+            "dino_index_identity": identity_index,
             "feature_cache_dataset_id": feature_cache_dataset_id,
             "rows": int(len(index)),
             "fake": int(np.sum(ai_labels == 1)),

@@ -13,7 +13,7 @@ private local workspace.
 The selected research implementation is under `research/wildfake/`:
 
 - `scripts/`: all 118 evaluation and extraction scripts from the exploration;
-- `results/`: all 114 JSON result files;
+- `results/`: result JSON files through the 2026-11-05 corrections;
 - `kaggle_notebooks/`: the exact Kaggle extraction and diffusion-pilot code;
 - `docs/`: the exploration state, log, findings, data protocol, synthesis, and
   mechanism registry.

@@ -145,6 +145,54 @@ class FreezeModelTests(unittest.TestCase):
             self.assertEqual(np.asarray(bundle["dino_coef"]).shape, (2,))
             self.assertGreaterEqual(report["test"]["auroc"], 0.9)
 
+    def test_export_reorders_permuted_dino_rows_by_index(self):
+        try:
+            from aidetect.freeze import build_bundle_from_caches
+        except (ImportError, AttributeError) as exc:
+            self.fail(f"bundle export API is incomplete: {exc}")
+
+        n = 80
+        cache_real = (np.arange(n) % 5 == 0).astype(np.int64)
+        ai = 1 - cache_real
+        groups = np.where(np.arange(n) < n // 2, "A", "B")
+        conditions = np.where(np.arange(n) % 2 == 0, "jpeg", "png")
+        clip = np.c_[ai * 2.0, (1 - ai) * -1.5].astype(np.float32)
+        dino = np.c_[ai * 1.8, (1 - ai) * -1.2].astype(np.float32)
+        order = np.random.RandomState(7).permutation(n)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            clip_path = root / "clip.npz"
+            dino_path = root / "dino.npz"
+            model_path = root / "model.npz"
+            report_path = root / "report.json"
+            np.savez_compressed(
+                clip_path,
+                l10=clip,
+                y=cache_real,
+                group=groups.astype(str),
+                condition=conditions.astype(str),
+            )
+            np.savez_compressed(
+                dino_path,
+                mean_tokens=dino[order],
+                index=order,
+                y=cache_real[order],
+                group=groups[order].astype(str),
+                condition=conditions[order].astype(str),
+            )
+            report = build_bundle_from_caches(
+                clip_path,
+                dino_path,
+                model_path,
+                report_path,
+                model_version="permuted-v1",
+                random_state=0,
+            )
+
+        self.assertGreaterEqual(report["test"]["auroc"], 0.9)
+        self.assertEqual(report["data"]["dino_cache_rows"], n)
+
 
 if __name__ == "__main__":
     unittest.main()
