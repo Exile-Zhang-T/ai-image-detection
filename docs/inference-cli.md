@@ -1,16 +1,22 @@
-# Single-image CLI scaffold
+# Single-image inference
 
-The frozen model and inference assets are pending. This scaffold validates input
-and defines the output contract; it deliberately returns an error instead of a
-prediction until a real backend is integrated.
+This CLI depends on the frozen model and `FrozenDetector` from PR #4. Install
+the project requirements, then run:
 
 ```sh
-python scripts/predict_image.py IMAGE --model MODEL_ASSET
+python scripts/predict_image.py path/to/image.jpg
+python scripts/predict_image.py path/to/image.png --model path/to/bundle.npz --device cpu
 python -m unittest discover -s tests -v
 ```
 
-Pillow is required. JPEG and PNG are supported. The backend will run offline by
-default; `--allow-download` is reserved for explicit opt-in when the real backend
-is available. Successful output will include `model_score`, `threshold`,
-`prediction`, `model_version`, and `calibrated_probability` (null until validated).
-The label mapping and model version come from the frozen backend, not this scaffold.
+CPU is the default; `--device mps` is optional. Backbone weights are loaded from
+the local Hugging Face cache by default. To permit downloading missing weights,
+add `--allow-download`. The bundle defaults to
+`artifacts/models/clipdino_mean_latefusion_v1.npz` relative to the repository.
+The output is JSON containing `model_score`, `threshold`, `prediction`,
+`model_version` and `calibrated_probability` (currently null). The score is not
+a calibrated probability. See `docs/MODEL_FREEZE.md` for its limits.
+
+With the frozen bundle, fixtures, dependencies and cached backbone weights in
+place, run `RUN_MODEL_INTEGRATION=1 python -m unittest discover -s tests -v`
+to check the reference PNG and JPEG scores on CPU without network access.
