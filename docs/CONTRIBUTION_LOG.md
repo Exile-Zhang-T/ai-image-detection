@@ -11,7 +11,7 @@ YYYY-MM-DD | Member [TAG] | Branch | Commit/PR | Delivered artifact | Reviewer
 
 ## Entries
 
-2026-11-05 | ZHANG, Jintong [JT] | `member/jt/model-freeze` | `docs/MODEL_FREEZE.md`, `src/aidetect/inference.py`, `src/aidetect/freeze.py`, `scripts/export_frozen_model.py` | Frozen CLIP+DINO-mean detector and validated inference bundle | Reviewer: pending
+2026-11-05 | ZHANG, Jintong [JT] | `member/jt/model-freeze` | PR #4 (`266af9d`, `83b2943`) | Packaged data module, frozen CLIP+DINO-mean detector, runtime backend, reference fixtures, and WildFake handoff | Reviewer: LI, Jinzhang (`lijz0128`)
 
 ## Audit rules
 
