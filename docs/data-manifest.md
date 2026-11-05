@@ -82,3 +82,18 @@ No blanket licensing clearance is claimed. Do not distribute raw images based on
 6. In Stage C, run source-level duplicate/leakage controls on approved inputs. In Stage E, reconcile all 19 historical verification records with their actual artifacts and applicability.
 
 The historical [`verification.md`](verification.md) is preserved. It needs scoped follow-up evidence; its old PASS statements are not evidence that this clean checkout passes today. Stage A does not change model-freezing decisions, inference CLI, ablations or paper/presentation artifacts.
+
+## 7. Code-to-claim audit and identity requirements
+
+The [Stage A code audit](audits/stage-a-code-audit-2026-11-05.md) provides baseline-pinned code references and the detailed verification follow-up inventory.
+
+| Question | Current finding / evidence status |
+|---|---|
+| Is LOGO implemented anywhere? | VERIFIED-CODE in `crossmodel_experiment.py`: five fake-generator holdouts with a fixed shared real pool; it is a different protocol from excluding a generator's paired real domain. GenImage default evaluation is fixed BigGAN transfer. |
+| Are cache rows proven aligned? | UNVERIFIED. Fusion truncates to minimum source lengths and joins by index; CLIP/DINO caches do not persist stable sample identity in the reviewed writes. |
+| Are real images proven disjoint? | UNVERIFIED by source identity. Verification asserts index disjointness, not exact/perceptual image deduplication across partitions/shards. |
+| Are labels/class distributions proven correct? | Binary source labels are configured in code. Semantic class mappings, actual counts, corrupt-image skips and class coverage require the missing adapter and real inputs. |
+| Are conditions interchangeable? | No such evidence. Degradation uses projected CLIP global features; the README's final detector uses L10 CLS. Raw/bilinear/Lanczos/flip/degradation caches need separate condition keys. |
+| Do all documents describe the same shard population? | UNVERIFIED. Verification's one-shard scope, summary JSON's two-shard note and README's three-shard claims require per-result lineage. |
+
+A future approved per-sample manifest should bind `dataset_id`, immutable dataset revision, shard/archive member, row/source-image ID, local raw SHA-256, binary label and its rule, semantic class/domain, generator, parent identity for variants, processing condition, split/seed/fold and feature-cache row. These fields are requirements for follow-up, **not a claim that such a sample manifest exists today**. Actual row inventory and source-level leakage testing remain outstanding.
