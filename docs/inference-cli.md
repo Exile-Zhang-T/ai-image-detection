@@ -1,7 +1,7 @@
 # Single-image inference
 
-This CLI depends on the frozen model and `FrozenDetector` from PR #4. Install
-the project requirements, then run:
+This CLI depends on the frozen model and `FrozenDetector` from PR #4. Use
+Python 3.10 or later and install the project requirements, then run:
 
 ```sh
 python scripts/predict_image.py path/to/image.jpg
