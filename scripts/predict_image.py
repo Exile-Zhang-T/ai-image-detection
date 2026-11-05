@@ -5,6 +5,7 @@ import argparse
 import json
 import math
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,7 @@ def predict(image_path, model_path, allow_download=False, *, backend=None, devic
             result = detector.predict(image_path)
         except InferenceError:
             raise
-        except (ImportError, OSError, RuntimeError, ValueError, KeyError) as exc:
+        except (ImportError, OSError, RuntimeError, ValueError, KeyError, zipfile.BadZipFile) as exc:
             raise InferenceError(f'Model inference failed: {exc}') from exc
     else:
         result = backend(image_path, model_path, allow_download=allow_download)
