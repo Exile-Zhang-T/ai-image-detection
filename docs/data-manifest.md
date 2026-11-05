@@ -107,3 +107,13 @@ Actual attempts to run `check_env.py`, `audit_data.py` and `verify_pipeline.py` 
 Available checks passed at their limited scope: all 43 tracked Python files parse; five configured pilot paths agree with audit configuration and fetched metadata; the existing rank-AUC function agrees with a pairwise reference on three synthetic cases; three existing canonicalizers agree on one synthetic image. These do not establish real-image deduplication, cache alignment, historical metrics or full experiment reproducibility.
 
 Stage A status is **PARTIAL** due to the explicit evidence/reproduction gaps. [Draft PR #5](https://github.com/Exile-Zhang-T/ai-image-detection/pull/5) is the review surface. Stage B-E remain pending the user's independent review and authorization.
+
+## 9. Review closure addendum — 2026-11-05
+
+The user reported completion of an independent GPT-6 review and conditionally authorized Stage B. At closure inspection PR #5 still had its original three commits and no GitHub review submissions or comments. This is a user-reported independent review, not a teammate GitHub approval.
+
+The missing-adapter finding above applies to **main at the stated baseline**. A trustworthy original implementation is now visible in JT's unmerged [PR #4](https://github.com/Exile-Zhang-T/ai-image-detection/pull/4): [parquet_source.py at c252df6](https://github.com/Exile-Zhang-T/ai-image-detection/blob/c252df621956f0d226cc96714d8b0de2aaf06b67/src/aidetect/data/parquet_source.py). The baseline's unanchored `data/` ignore rule matches `src/aidetect/data/`; JT's packaging change anchors it to `/data/`. The module iterates physical shard rows and exposes `Sample.index`, while skipping image-opening exceptions; downstream historical cache writes still do not retain that index. This code was inspected, not executed or copied into this branch. Historical cache order/bytes remain UNVERIFIED.
+
+JT's [proposed model freeze](https://github.com/Exile-Zhang-T/ai-image-detection/blob/c252df621956f0d226cc96714d8b0de2aaf06b67/docs/MODEL_FREEZE.md) describes a **different** system: 768-d CLIP L10 CLS plus native-image DINO patch **mean**, independent probes and 50:50 late fusion, evaluated on a WildFake 70/15/15 in-distribution split. It must not be conflated with the baseline README's GenImage patch-std concatenation or with LOGO. These are inspected branch declarations/code, not currently reproduced metrics or an agent decision to change the model.
+
+The Stage A documents are ready for teammate review; **full experimental reproduction remains BLOCKED** on the current main checkout. Stage B proceeds separately from latest main under the user's new authorization. Earlier audit results and timestamps remain historical snapshots.

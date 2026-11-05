@@ -42,3 +42,10 @@ Append contributions under the relevant member heading; preserve other members' 
 - Stage A status PARTIAL. Historical `docs/verification.md`, teammate code, experimental numbers, paper and presentation remain unchanged. Stage B-E and teammate review/merge remain pending.
 - A3's full SHA and actual remote verification timestamp are published in Draft PR #5 and the final handoff after push; a commit cannot contain its own final hash.
 - Final artifact gate resolved 22 local Markdown links and 19 baseline-pinned source references, validated eight metadata records and retained all four actual failed runtime/import outcomes. Protected paths remained unchanged.
+
+### 2026-11-05 — Stage A review closure
+
+- User reported independent GPT-6 review and conditionally authorized Stage B. GitHub recheck found PR #5 open/Draft at `d6c008e`, three commits, no review submissions/comments or teammate commits.
+- Added the necessary scope correction: the original adapter exists in JT's unmerged PR #4 (`c252df621956f0d226cc96714d8b0de2aaf06b67`); it remains absent on baseline main. Recorded the ignore-rule cause, physical row-index exposure, and remaining cache identity gap without copying implementation.
+- Distinguished JT's proposed WildFake DINO-mean late-fusion freeze from the historical GenImage DINO-std concatenation. No freeze decision or metrics changed; full reproduction remains BLOCKED.
+- Verified reviewer identities: BK = `hpyunq` through PR #3 / issue #2; LJ = `lijz0128` through issue #1 and JT's contribution log. Both appear as repository write collaborators. Ready/review-request outcomes and this closure commit's publication receipt are recorded in PR #5 after the operations succeed.
