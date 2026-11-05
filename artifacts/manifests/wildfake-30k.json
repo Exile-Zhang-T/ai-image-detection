@@ -28,7 +28,7 @@
   ],
   "result_files": {
     "tracked_directory": "research/wildfake/results",
-    "count": 115
+    "count": 116
   },
   "scripts": {
     "tracked_directory": "research/wildfake/scripts",
@@ -89,5 +89,11 @@
       700
     ],
     "verdict": "Weak as a standalone detector; lowers LOGO macro when added to CLIP+DINO"
+  },
+  "lorso_correction": {
+    "evaluation": "research/wildfake/results/wildfake_lorso_corrected_5seed.json",
+    "evaluation_sha256": "0506258d242bb19d70d1b1493f3741588c92b6a8c0b6eb32466fa2c676225b02",
+    "seeds": 5,
+    "finding": "Strict held-out real-source AUROC ranges from 0.579 to 0.942"
   }
 }

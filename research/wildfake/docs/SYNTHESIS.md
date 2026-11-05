@@ -96,7 +96,7 @@ Numbers are mean AUROC over three data shards, five seeds where applicable.
 | OpenFake one-class | CLIP+DINO, real only | — | Mahalanobis .403; kNN .428; IsolationForest .446 | new-family .381/.372/.386 | falsified; modern fakes sit near the real manifold |
 | Spectral / noise residual | 28 residual/spectrum features | — | OpenFake .650/.669; WildFake LOGO .749 | WildFake fusion .9363 vs CLIP .9346; StyleGAN .536 vs .532 | weak; rejected as a GAN fix |
 | WildFake 26-generator LOGO | CLIP+DINO | — | macro .9346 ±.0992 | GAN .842 ±.171 vs diffusion .963 ±.025; StyleGAN .532 [.478,.582], StarGAN .685 [.638,.726] | decisive failure boundary |
-| WildFake LORSO | CLIP+DINO + val threshold | — | AUROC .967–.986 | held-out-real FPR 1.05–1.65%, TPR .60–.83 | threshold transfers within WildFake sources, not to Reddit |
+| WildFake strict LORSO | CLIP+DINO + val threshold | — | corrected five-seed AUROC .579–.942 | ImageNet .758; LAION-5B .579 | old .967–.986 retracted after real-source leakage fix |
 | Reddit target calibration | isotonic / temperature on labeled Reddit | — | isotonic ECE .254→.051; AUROC .812→.799 | FPR 4.2%→7.5%; temperature ECE .272 | fixes confidence, not ranking/tail FPR |
 | CLIP/DINO disagreement | two probes, abstention | — | error-detection AUROC .78–.81 | 50% coverage: TPR@1% FPR .72–.79 vs .44–.55 full; retained GAN errors still 53–83% | useful triage, not a GAN fix |
 | Representation ablation | CLIP-only / DINO-only / concat | — | macro .9244 / .8606 / .9346 | GAN .8118 / .7766 / .8421; StyleGAN .470 / — / .532 | neither encoder solves GAN faces |

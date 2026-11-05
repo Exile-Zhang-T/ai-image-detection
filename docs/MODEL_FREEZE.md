@@ -138,6 +138,9 @@ Source cache checksums are recorded in
 
 - High-quality GAN faces remain the weakest slice.
 - Real-world social-media images remain substantially harder than WildFake.
+- Corrected strict leave-one-real-source-out AUROC ranges from 0.579
+  (LAION-5B) to 0.942 (Church); ImageNet is 0.758. Source shift remains a major
+  limitation.
 - The model score is not calibrated.
 - The final deployment checkpoint is trained across all generators; unseen
   generator performance must be read from the separate LOGO experiments.

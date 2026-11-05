@@ -49,6 +49,7 @@ kaggle datasets download \
 | StyleGAN3 transfer | `research/wildfake/results/wildfake_to_stylegan3.json` |
 | spectral negative result | `research/wildfake/results/wildfake_spectral_eval.json` |
 | diffusion-prior residual | `research/wildfake/results/wildfake_diffusion_eval.json` |
+| corrected strict LORSO, 5 seeds | `research/wildfake/results/wildfake_lorso_corrected_5seed.json` |
 
 ## Feature-cache verification
 
@@ -107,3 +108,22 @@ Leave-one-generator-out residual macro is 0.592 (GAN 0.416, diffusion 0.688).
 The CLIP+DINO patch-std baseline reaches LOGO macro 0.947; adding the residual
 reduces it to 0.942. The residual is a weak standalone cue with no reliable
 incremental benefit, so it is not accepted as a new primary mechanism.
+
+## LORSO correction
+
+The earlier `wildfake_lorso.json` is **superseded**. Its mask accidentally
+included the named held-out real source in training and validation. The corrected
+strict protocol excludes that source everywhere except test:
+
+| Held-out real source | AUROC, mean +/- std | TPR at 1% FPR |
+|---|---:|---:|
+| AFHQ | 0.9408 +/- 0.0056 | 0.6460 +/- 0.0315 |
+| CelebA-HQ | 0.9397 +/- 0.0053 | 0.5648 +/- 0.0803 |
+| Church | 0.9419 +/- 0.0082 | 0.5498 +/- 0.0575 |
+| FFHQ | 0.9029 +/- 0.0107 | 0.4315 +/- 0.0572 |
+| ImageNet | 0.7580 +/- 0.0172 | 0.1065 +/- 0.0637 |
+| LAION-5B | 0.5794 +/- 0.0123 | 0.0228 +/- 0.0103 |
+
+The previous 0.967-0.986 range must not be cited. The large drop for ImageNet and
+LAION-5B shows that real-source shift, rather than a shared process signal,
+explains a major part of the old result.

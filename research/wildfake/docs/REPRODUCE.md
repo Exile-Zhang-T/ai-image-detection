@@ -157,8 +157,8 @@ $PY scripts/eval_wildfake.py --protocol seen --seeds 1 \
   --out results/wildfake_seen.json
 $PY scripts/eval_wildfake.py --protocol logo \
   --out results/wildfake_logo.json
-$PY scripts/eval_wildfake.py --protocol lorso \
-  --out results/wildfake_lorso.json
+$PY scripts/eval_wildfake.py --protocol lorso --seeds 5 \
+  --out results/wildfake_lorso_corrected_5seed.json
 $PY scripts/wildfake_logo_ci.py
 $PY scripts/eval_wildfake_representations.py
 $PY scripts/eval_wildfake_gan_transfer.py

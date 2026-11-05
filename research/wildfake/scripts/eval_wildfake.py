@@ -65,6 +65,72 @@ def predict(sc, clf, x):
     return clf.predict_proba(sc.transform(x))[:, 1]
 
 
+def real_source_masks(y, groups, train_index, val_index, test_index, heldout):
+    """Return strict leave-one-real-source-out masks.
+
+    All fake rows are available for fitting and validation unless their
+    generator is held out. Real rows from ``heldout`` appear only in test.
+    """
+    # This script uses 1=fake and 0=real.
+    is_fake = y == 1
+    matched_real = (y == 0) & (groups == heldout)
+    other_real = (y == 0) & (groups != heldout)
+    train = is_fake[train_index] | other_real[train_index]
+    val = is_fake[val_index] | other_real[val_index]
+    test = is_fake[test_index] | matched_real[test_index]
+    return train, val, test
+
+
+def evaluate_lorso(x, y, groups, conditions, seeds):
+    """Evaluate strict leave-one-real-source-out over multiple seeds."""
+    metric_names = (
+        "auroc",
+        "tpr_at_fpr1",
+        "threshold_tpr_at_real_fpr1",
+        "threshold_fpr",
+    )
+    runs = {
+        str(source): {name: [] for name in metric_names}
+        for source in sorted(set(groups[y == 0]))
+    }
+    for seed in range(seeds):
+        tr, va, te = stratified_split(groups, conditions, seed)
+        for heldout in sorted(runs):
+            train_mask, val_mask, test_mask = real_source_masks(
+                y, groups, tr, va, te, heldout
+            )
+            sc, clf = fit(
+                x[tr][train_mask],
+                y[tr][train_mask],
+                x[va][val_mask],
+                y[va][val_mask],
+                seed,
+            )
+            p = predict(sc, clf, x[te][test_mask])
+            yt = y[te][test_mask]
+            threshold = float(
+                np.quantile(
+                    predict(sc, clf, x[va][val_mask & (y[va] == 0)]),
+                    0.99,
+                )
+            )
+            values = metrics(yt, p, yt == 0, threshold)
+            for name in metric_names:
+                runs[heldout][name].append(float(values[name]))
+            print("lorso", seed, heldout, values, flush=True)
+    return {
+        source: {
+            name: {
+                "mean": float(np.mean(values)),
+                "std": float(np.std(values)),
+                "values": values,
+            }
+            for name, values in per_metric.items()
+        }
+        for source, per_metric in runs.items()
+    }
+
+
 def metrics(y, p, real_mask, threshold=None):
     fpr, tpr, _ = roc_curve(y, p)
     if threshold is None:
@@ -172,23 +238,9 @@ def main():
         }
 
     if args.protocol in ("lorso", "both"):
-        tr, va, te = stratified_split(groups, conditions, 0)
-        lorso = {}
-        for heldout in real_groups:
-            train_mask = (y[tr] == 1) | (groups[tr] != heldout)
-            val_mask = (y[va] == 1) | (groups[va] != heldout)
-            test_mask = (y[te] == 1) | (groups[te] != heldout)
-            sc, clf = fit(x[tr][train_mask], y[tr][train_mask],
-                          x[va][val_mask], y[va][val_mask], 0)
-            p = predict(sc, clf, x[te][test_mask])
-            yt = y[te][test_mask]
-            rt = yt == 0
-            threshold = float(np.quantile(
-                predict(sc, clf, x[va][val_mask & (y[va] == 0)]), 0.99
-            ))
-            lorso[heldout] = metrics(yt, p, rt, threshold)
-            print("lorso", heldout, lorso[heldout])
-        result["protocols"]["lorso"] = lorso
+        result["protocols"]["lorso"] = evaluate_lorso(
+            x, y, groups, conditions, args.seeds
+        )
 
     print(json.dumps(result["protocols"].get("logo", {}).get("summary", {}), indent=2))
     with open(args.out, "w") as fh:

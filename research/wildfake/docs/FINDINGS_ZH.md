@@ -143,7 +143,7 @@ mean/CLIP，局部 pilot 不能升格。
 | 频谱/噪声残差（28 维） | OpenFake 0.650/0.669；WildFake LOGO 0.749 | 弱，不能解决 GAN |
 | 频谱 + CLIP+DINO | OpenFake 0.9252→0.9258；WildFake 0.9346→0.9363 | 增益极小；StyleGAN 0.532→0.536 |
 | WildFake 26 生成器 LOGO | 宏平均 0.9346；扩散 0.963；GAN 0.842 | **清晰边界结果** |
-| WildFake 留一真实源 | AUROC 0.967–0.986；FPR 1.05–1.65% | 真实源内阈值基本可用 |
+| WildFake 严格留一真实源（更正） | 5-seed AUROC 0.579–0.942；ImageNet 0.758 | 旧 0.967–0.986 因留出真实源泄漏而撤回 |
 | CLIP/DINO 分歧分流 | 50% 覆盖时 TPR@1% FPR 0.72–0.79；全量 0.44–0.55 | 可做人审分流，不能修复 GAN |
 | 表示消融（LOGO） | CLIP 0.924 / DINO 0.861 / 拼接 0.935；GAN 0.812/0.777/0.842 | 换编码器也不解决 GAN |
 | Few-shot 覆盖 | DF-GAN 2 张 0.962；StarGAN 20 张 0.941；StyleGAN 400 张 0.819（base 0.532） | 多数 GAN 少量标注可覆盖，StyleGAN 例外 |

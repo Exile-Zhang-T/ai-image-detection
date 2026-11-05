@@ -186,8 +186,10 @@ consolidated phase report is `PHASE_REPORT_2026-10-19.md`.
 - **CLIP/DINO disagreement is useful for triage, not repair:** error-detection
   AUROC 0.78–0.81; at 50% coverage TPR@1% FPR 0.72–0.79 versus 0.44–0.55 full;
   retained StyleGAN errors still 77–83%.
-- **WildFake LORSO:** held-out real source AUROC 0.967–0.986; validation-fixed
-  FPR 1.05–1.65%; TPR 0.60–0.83. Reddit remains much worse.
+- **WildFake strict LORSO (corrected 2026-11-05):** five-seed held-out
+  real-source AUROC is 0.579 (LAION-5B) to 0.942 (Church); ImageNet is 0.758.
+  The earlier 0.967–0.986 result is retracted because the held-out real source
+  leaked into fitting. See `CORRECTIONS_2026-11-05.md`.
 
 ## Running jobs
 
