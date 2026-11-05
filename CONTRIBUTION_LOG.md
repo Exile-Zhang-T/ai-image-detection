@@ -70,3 +70,15 @@ Append contributions under the relevant member heading; preserve other members' 
 - TDD evidence: initial CLI test failed for missing implementation; added rejection cases failed against the minimal accepting implementation (17 tests, 61 failed subcase assertions). Additional parent/assignment cases exposed four failed assertions; final 20 tests pass after strict validation. Initial host TEMP permission error was isolated; scratch moved inside workspace. Seed/fold mismatch fixtures were made uniform per sidecar to distinguish schema rejection from cross-cache mismatch.
 - The output explicitly states declared-metadata scope and `feature_bytes_verified=false`; it cannot certify actual cache bytes, complete population or real-image leakage.
 - Noted PR4's partial index checks and conditional common-coordinate risk for JT confirmation; did not modify the exporter. Publication receipt follows after push.
+
+### B2 publication receipt
+
+- Commit [`5ba4e0251cc689dac06b8a9d86ea3cf959630701`](https://github.com/Exile-Zhang-T/ai-image-detection/commit/5ba4e0251cc689dac06b8a9d86ea3cf959630701), `test(data): add strict cache identity sidecar audit [JC]`; remote SHA verified 2026-11-05 16:56:38 +08:00. Draft PR6 updated afterward.
+- Pre-commit full test discovery passed all 20 synthetic tests; syntax/local-link and staged/unstaged diff checks passed. This is not a real-cache or 19-check pipeline PASS.
+
+### 2026-11-05 — Stage B / B3: representation and result provenance
+
+- Added representation and 12-row result evidence matrices, scoped single/two/three-shard claims, explicit historical-vs-current structural checks, bounded validation JSON and Stage B report.
+- Independently checked official small model config JSONs and JT's tracked 29,748-byte probe bundle: widths 768/512/384 as applicable, bundle hash/shape/threshold consistent with report. No backbone download, fitting, inference or metric reproduction.
+- Current branch: 20 synthetic tests pass; 45 tracked Python files parse. Main-based adapter import and original pipeline attempt fail on missing module/sklearn; full reproduction remains BLOCKED. Owner questions remain open; Stage B status PARTIAL.
+- No global environment, original production code, historical results, paper or ablation modifications. Stage C is not executed. Final publication SHA/time is recorded in PR6 and the final handoff after actual push.
