@@ -50,8 +50,8 @@ Out of scope:
 | S2 | DINO patch std | DINOv2-small patch-token std, native input | 384 | L2 LR, C grid | reference (two-shard) | pending | `summary_metrics.json#fusion` |
 | S3 | DINO mean | DINOv2-small patch-token mean, native input | 384 | L2 LR, C grid (freeze C=1.0) | reference (shard 0) | reference (val 0.9598) | `results-2026-10-18.md` §12; `MODEL_FREEZE.md` |
 | S4 | CLIP + patch-std concat | S0 + S2, block-standardised | 1152 | L2 LR, C grid | reference (two-shard) | pending | `summary_metrics.json#fusion` |
-| S5 | CLIP + DINO-mean late fusion | S0 + S3, separate scalers/probes, 50:50 positive-probability average | 768 + 384 | two probes, C 0.01/1.0 | `PENDING_ASSET` | **frozen final** (val 0.9785, test 0.9761) | PR #4 `docs/MODEL_FREEZE.md` |
-| S6 | Canonicalised fusion | S0 + DINO mean on canonical images, 50:50 late fusion | 768 + 384 | two probes | `PENDING_ASSET` | `PENDING_ASSET` | `wildfake_dino_canon_mean.npz` |
+| S5 | CLIP + DINO-mean late fusion | S0 + S3, separate scalers/probes, 50:50 positive-probability average | 768 + 384 | two probes, C 0.01/1.0 | `PENDING_ASSET` | **frozen final** (val 0.9785, test 0.9761) | GenImage: `PENDING_ASSET`; WildFake: PR #4 `docs/MODEL_FREEZE.md` |
+| S6 | Canonicalised fusion | S0 + DINO mean on canonical images, 50:50 late fusion | 768 + 384 | two probes | `PENDING_ASSET` | `PENDING_ASSET` | GenImage: `PENDING_ASSET`; WildFake: `wildfake_dino_canon_mean.npz` |
 | S7 | Frequency/spectral baseline | 68-d scale-invariant spectral shape | 68 | L2 LR | reference (shard 0) | pending | `results-2026-10-18.md` §4 |
 
 Notes:

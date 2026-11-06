@@ -33,8 +33,8 @@ or Reddit results. The protocol and data labels are part of the number.
 | S2 | DINO patch std | 0.9717 | 0.7672 | 0.6518 | `repo-2026-10-18` / two-shard | `summary_metrics.json#fusion` | reference |
 | S3 | DINO mean | 0.997 | 0.749 | 0.860 | `repo-2026-10-18` / shard 0 | `results-2026-10-18.md` §12 | reference |
 | S4 | CLIP + patch-std concat | 0.9995 | 0.8774 | 0.8657 | `repo-2026-10-18` / two-shard | `summary_metrics.json#fusion` | reference |
-| S5 | CLIP + DINO-mean late fusion | — | — | — | `repo-2026-10-18` / pending | PR #4 `MODEL_FREEZE.md` | `PENDING_ASSET` |
-| S6 | Canonicalised fusion | — | — | — | `repo-2026-10-18` / pending | `wildfake_dino_canon_mean.npz` | `PENDING_ASSET` |
+| S5 | CLIP + DINO-mean late fusion | — | — | — | `repo-2026-10-18` / pending | `PENDING_ASSET` | `PENDING_ASSET` |
+| S6 | Canonicalised fusion | — | — | — | `repo-2026-10-18` / pending | `PENDING_ASSET` | `PENDING_ASSET` |
 | S7 | Frequency/spectral | 0.957 | 0.694 | 0.918 | `repo-2026-10-18` / shard 0 | `results-2026-10-18.md` §4 | reference |
 
 ## 3. Comparability notes
@@ -48,9 +48,11 @@ or Reddit results. The protocol and data labels are part of the number.
    table; it is exactly why `data_id`, `protocol`, and `source_path` are columns.
 3. **S4 is a comparison, not the final system.** The frozen final is S5
    (`wildfake-clipdino-mean-latefusion-v1`).
-4. **S5/S6 have no frozen GenImage numbers.** They are late-fusion systems, not
-   single-key probes, and `scripts/ablation_matrix.py` does not evaluate them in
-   single-key mode. They stay pending unless a dedicated run is authorised.
+4. **S5/S6 have no frozen GenImage numbers or sources.** They are late-fusion
+   systems, not single-key probes, and `scripts/ablation_matrix.py` does not
+   evaluate them in single-key mode. Their `source_path` is `PENDING_ASSET`; the
+   WildFake numbers live only in §4, under the WildFake data_id. Do not attach a
+   WildFake path to a GenImage row.
 5. **S7 is the proposal baseline.** It reuses the existing spectral features and
    result table; it is not a new model.
 
