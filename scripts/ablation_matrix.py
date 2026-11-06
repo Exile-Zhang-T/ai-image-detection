@@ -9,8 +9,9 @@ Two modes:
   default (run mode)
       Load a combined feature cache (real/biggan/adm/glide), fit the same L2
       logistic probe for each requested feature key, and report AUROC on the seen
-      and unseen generators. The cache is gitignored; if it is absent the script
-      exits with ``PENDING_ASSET`` instead of inventing numbers.
+      and unseen generators. The default cache is ``features_3shard.npz``
+      (pooled over three shards). The cache is gitignored; if it is absent the
+      script exits with ``PENDING_ASSET`` instead of inventing numbers.
 
 The script is self-contained on purpose: it does not import ``aidetect``, because
 ``src/aidetect/data/`` is missing on main and would make a clean clone fail at
@@ -39,6 +40,13 @@ SOURCES = ("real", "biggan", "adm", "glide")
 SEEN_SOURCE = "biggan"
 UNSEEN = ("adm", "glide")
 
+SCOPE_CORRECTION = (
+    "fusion rows are pooled over three shards (README.md; "
+    "replication.pooled), not two-shard; the summary _note's 'two-shard' "
+    "matches the layers table, not fusion. Historical GenImage DINO rows are "
+    "canonical 128/Lanczos/q90, not native."
+)
+
 
 def _fmt(value: object) -> str:
     if isinstance(value, (int, float)):
@@ -61,6 +69,8 @@ def render_reference(summary_path: Path) -> int:
     print(f"# Reference tables from {summary_path}")
     if note:
         print(f"\n> {note}\n")
+        if "two-shard" in note.lower():
+            print(f"> **Scope correction:** {SCOPE_CORRECTION}\n")
 
     fusion = data.get("fusion") or {}
     systems = fusion.get("systems") or []
@@ -230,8 +240,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--protocol",
-        default="genimage-50-15-35",
-        help="protocol identifier; WildFake 70/15/15 is not implemented here",
+        default="genimage-50-15-35-pooled-3shard",
+        help=(
+            "protocol identifier recorded in the output; the default cache is "
+            "the 3-shard pooled file, so pass a shard-0 value explicitly for a "
+            "shard-0 cache; WildFake 70/15/15 is not implemented here"
+        ),
     )
     parser.add_argument("--seeds", type=int, default=5, help="number of seeds")
     parser.add_argument(
