@@ -10,8 +10,10 @@ Two modes:
       Load a combined feature cache (real/biggan/adm/glide), fit the same L2
       logistic probe for each requested feature key, and report AUROC on the seen
       and unseen generators. The default cache is ``features_3shard.npz``
-      (pooled over three shards). The cache is gitignored; if it is absent the
-      script exits with ``PENDING_ASSET`` instead of inventing numbers.
+      (pooled over three shards). The run artifact defaults to
+      ``experiments/ablation_run.json`` (gitignored), not the curated table at
+      ``results/ablation_summary.json``. The cache is gitignored; if it is absent
+      the script exits with ``PENDING_ASSET`` instead of inventing numbers.
 
 The script is self-contained on purpose: it does not import ``aidetect``, because
 ``src/aidetect/data/`` is missing on main and would make a clean clone fail at
@@ -34,7 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SUMMARY = ROOT / "experiments" / "summary_metrics.json"
 DEFAULT_CACHE = ROOT / "experiments" / "features_3shard.npz"
-DEFAULT_OUT = ROOT / "results" / "ablation_summary.json"
+DEFAULT_OUT = ROOT / "experiments" / "ablation_run.json"
+PROTECTED_OUT = ROOT / "results" / "ablation_summary.json"
 
 SOURCES = ("real", "biggan", "adm", "glide")
 SEEN_SOURCE = "biggan"
@@ -252,7 +255,15 @@ def parse_args() -> argparse.Namespace:
         "--out",
         type=Path,
         default=DEFAULT_OUT,
-        help=f"JSON output path (default: {DEFAULT_OUT})",
+        help=f"JSON output path for a run artifact (default: {DEFAULT_OUT})",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help=(
+            "allow run mode to overwrite the curated table at "
+            "results/ablation_summary.json"
+        ),
     )
     return parser.parse_args()
 
@@ -262,6 +273,16 @@ def main() -> int:
 
     if args.render_only:
         return render_reference(args.summary)
+
+    if args.out.resolve() == PROTECTED_OUT.resolve() and not args.force:
+        print(
+            "error: refusing to overwrite the curated table "
+            f"{PROTECTED_OUT}; run mode emits a different schema. "
+            "Use --out experiments/ablation_run.json, or pass --force to "
+            "replace the curated table.",
+            file=sys.stderr,
+        )
+        return 2
 
     if not args.cache.is_file():
         print(f"PENDING_ASSET: feature cache not found: {args.cache}", file=sys.stderr)

@@ -10,6 +10,18 @@ final paper table: the final table will use `research-handoff-wildfake-30k` and 
 frozen model in PR #4. Every cell below is either sourced or marked
 `PENDING_ASSET`; nothing is estimated.
 
+## Nov 9 snapshot
+
+- **Numbers and rows frozen at `2af7f02`** (2026-11-07). This note is metadata;
+  no numeric changes after the snapshot.
+- **Scope:** GenImage 8-row ablation matrix, harness, and provisional table for
+  the Nov 9 milestone.
+- **Evidence:** GenImage rows are `DOCUMENTED-ONLY`; S5/S6 are `PENDING_ASSET`;
+  there is no sample-level manifest.
+- **Not the paper-final table:** the final WildFake table is Nov 22.
+- **Reproduction:** `python scripts/ablation_matrix.py --render-only`.
+  Cache-backed runs write `experiments/ablation_run.json`, not this table.
+
 ## 1. Protocol
 
 | field | value |
@@ -107,8 +119,11 @@ python scripts/ablation_matrix.py \
   --cache /path/to/features_3shard.npz \
   --keys l10,dino_patch_std \
   --protocol genimage-50-15-35-pooled-3shard \
-  --out results/ablation_summary.json
+  --out experiments/ablation_run.json
 ```
+
+The run artifact is gitignored and does not modify `results/ablation_summary.json`.
+The harness refuses to overwrite that curated table unless `--force` is passed.
 
 Late fusion (S5/S6) must be regenerated with a dedicated late-fusion script or from
 the frozen bundle; the single-key harness above is not sufficient.
