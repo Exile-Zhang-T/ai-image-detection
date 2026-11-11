@@ -1,0 +1,89 @@
+{
+  "created_at": "2026-11-05T07:59:49+00:00",
+  "data": {
+    "clip_cache": "wildfake_features.npz",
+    "clip_cache_sha256": "e77d55a50a8308f1bf6c469c2f608c96da27a7c6110000154243fda354831089",
+    "dino_cache": "wildfake_patch_features_corrected.npz",
+    "dino_cache_sha256": "6946d17ea99b8a7218a54fa64ea41e260db480abd76d68663fb0d029811f15e7",
+    "dino_cache_rows": 30000,
+    "dino_index_identity": true,
+    "feature_cache_dataset_id": "exile86/uncharted-wildfake-30k-feature-handoff",
+    "fake": 19500,
+    "protocol": "group x condition stratified 70/15/15",
+    "random_state": 0,
+    "real": 10500,
+    "rows": 30000,
+    "split": {
+      "test": 4508,
+      "train": 20984,
+      "validation": 4508
+    }
+  },
+  "label_mapping": {
+    "0": "real",
+    "1": "ai"
+  },
+  "model": {
+    "bundle_sha256": "2cfa3e8d43973894c98db27b1361f2d4292b626b33f4ab4cd5164a4b40272a86",
+    "clip_selected_c": 0.01,
+    "clip_validation_auroc": 0.9700635947698919,
+    "dino_selected_c": 1.0,
+    "dino_validation_auroc": 0.9598141128921204,
+    "fusion_validation_auroc": 0.97847189229943
+  },
+  "model_version": "wildfake-clipdino-mean-latefusion-v1",
+  "preprocessing": {
+    "clip": {
+      "dimension": 768,
+      "feature": "hidden_states[10][:, 0]",
+      "input": "RGB resize 128x128 Lanczos, JPEG quality 90",
+      "model_id": "openai/clip-vit-base-patch32"
+    },
+    "dino": {
+      "dimension": 384,
+      "feature": "mean(last_hidden_state[:, 1:], axis=1)",
+      "input": "native RGB through AutoImageProcessor",
+      "model_id": "facebook/dinov2-small"
+    },
+    "fusion": "mean of two balanced L2 logistic positive-class probabilities",
+    "threshold": {
+      "decision": "score > threshold",
+      "rule": "quantile(0.99, validation real scores)",
+      "value": 0.8605600703803945
+    }
+  },
+  "test": {
+    "auroc": 0.976056857459583,
+    "per_generator": {
+      "ADM": 0.9707583691371285,
+      "BigGAN": 0.9786016380236306,
+      "DALLE2": 0.9652535356247762,
+      "DALLE3": 0.9917147780164698,
+      "DDIM": 0.9672619047619048,
+      "DDPM": 0.9679108485499464,
+      "DF-GAN": 0.9939581095596133,
+      "GALIP": 0.9898854278553526,
+      "GigaGAN": 0.9772869674185464,
+      "Imagen": 0.9943832796276405,
+      "MAE": 0.9969566774078052,
+      "MAGE": 0.9607780612244897,
+      "Midjourney_v4": 0.9908588435374149,
+      "Midjourney_v5": 0.9897567579663444,
+      "OriginalSD": 0.996296544933763,
+      "PersonalizedSD_Dreambooth": 0.9901036072323667,
+      "PersonalizedSD_Finetune": 0.9906798245614036,
+      "SDXL": 0.9807778374507697,
+      "SD_ControlNet": 0.9805652524167561,
+      "SD_LoRA": 0.9899413712853563,
+      "SD_LyCORIS": 0.9889399838882922,
+      "VQDM": 0.9726436627282492,
+      "VQGAN": 0.994170694593627,
+      "VQVAE": 0.9814435642678124,
+      "starGAN": 0.9546522556390977,
+      "styleGAN": 0.8218984962406015
+    },
+    "threshold_fpr": 0.009398496240601503,
+    "threshold_tpr": 0.6830357142857143,
+    "tpr_at_fpr_1pct": 0.6837225274725275
+  }
+}

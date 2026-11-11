@@ -1,0 +1,7 @@
+{
+  "sample": "real_imagenet_sample.png",
+  "source": "ImageNet validation, first sample",
+  "expected_label": "real",
+  "model_score": 0.6502269765005974,
+  "absolute_tolerance": 0.0005
+}

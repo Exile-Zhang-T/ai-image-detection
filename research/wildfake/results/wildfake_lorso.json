@@ -1,0 +1,100 @@
+{
+  "protocol": {
+    "n": 30000,
+    "n_fake": 19500,
+    "n_real": 10500,
+    "generators": [
+      "ADM",
+      "BigGAN",
+      "DALLE2",
+      "DALLE3",
+      "DDIM",
+      "DDPM",
+      "DF-GAN",
+      "GALIP",
+      "GigaGAN",
+      "Imagen",
+      "MAE",
+      "MAGE",
+      "Midjourney_v4",
+      "Midjourney_v5",
+      "OriginalSD",
+      "PersonalizedSD_Dreambooth",
+      "PersonalizedSD_Finetune",
+      "SDXL",
+      "SD_ControlNet",
+      "SD_LoRA",
+      "SD_LyCORIS",
+      "VQDM",
+      "VQGAN",
+      "VQVAE",
+      "starGAN",
+      "styleGAN"
+    ],
+    "real_sources": [
+      "afhq",
+      "celebahq",
+      "church",
+      "ffhq",
+      "imagenet",
+      "laion5b"
+    ],
+    "conditions": [
+      "Blur sigma=0.5",
+      "Blur sigma=1.0",
+      "Blur sigma=2.0",
+      "CenterCrop 80%",
+      "ColorJitter +-20%",
+      "JPEG q=30",
+      "JPEG q=50",
+      "JPEG q=70",
+      "JPEG q=90",
+      "Noise sigma=0.02",
+      "Noise sigma=0.05",
+      "Noise sigma=0.10",
+      "Resize 0.25x",
+      "Resize 0.5x"
+    ],
+    "seeds": 1
+  },
+  "protocols": {
+    "lorso": {
+      "afhq": {
+        "auroc": 0.9673461641741719,
+        "tpr_at_fpr1": 0.603021978021978,
+        "threshold_tpr_at_real_fpr1": 0.6541895604395604,
+        "threshold_fpr": 0.016541353383458645
+      },
+      "celebahq": {
+        "auroc": 0.9693312092043296,
+        "tpr_at_fpr1": 0.5594093406593407,
+        "threshold_tpr_at_real_fpr1": 0.625,
+        "threshold_fpr": 0.014285714285714285
+      },
+      "church": {
+        "auroc": 0.9673440985706024,
+        "tpr_at_fpr1": 0.5563186813186813,
+        "threshold_tpr_at_real_fpr1": 0.6026785714285714,
+        "threshold_fpr": 0.012781954887218045
+      },
+      "ffhq": {
+        "auroc": 0.9718207779063043,
+        "tpr_at_fpr1": 0.5741758241758241,
+        "threshold_tpr_at_real_fpr1": 0.645260989010989,
+        "threshold_fpr": 0.016541353383458645
+      },
+      "imagenet": {
+        "auroc": 0.9823254048582996,
+        "tpr_at_fpr1": 0.7228708791208791,
+        "threshold_tpr_at_real_fpr1": 0.7328296703296703,
+        "threshold_fpr": 0.010526315789473684
+      },
+      "laion5b": {
+        "auroc": 0.9855188279765347,
+        "tpr_at_fpr1": 0.8152472527472527,
+        "threshold_tpr_at_real_fpr1": 0.8303571428571429,
+        "threshold_fpr": 0.013533834586466165
+      }
+    }
+  }
+}
