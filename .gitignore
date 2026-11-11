@@ -5,7 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # data
-data/
+/data/
 *.parquet
 *.zip
 *.tar
@@ -23,7 +23,7 @@ wandb/
 
 # model caches
 .cache/
-models/
+/models/
 
 # LaTeX build artifacts (keep the PDF and sources)
 paper/*.aux

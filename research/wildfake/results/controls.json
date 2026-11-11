@@ -1,0 +1,20 @@
+{
+  "response_static": {
+    "real_vs_real_auroc": 0.49607552314339287,
+    "real_vs_real_std": 0.025754002518387005,
+    "label_shuffle_auroc": 0.49863999999999997,
+    "label_shuffle_std": 0.1133790259960036
+  },
+  "response_all": {
+    "real_vs_real_auroc": 0.4957467477402597,
+    "real_vs_real_std": 0.02375612471856306,
+    "label_shuffle_auroc": 0.48500000000000004,
+    "label_shuffle_std": 0.1601030657243046
+  },
+  "semantic_relational": {
+    "real_vs_real_auroc": 0.4900503751939621,
+    "real_vs_real_std": 0.033434185698003084,
+    "label_shuffle_auroc": 0.4940888888888889,
+    "label_shuffle_std": 0.04706545324214872
+  }
+}

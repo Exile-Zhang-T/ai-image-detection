@@ -1,0 +1,99 @@
+{
+  "data_id": "research-handoff-wildfake-30k",
+  "created_at": "2026-11-05",
+  "source_workspace": "local Uncharted research workspace",
+  "tracked_handoff": "research/wildfake",
+  "feature_caches": [
+    {
+      "name": "wildfake_features.npz",
+      "rows": 30000,
+      "bytes": 126099511,
+      "sha256": "e77d55a50a8308f1bf6c469c2f608c96da27a7c6110000154243fda354831089",
+      "contains": "CLIP layer-10 CLS, DINO patch std, labels, groups, conditions"
+    },
+    {
+      "name": "wildfake_patch_features_corrected.npz",
+      "rows": 30000,
+      "bytes": 88875052,
+      "sha256": "6946d17ea99b8a7218a54fa64ea41e260db480abd76d68663fb0d029811f15e7",
+      "contains": "29 patch statistics, native DINO CLS and mean-token features"
+    },
+    {
+      "name": "wildfake_dino_canon_mean.npz",
+      "rows": 30000,
+      "bytes": 85657760,
+      "sha256": "0460137a2d0e4e204f42acc022d82de82fd7eac02594c63c702ef58b3e87cb48",
+      "contains": "canonical DINO CLS and mean-token features"
+    }
+  ],
+  "result_files": {
+    "tracked_directory": "research/wildfake/results",
+    "count": 116
+  },
+  "scripts": {
+    "tracked_directory": "research/wildfake/scripts",
+    "count": 118
+  },
+  "datasets": {
+    "wildfake_sample": {
+      "rows": 30000,
+      "fake": 19500,
+      "real": 10500,
+      "generators": 26,
+      "real_sources": 6
+    },
+    "external_validation": [
+      "OpenFakeTiny",
+      "GenImage ADM/GLIDE",
+      "StyleGAN3",
+      "ProGAN",
+      "OpenFake Reddit"
+    ]
+  },
+  "protocol": {
+    "wildfake_split": "70/15/15 group x condition stratified",
+    "wildfake_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "repository_genimage_split": "50/15/35",
+    "repository_genimage_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "feature_cache_distribution": {
+    "platform": "Kaggle dataset",
+    "id": "exile86/uncharted-wildfake-30k-feature-handoff",
+    "url": "https://www.kaggle.com/datasets/exile86/uncharted-wildfake-30k-feature-handoff",
+    "visibility": "private",
+    "status": "ready"
+  },
+  "diffusion_residual_pilot": {
+    "features": "research/wildfake/results/wildfake_diffusion_residual.npz",
+    "features_sha256": "eddc95d714d3c7e2d3bb7f4a3a9c90bcd0255c8cb2f5da66e31d096216714a6d",
+    "evaluation": "research/wildfake/results/wildfake_diffusion_eval.json",
+    "evaluation_sha256": "2189f8d89e52ca45fb32e8d2e3a085f1a4663d06d3bc48899dfb68caddabfe7a",
+    "rows": 980,
+    "model": "CompVis/stable-diffusion-v1-4",
+    "timesteps": [
+      100,
+      300,
+      500,
+      700
+    ],
+    "verdict": "Weak as a standalone detector; lowers LOGO macro when added to CLIP+DINO"
+  },
+  "lorso_correction": {
+    "evaluation": "research/wildfake/results/wildfake_lorso_corrected_5seed.json",
+    "evaluation_sha256": "0506258d242bb19d70d1b1493f3741588c92b6a8c0b6eb32466fa2c676225b02",
+    "seeds": 5,
+    "finding": "Strict held-out real-source AUROC ranges from 0.579 to 0.942"
+  }
+}
