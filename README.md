@@ -159,3 +159,9 @@ target Python 3.10+ and the latest NumPy/PyTorch dependency ranges.
 
 Apple M4 Max, 48 GB unified memory, PyTorch MPS backend. All features are frozen
 and cached to disk; downstream comparisons reuse identical arrays.
+
+## Single-image inference
+
+For the frozen detector CLI, model assets, offline operation and tests, see
+[the inference guide](docs/inference-cli.md). This CLI requires the frozen model
+handoff in PR #4.
