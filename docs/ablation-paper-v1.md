@@ -67,14 +67,15 @@ three-shard result in the main table: the shard-0 table is used to compare
 systems under identical data, not to estimate pooled performance.
 
 **Results.** CLIP is the strongest single branch on both unseen generators
-(ADM 0.833, GLIDE 0.928). DINO CLS and DINO patch mean are weaker on ADM
-(0.733 and 0.749), and DINO patch std alone is weaker still (0.788 ADM,
-0.795 GLIDE). Concatenating CLIP with DINO patch std raises ADM from 0.833 to
-0.881 (+0.048) but is essentially neutral on GLIDE (0.925 vs 0.928, -0.003).
-The frequency/spectral baseline is competitive on GLIDE (0.918) but clearly
-weaker on ADM (0.694). These are descriptive mean ± std values; this shard-0
-slice is not a new significance test, and the pooled paired-bootstrap result
-remains the basis for the main fusion claim.
+(ADM 0.833, GLIDE 0.928). On ADM, DINO CLS and DINO patch mean are weaker
+(0.733 and 0.749), while DINO patch std is stronger (0.788) but still below
+CLIP. On GLIDE, DINO patch std is the weakest DINO branch (0.795), below CLS
+(0.847) and patch mean (0.860). Concatenating CLIP with DINO patch std raises
+ADM from 0.833 to 0.881 (+0.048) but is essentially neutral on GLIDE (0.925 vs
+0.928, -0.003). The frequency/spectral baseline is competitive on GLIDE (0.918)
+but clearly weaker on ADM (0.694). These are descriptive mean ± std values; this
+shard-0 slice is not a new significance test, and the pooled paired-bootstrap
+result remains the basis for the main fusion claim.
 
 Do not write that S4 improves both unseen generators on this table: the shard-0
 GLIDE difference is flat. The pooled three-shard estimate (+0.013 GLIDE) is a
