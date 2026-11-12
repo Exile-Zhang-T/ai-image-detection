@@ -1,9 +1,10 @@
-# Ablation Plan (v0.3)
+# Ablation Plan (v0.4)
 
-Status: draft for the Nov 9 milestone. v0.3 (2026-11-06) corrects the shard-scope
-and preprocessing labels after the Stage A provenance review in PR #5. It
-incorporates the scope decisions in #2 (2026-11-05) and the provisional freeze in
-PR #4 (`member/jt/model-freeze:docs/MODEL_FREEZE.md`).
+Status: draft for the Nov 9 milestone; v0.4 (2026-11-12) adds the paper-v1
+shard-0 table and refreshes the merged-main provenance. v0.3 (2026-11-06) corrected
+the shard-scope and preprocessing labels after the Stage A provenance review in
+PR #5. It incorporates the scope decisions in #2 (2026-11-05) and the provisional
+freeze in `docs/MODEL_FREEZE.md` (merged via PR #4).
 Owner: ZHANG, Bingkun [BK]. Branch: `member/bk/ablation`.
 
 This document defines the comparison matrix, the protocol that makes rows
@@ -53,7 +54,7 @@ Out of scope:
 | S2 | DINO patch std | DINOv2-small patch-token std, canonical 128/Lanczos/q90 | 384 | L2 LR, C grid | reference (pooled 3-shard) | pending | `summary_metrics.json#fusion` |
 | S3 | DINO mean | DINOv2-small patch-token mean, canonical 128/Lanczos/q90 | 384 | L2 LR, C grid (freeze C=1.0) | reference (shard 0) | reference (val 0.9598, native) | `results-2026-10-18.md` §12; `MODEL_FREEZE.md` |
 | S4 | CLIP + patch-std concat | S0 + S2, block-standardised, canonical | 1152 | L2 LR, C grid | reference (pooled 3-shard) | pending | `summary_metrics.json#fusion` |
-| S5 | CLIP + DINO-mean late fusion | S0 (canonical CLIP) + DINO mean (native), separate probes, 50:50 probability average | 768 + 384 | two probes, C 0.01/1.0 | `PENDING_ASSET` | **frozen final** (val 0.9785, test 0.9761) | GenImage: `PENDING_ASSET`; WildFake: PR #4 `docs/MODEL_FREEZE.md` |
+| S5 | CLIP + DINO-mean late fusion | S0 (canonical CLIP) + DINO mean (native), separate probes, 50:50 probability average | 768 + 384 | two probes, C 0.01/1.0 | `PENDING_ASSET` | **frozen final** (val 0.9785, test 0.9761) | GenImage: `PENDING_ASSET`; WildFake: `docs/MODEL_FREEZE.md` |
 | S6 | Canonicalised fusion | S0 (canonical CLIP) + DINO mean (canonical), 50:50 late fusion | 768 + 384 | two probes | `PENDING_ASSET` | `PENDING_ASSET` | GenImage: `PENDING_ASSET`; WildFake: `wildfake_dino_canon_mean.npz` |
 | S7 | Frequency/spectral baseline | 68-d scale-invariant spectral shape, canonical 128/Lanczos/q90 | 68 | L2 LR | reference (shard 0) | pending | `results-2026-10-18.md` §4 |
 
@@ -209,8 +210,8 @@ OpenFake/StyleGAN3/Reddit results without carrying the data and protocol labels.
 
 ## 9. Data provenance and known gaps
 
-- Repository state: `main@35774bd` (2026-10-18).
-- Freeze: PR #4, `docs/MODEL_FREEZE.md`, model
+- Repository state: `main@4ac8f15` (2026-11-11).
+- Freeze: `docs/MODEL_FREEZE.md` (merged via PR #4), model
   `wildfake-clipdino-mean-latefusion-v1`.
 - Data manifest: PR #5, `docs/data-manifest.md`; evaluation protocol: PR #6,
   `docs/evaluation-protocol.md`.
@@ -235,8 +236,8 @@ OpenFake/StyleGAN3/Reddit results without carrying the data and protocol labels.
   cover the historical GenImage caches or `wildfake_dino_canon_mean.npz` (S6).
 - GenImage caches (`experiments/features_*.npz`) are not in Git. Path/checksum:
   `PENDING_ASSET`.
-- `src/aidetect/data/` is absent on main; PR #4 carries `parquet_source.py`; merge
-  pending. Re-extraction is blocked, but cache-backed work can continue only if a
+- `src/aidetect/data/` is present on main (merged via PR #4). Re-extraction still
+  needs raw data and feature caches; cache-backed work can continue only if a
   cache is supplied.
 - The late-fusion and canonicalised-fusion rows have **no frozen GenImage numbers**
   and no matching caches: S5 needs native DINO GenImage mean, S6 needs canonical
@@ -252,7 +253,12 @@ OpenFake/StyleGAN3/Reddit results without carrying the data and protocol labels.
 | Nov 6–7 | review JC's PR #5; correct shard-scope/preprocessing labels (v0.3); fill rows that have frozen GenImage sources |
 | Nov 8 | review and merge PR #3 |
 | Nov 9 | milestone: matrix + harness + provisional table |
+| Nov 15 | paper v1: shard-0 five-seed ablation table, figure, Method/Ablation text |
 | Nov 22 | final WildFake table and figures |
+
+Actual status on 2026-11-12: PR #4 and PR #7 merged on 2026-11-11; PR #3 remains
+open. The 11/15 paper-v1 table is tracked in `docs/ablation-paper-v1.md`; it is a
+shard-0 table and does not replace the pooled Nov 9 table.
 
 ## 11. Decision log (#2 and PR #5 review, 2026-11-05/06)
 

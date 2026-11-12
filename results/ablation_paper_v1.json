@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "status": "paper-v1-insert",
+  "owner": "ZHANG, Bingkun [BK]",
+  "generated_at": "2026-11-12",
+  "scope": "GenImage shard 0, 50/15/35, five seeds, canonical 128/Lanczos/q90",
+  "data_id": "repo-2026-10-18",
+  "protocol": "genimage-50-15-35-shard0",
+  "condition": "canonical-128-lanczos-q90",
+  "seed_set": [0, 1, 2, 3, 4],
+  "evidence_status": "DOCUMENTED-ONLY",
+  "source_document": "docs/results-2026-10-18.md",
+  "rows": [
+    {
+      "id": "S0",
+      "system": "CLIP L10",
+      "features": "CLIP ViT-B/32 hidden_states[10][:, 0]",
+      "seen": {"mean": 0.995, "std": 0.001},
+      "adm": {"mean": 0.833, "std": 0.018},
+      "glide": {"mean": 0.928, "std": 0.006},
+      "source_path": "docs/results-2026-10-18.md#12",
+      "source_table": "Backbone comparison: DINOv2 vs CLIP",
+      "status": "reference"
+    },
+    {
+      "id": "S1",
+      "system": "DINO CLS",
+      "features": "DINOv2-small CLS",
+      "seen": {"mean": 0.995, "std": 0.001},
+      "adm": {"mean": 0.733, "std": 0.032},
+      "glide": {"mean": 0.847, "std": 0.012},
+      "source_path": "docs/results-2026-10-18.md#12",
+      "source_table": "Backbone comparison: DINOv2 vs CLIP",
+      "status": "reference"
+    },
+    {
+      "id": "S2",
+      "system": "DINO patch std",
+      "features": "DINOv2-small patch-token std",
+      "seen": {"mean": 0.983, "std": 0.002},
+      "adm": {"mean": 0.788, "std": 0.007},
+      "glide": {"mean": 0.795, "std": 0.007},
+      "source_path": "docs/results-2026-10-18.md#12",
+      "source_table": "Backbone comparison: DINOv2 vs CLIP",
+      "status": "reference"
+    },
+    {
+      "id": "S3",
+      "system": "DINO patch mean",
+      "features": "DINOv2-small patch-token mean",
+      "seen": {"mean": 0.997, "std": 0.001},
+      "adm": {"mean": 0.749, "std": 0.010},
+      "glide": {"mean": 0.860, "std": 0.006},
+      "source_path": "docs/results-2026-10-18.md#12",
+      "source_table": "Backbone comparison: DINOv2 vs CLIP",
+      "status": "reference"
+    },
+    {
+      "id": "S4",
+      "system": "CLIP + patch-std concat",
+      "features": "CLIP L10 + DINOv2-small patch-token std, concatenated",
+      "seen": {"mean": 0.998, "std": 0.000},
+      "adm": {"mean": 0.881, "std": 0.006},
+      "glide": {"mean": 0.925, "std": 0.005},
+      "source_path": "docs/results-2026-10-18.md#12.1",
+      "source_table": "CLIP and DINO are complementary on ADM",
+      "status": "reference"
+    },
+    {
+      "id": "S7",
+      "system": "Frequency/spectral",
+      "features": "68-d scale-invariant spectral shape",
+      "seen": {"mean": 0.957, "std": 0.001},
+      "adm": {"mean": 0.694, "std": 0.007},
+      "glide": {"mean": 0.918, "std": 0.003},
+      "source_path": "docs/results-2026-10-18.md#4",
+      "source_table": "Main results (128x128, Lanczos, 5 seeds)",
+      "status": "reference"
+    }
+  ],
+  "notes": [
+    "All rows are shard 0, seeds 0-4, 50/15/35, canonical 128/Lanczos/q90.",
+    "Do not compare these rows with the pooled three-shard Nov 9 table; the shard scope differs.",
+    "S0 is CLIP global (L10); S4 is CLIP + DINO patch-std concatenation, not the frozen S5 late fusion.",
+    "Std is the across-seed std reported in the source document, rounded to three decimals.",
+    "Values are transcribed from a tracked document; no GenImage cache is present locally, so evidence status is DOCUMENTED-ONLY."
+  ],
+  "claim_boundary": "S4 improves ADM by about 0.048 AUROC over S0, but is neutral on GLIDE on shard 0; the pooled three-shard estimate is a separate protocol and is not used here."
+}

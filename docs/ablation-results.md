@@ -7,8 +7,9 @@ Machine-readable source: `results/ablation_summary.json`.
 
 This file is the human-readable table for the Nov 9 milestone. It is **not** the
 final paper table: the final table will use `research-handoff-wildfake-30k` and the
-frozen model in PR #4. Every cell below is either sourced or marked
-`PENDING_ASSET`; nothing is estimated.
+frozen model in `docs/MODEL_FREEZE.md` (merged via PR #4). The paper-v1 shard-0
+table is in `docs/ablation-paper-v1.md`. Every cell below is either sourced or
+marked `PENDING_ASSET`; nothing is estimated.
 
 ## Nov 9 snapshot
 
@@ -139,5 +140,5 @@ the frozen bundle; the single-key harness above is not sufficient.
 - Three-shard acquisition path: `scripts/fetch_data.py` implements only `--pilot`
   (shard 0); not reproducible from tracked code.
 - `wildfake_dino_canon_mean.npz` index base: pending JT confirmation.
-- `MODEL_FREEZE.md` is on PR #4; `data-manifest.md` is on PR #5. Update links when
-  both merge.
+- `MODEL_FREEZE.md` is on main (merged via PR #4); `data-manifest.md` is still on
+  PR #5. Update that link after #5 merges.
