@@ -71,3 +71,8 @@ Stage B should agree applicability labels and input contracts; Stage C should im
 - JC: assemble stable sample/source identifiers, exact acquisition/merge commands, local hashes, class coverage and license provenance after inputs and next stage are authorized.
 
 These requests are recorded for PR review, not sent outside the authorized project PR and not treated as resolved.
+
+
+## 7. Post-merge review — 2026-11-17
+
+[The current-code review and validation](stage-a-report-2026-11-05.md#11-post-merge-review--2026-11-17) resolve the tracked-adapter and adapter-import blockers on main at `4ac8f15`. The decoder findings above remain observations about the November 5 baseline. JT's WildFake 30k index check and exporter correction apply to the current native-DINO handoff. Historical GenImage row identity, pool membership, cache bytes and original adapter revision remain UNVERIFIED.

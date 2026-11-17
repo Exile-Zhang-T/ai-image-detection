@@ -117,3 +117,8 @@ The missing-adapter finding above applies to **main at the stated baseline**. A 
 JT's [proposed model freeze](https://github.com/Exile-Zhang-T/ai-image-detection/blob/c252df621956f0d226cc96714d8b0de2aaf06b67/docs/MODEL_FREEZE.md) describes a **different** system: 768-d CLIP L10 CLS plus native-image DINO patch **mean**, independent probes and 50:50 late fusion, evaluated on a WildFake 70/15/15 in-distribution split. It must not be conflated with the baseline README's GenImage patch-std concatenation or with LOGO. These are inspected branch declarations/code, not currently reproduced metrics or an agent decision to change the model.
 
 The Stage A documents are ready for teammate review; **full experimental reproduction remains BLOCKED** on the current main checkout. Stage B proceeds separately from latest main under the user's new authorization. Earlier audit results and timestamps remain historical snapshots.
+
+
+## 10. Post-merge review — 2026-11-17
+
+Main at `4ac8f15` now includes JT's tracked Parquet adapter and frozen WildFake model, plus LJ's inference CLI. The adapter imports in the current isolated validation environment. [The post-merge Stage A report](audits/stage-a-report-2026-11-05.md#11-post-merge-review--2026-11-17) records JT's current WildFake alignment evidence, exact scope of the passing checks and the remaining asset blockers. The entries above record November 5 observations. Historical GenImage run and cache provenance remain UNVERIFIED.
