@@ -1,0 +1,355 @@
+{
+  "protocol": {
+    "n_train_real_fit": 859,
+    "n_train_fake_fit": 1017,
+    "seen_models": [
+      "flux.2-klein-9b",
+      "gpt-image-1.5",
+      "ideogram-2.0",
+      "illustrious",
+      "midjourney-7",
+      "nano-banana-pro",
+      "seedream-v5.0",
+      "wan-video-2.5",
+      "z-image-turbo"
+    ],
+    "unseen_models": [
+      "aurora-20-1-25",
+      "frames-23-1-25",
+      "halfmoon-4-4-25",
+      "lumina-17-2-25",
+      "recraft-v2",
+      "recraft-v3",
+      "veo-3"
+    ],
+    "seeds": 3
+  },
+  "summary": {
+    "mahalanobis": {
+      "pooled": {
+        "auroc_mean": 0.4031693944276655,
+        "auroc_std": 0.007531607026255778,
+        "tpr_at_fpr1_mean": 0.007662835249042145
+      },
+      "seen_family": {
+        "auroc_mean": 0.4058973040321244,
+        "auroc_std": 0.007006561694639827,
+        "tpr_at_fpr1_mean": 0.008594229588704727
+      },
+      "unseen_family": {
+        "auroc_mean": 0.3807261381364346,
+        "auroc_std": 0.012076467559060559,
+        "tpr_at_fpr1_mean": 0.0
+      },
+      "reddit": {
+        "auroc": 0.644774083546462,
+        "real_fpr_at_core_real_fpr1": 0.0,
+        "fake_tpr_at_core_real_fpr1": 0.00849673202614379
+      }
+    },
+    "knn10": {
+      "pooled": {
+        "auroc_mean": 0.42847323088325834,
+        "auroc_std": 0.0046623851017804875,
+        "tpr_at_fpr1_mean": 0.0
+      },
+      "seen_family": {
+        "auroc_mean": 0.43528422536533135,
+        "auroc_std": 0.004485052686845166,
+        "tpr_at_fpr1_mean": 0.0
+      },
+      "unseen_family": {
+        "auroc_mean": 0.37243732173529365,
+        "auroc_std": 0.006169725084824498,
+        "tpr_at_fpr1_mean": 0.0
+      },
+      "reddit": {
+        "auroc": 0.6424083546462063,
+        "real_fpr_at_core_real_fpr1": 0.0,
+        "fake_tpr_at_core_real_fpr1": 0.00392156862745098
+      }
+    },
+    "isolation_forest": {
+      "pooled": {
+        "auroc_mean": 0.4457150371400734,
+        "auroc_std": 0.017247431044151936,
+        "tpr_at_fpr1_mean": 0.0
+      },
+      "seen_family": {
+        "auroc_mean": 0.45295152505916075,
+        "auroc_std": 0.01734817274943009,
+        "tpr_at_fpr1_mean": 0.0
+      },
+      "unseen_family": {
+        "auroc_mean": 0.38617847744212797,
+        "auroc_std": 0.026778204802037023,
+        "tpr_at_fpr1_mean": 0.0
+      },
+      "reddit": {
+        "auroc": 0.6092412617220802,
+        "real_fpr_at_core_real_fpr1": 0.0,
+        "fake_tpr_at_core_real_fpr1": 0.005555555555555556
+      }
+    },
+    "supervised": {
+      "pooled": {
+        "auroc_mean": 0.9627677061105432,
+        "auroc_std": 0.0009763645031618072,
+        "tpr_at_fpr1_mean": 0.6004378762999453
+      },
+      "seen_family": {
+        "auroc_mean": 0.9688274823810632,
+        "auroc_std": 0.0007403462844927486,
+        "tpr_at_fpr1_mean": 0.6316758747697974
+      },
+      "unseen_family": {
+        "auroc_mean": 0.9129122740667203,
+        "auroc_std": 0.004160270863150414,
+        "tpr_at_fpr1_mean": 0.3434343434343434
+      },
+      "reddit": {
+        "auroc": 0.8298550724637681,
+        "real_fpr_at_core_real_fpr1": 0.05652173913043478,
+        "fake_tpr_at_core_real_fpr1": 0.48888888888888893
+      }
+    }
+  },
+  "runs": {
+    "mahalanobis": [
+      {
+        "pooled": {
+          "auroc": 0.41033483703880175,
+          "tpr_at_fpr1": 0.009852216748768473
+        },
+        "seen_family": {
+          "auroc": 0.4128275628262699,
+          "tpr_at_fpr1": 0.011049723756906077
+        },
+        "unseen_family": {
+          "auroc": 0.3898265021509951,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.6513554987212277,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.008823529411764706
+        }
+      },
+      {
+        "pooled": {
+          "auroc": 0.3927617203210296,
+          "tpr_at_fpr1": 0.006568144499178982
+        },
+        "seen_family": {
+          "auroc": 0.3962989458804871,
+          "tpr_at_fpr1": 0.007366482504604052
+        },
+        "unseen_family": {
+          "auroc": 0.36366000094549245,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.6368158567774936,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.00784313725490196
+        }
+      },
+      {
+        "pooled": {
+          "auroc": 0.40641162592316504,
+          "tpr_at_fpr1": 0.006568144499178982
+        },
+        "seen_family": {
+          "auroc": 0.4085654033896163,
+          "tpr_at_fpr1": 0.007366482504604052
+        },
+        "unseen_family": {
+          "auroc": 0.3886919113128161,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.6461508951406649,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.008823529411764706
+        }
+      }
+    ],
+    "knn10": [
+      {
+        "pooled": {
+          "auroc": 0.42251049647897243,
+          "tpr_at_fpr1": 0.0
+        },
+        "seen_family": {
+          "auroc": 0.42949695888388023,
+          "tpr_at_fpr1": 0.0
+        },
+        "unseen_family": {
+          "auroc": 0.3650309648749587,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.6429838022165388,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.00392156862745098
+        }
+      },
+      {
+        "pooled": {
+          "auroc": 0.43389203548437505,
+          "tpr_at_fpr1": 0.0
+        },
+        "seen_family": {
+          "auroc": 0.44042601483064847,
+          "tpr_at_fpr1": 0.0
+        },
+        "unseen_family": {
+          "auroc": 0.3801352054082163,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.6415515771526001,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.00392156862745098
+        }
+      },
+      {
+        "pooled": {
+          "auroc": 0.42901716068642737,
+          "tpr_at_fpr1": 0.0
+        },
+        "seen_family": {
+          "auroc": 0.43592970238146544,
+          "tpr_at_fpr1": 0.0
+        },
+        "unseen_family": {
+          "auroc": 0.372145794922706,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.64268968456948,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.00392156862745098
+        }
+      }
+    ],
+    "isolation_forest": [
+      {
+        "pooled": {
+          "auroc": 0.42511316216195444,
+          "tpr_at_fpr1": 0.0
+        },
+        "seen_family": {
+          "auroc": 0.43059446134751467,
+          "tpr_at_fpr1": 0.0
+        },
+        "unseen_family": {
+          "auroc": 0.3800170188625726,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.6191091219096334,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.00392156862745098
+        }
+      },
+      {
+        "pooled": {
+          "auroc": 0.44470744347015256,
+          "tpr_at_fpr1": 0.0
+        },
+        "seen_family": {
+          "auroc": 0.45538020415844255,
+          "tpr_at_fpr1": 0.0
+        },
+        "unseen_family": {
+          "auroc": 0.35689973053467594,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.5921270247229327,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.004901960784313725
+        }
+      },
+      {
+        "pooled": {
+          "auroc": 0.4673245057881133,
+          "tpr_at_fpr1": 0.0
+        },
+        "seen_family": {
+          "auroc": 0.472879909671525,
+          "tpr_at_fpr1": 0.0
+        },
+        "unseen_family": {
+          "auroc": 0.42161868292913535,
+          "tpr_at_fpr1": 0.0
+        },
+        "reddit": {
+          "auroc": 0.6164876385336744,
+          "real_fpr_at_core_real_fpr1": 0.0,
+          "fake_tpr_at_core_real_fpr1": 0.00784313725490196
+        }
+      }
+    ],
+    "supervised": [
+      {
+        "pooled": {
+          "auroc": 0.9620179881086869,
+          "tpr_at_fpr1": 0.5812807881773399
+        },
+        "seen_family": {
+          "auroc": 0.968649353708955,
+          "tpr_at_fpr1": 0.6114180478821363
+        },
+        "unseen_family": {
+          "auroc": 0.9074599347610267,
+          "tpr_at_fpr1": 0.3333333333333333
+        },
+        "reddit": {
+          "auroc": 0.8241815856777492,
+          "real_fpr_at_core_real_fpr1": 0.05652173913043478,
+          "fake_tpr_at_core_real_fpr1": 0.4725490196078431
+        }
+      },
+      {
+        "pooled": {
+          "auroc": 0.962138387013313,
+          "tpr_at_fpr1": 0.638752052545156
+        },
+        "seen_family": {
+          "auroc": 0.9680230303134777,
+          "tpr_at_fpr1": 0.6703499079189686
+        },
+        "unseen_family": {
+          "auroc": 0.91372382168014,
+          "tpr_at_fpr1": 0.3787878787878788
+        },
+        "reddit": {
+          "auroc": 0.8329795396419437,
+          "real_fpr_at_core_real_fpr1": 0.05217391304347826,
+          "fake_tpr_at_core_real_fpr1": 0.5176470588235295
+        }
+      },
+      {
+        "pooled": {
+          "auroc": 0.9641467432096298,
+          "tpr_at_fpr1": 0.5812807881773399
+        },
+        "seen_family": {
+          "auroc": 0.9698100631207569,
+          "tpr_at_fpr1": 0.6132596685082873
+        },
+        "unseen_family": {
+          "auroc": 0.917553065758994,
+          "tpr_at_fpr1": 0.3181818181818182
+        },
+        "reddit": {
+          "auroc": 0.8324040920716113,
+          "real_fpr_at_core_real_fpr1": 0.06086956521739131,
+          "fake_tpr_at_core_real_fpr1": 0.4764705882352941
+        }
+      }
+    ]
+  }
+}

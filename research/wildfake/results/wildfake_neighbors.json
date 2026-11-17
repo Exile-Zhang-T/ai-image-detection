@@ -1,0 +1,1287 @@
+{
+  "real_sources": [
+    "afhq",
+    "celebahq",
+    "church",
+    "ffhq",
+    "imagenet",
+    "laion5b"
+  ],
+  "generators": {
+    "ADM": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.13544802367687225,
+        "all_similarities": {
+          "afhq": 0.03435533493757248,
+          "celebahq": -0.13561885058879852,
+          "church": -0.023058854043483734,
+          "ffhq": -0.10110459476709366,
+          "imagenet": 0.13544802367687225,
+          "laion5b": 0.0712350457906723
+        }
+      },
+      "dino": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.1850195676088333,
+        "all_similarities": {
+          "afhq": -0.0691976398229599,
+          "celebahq": -0.14561189711093903,
+          "church": -0.026873240247368813,
+          "ffhq": -0.1505877822637558,
+          "imagenet": 0.1850195676088333,
+          "laion5b": 0.11749442666769028
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.14785070717334747,
+        "all_similarities": {
+          "afhq": -0.0008974819211289287,
+          "celebahq": -0.13768495619297028,
+          "church": -0.025228234007954597,
+          "ffhq": -0.11897891014814377,
+          "imagenet": 0.14785070717334747,
+          "laion5b": 0.08328668028116226
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.07337844371795654,
+          "celebahq": 0.017757326364517212,
+          "church": 0.053905561566352844,
+          "ffhq": 0.029202451929450035,
+          "imagenet": 0.4717443585395813,
+          "laion5b": 0.3540118932723999
+        }
+      }
+    },
+    "BigGAN": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.17608240246772766,
+        "all_similarities": {
+          "afhq": 0.004267618991434574,
+          "celebahq": -0.10498823970556259,
+          "church": 0.019302597269415855,
+          "ffhq": -0.0770762711763382,
+          "imagenet": 0.17608240246772766,
+          "laion5b": 0.05317404121160507
+        }
+      },
+      "dino": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.2193932682275772,
+        "all_similarities": {
+          "afhq": -0.10425756871700287,
+          "celebahq": -0.159103661775589,
+          "church": -0.07911854982376099,
+          "ffhq": -0.17299124598503113,
+          "imagenet": 0.2193932682275772,
+          "laion5b": 0.15953491628170013
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.186226487159729,
+        "all_similarities": {
+          "afhq": -0.034593451768159866,
+          "celebahq": -0.12475429475307465,
+          "church": -0.017651010304689407,
+          "ffhq": -0.11513366550207138,
+          "imagenet": 0.186226487159729,
+          "laion5b": 0.08448745310306549
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.05653585121035576,
+          "celebahq": 0.018852712586522102,
+          "church": 0.07632333040237427,
+          "ffhq": 0.031381819397211075,
+          "imagenet": 0.5427712798118591,
+          "laion5b": 0.27413466572761536
+        }
+      }
+    },
+    "DALLE2": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.08597605675458908,
+        "all_similarities": {
+          "afhq": -0.07565528154373169,
+          "celebahq": -0.07594020664691925,
+          "church": 0.025654032826423645,
+          "ffhq": -0.04940701276063919,
+          "imagenet": 0.08597605675458908,
+          "laion5b": 0.03754332289099693
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.08632519841194153,
+        "all_similarities": {
+          "afhq": -0.0795397013425827,
+          "celebahq": -0.13268131017684937,
+          "church": 0.0722736120223999,
+          "ffhq": -0.12137840688228607,
+          "imagenet": 0.08484460413455963,
+          "laion5b": 0.08632519841194153
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.08314774930477142,
+        "all_similarities": {
+          "afhq": -0.07626577466726303,
+          "celebahq": -0.09631097316741943,
+          "church": 0.041295796632766724,
+          "ffhq": -0.07636221498250961,
+          "imagenet": 0.08314774930477142,
+          "laion5b": 0.049299921840429306
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.021054694429039955,
+          "celebahq": 0.034355368465185165,
+          "church": 0.08940422534942627,
+          "ffhq": 0.06419021636247635,
+          "imagenet": 0.4769812822341919,
+          "laion5b": 0.3140140771865845
+        }
+      }
+    },
+    "DALLE3": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.0637560561299324,
+        "all_similarities": {
+          "afhq": -0.10637127608060837,
+          "celebahq": -0.13672174513339996,
+          "church": -0.10545215755701065,
+          "ffhq": -0.1868845671415329,
+          "imagenet": -0.19079244136810303,
+          "laion5b": 0.0637560561299324
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.11492755264043808,
+        "all_similarities": {
+          "afhq": -0.10240810364484787,
+          "celebahq": -0.13500410318374634,
+          "church": 0.017344597727060318,
+          "ffhq": -0.13760386407375336,
+          "imagenet": 0.08681400865316391,
+          "laion5b": 0.11492755264043808
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.07604332268238068,
+        "all_similarities": {
+          "afhq": -0.1044342964887619,
+          "celebahq": -0.13439178466796875,
+          "church": -0.06728015094995499,
+          "ffhq": -0.16744773089885712,
+          "imagenet": -0.12051165848970413,
+          "laion5b": 0.07604332268238068
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.03462184965610504,
+          "celebahq": 0.04467639699578285,
+          "church": 0.05254122242331505,
+          "ffhq": 0.02766822651028633,
+          "imagenet": 0.1636907309293747,
+          "laion5b": 0.6768017411231995
+        }
+      }
+    },
+    "DDIM": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.06644260883331299,
+        "all_similarities": {
+          "afhq": -0.09709259122610092,
+          "celebahq": -0.08321748673915863,
+          "church": 0.01720311865210533,
+          "ffhq": -0.0807960033416748,
+          "imagenet": -0.010886101983487606,
+          "laion5b": 0.06644260883331299
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.1031486988067627,
+        "all_similarities": {
+          "afhq": -0.09464849531650543,
+          "celebahq": -0.12595857679843903,
+          "church": 0.03427436575293541,
+          "ffhq": -0.12213991582393646,
+          "imagenet": 0.0765993520617485,
+          "laion5b": 0.1031486988067627
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.07560662925243378,
+        "all_similarities": {
+          "afhq": -0.096106618642807,
+          "celebahq": -0.09738971292972565,
+          "church": 0.021670492365956306,
+          "ffhq": -0.09577783197164536,
+          "imagenet": 0.012865574099123478,
+          "laion5b": 0.07560662925243378
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.01969701051712036,
+          "celebahq": 0.03988512232899666,
+          "church": 0.10219524055719376,
+          "ffhq": 0.0560905896127224,
+          "imagenet": 0.2993096113204956,
+          "laion5b": 0.4828217625617981
+        }
+      }
+    },
+    "DDPM": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.07332530617713928,
+        "all_similarities": {
+          "afhq": -0.09252186864614487,
+          "celebahq": -0.06916578859090805,
+          "church": 0.0017422809032723308,
+          "ffhq": -0.08598879724740982,
+          "imagenet": -0.039247021079063416,
+          "laion5b": 0.07332530617713928
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.07156998664140701,
+        "all_similarities": {
+          "afhq": -0.07397355139255524,
+          "celebahq": -0.09762319177389145,
+          "church": 0.052136801183223724,
+          "ffhq": -0.09205351024866104,
+          "imagenet": 0.043577589094638824,
+          "laion5b": 0.07156998664140701
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.07192761451005936,
+        "all_similarities": {
+          "afhq": -0.08585754036903381,
+          "celebahq": -0.07802217453718185,
+          "church": 0.017277900129556656,
+          "ffhq": -0.08774224668741226,
+          "imagenet": -0.016465824097394943,
+          "laion5b": 0.07192761451005936
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.02137106843292713,
+          "celebahq": 0.05898475646972656,
+          "church": 0.09801279753446579,
+          "ffhq": 0.052894651889801025,
+          "imagenet": 0.27208396792411804,
+          "laion5b": 0.496652752161026
+        }
+      }
+    },
+    "DF-GAN": {
+      "clip": {
+        "top_real_source": "afhq",
+        "top_similarity": 0.31417521834373474,
+        "all_similarities": {
+          "afhq": 0.31417521834373474,
+          "celebahq": -0.10582900047302246,
+          "church": -0.053883153945207596,
+          "ffhq": -0.07966713607311249,
+          "imagenet": 0.25887051224708557,
+          "laion5b": -0.1923292577266693
+        }
+      },
+      "dino": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.19387327134609222,
+        "all_similarities": {
+          "afhq": 0.004845041316002607,
+          "celebahq": -0.12034879624843597,
+          "church": -0.03433332219719887,
+          "ffhq": -0.12055409699678421,
+          "imagenet": 0.19387327134609222,
+          "laion5b": 0.03635476157069206
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.24064253270626068,
+        "all_similarities": {
+          "afhq": 0.2120528519153595,
+          "celebahq": -0.11011417955160141,
+          "church": -0.04775190353393555,
+          "ffhq": -0.09416794776916504,
+          "imagenet": 0.24064253270626068,
+          "laion5b": -0.12768593430519104
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.09817051142454147,
+          "celebahq": 0.015573414973914623,
+          "church": 0.029779035598039627,
+          "ffhq": 0.01757238246500492,
+          "imagenet": 0.7716240286827087,
+          "laion5b": 0.06728088110685349
+        }
+      }
+    },
+    "GALIP": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.11779534816741943,
+        "all_similarities": {
+          "afhq": -0.09757327288389206,
+          "celebahq": -0.10308022052049637,
+          "church": 0.09742657840251923,
+          "ffhq": -0.07860352098941803,
+          "imagenet": 0.11779534816741943,
+          "laion5b": 0.050447408109903336
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.10171972960233688,
+        "all_similarities": {
+          "afhq": -0.09198693186044693,
+          "celebahq": -0.14958152174949646,
+          "church": 0.07764212042093277,
+          "ffhq": -0.13980889320373535,
+          "imagenet": 0.0925792008638382,
+          "laion5b": 0.10171972960233688
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.10852126032114029,
+        "all_similarities": {
+          "afhq": -0.09329391270875931,
+          "celebahq": -0.11701294034719467,
+          "church": 0.09165196865797043,
+          "ffhq": -0.0982065424323082,
+          "imagenet": 0.10852126032114029,
+          "laion5b": 0.06126920506358147
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.015717193484306335,
+          "celebahq": 0.026232823729515076,
+          "church": 0.14060358703136444,
+          "ffhq": 0.04325602203607559,
+          "imagenet": 0.4606696665287018,
+          "laion5b": 0.3135201930999756
+        }
+      }
+    },
+    "GigaGAN": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.0719011127948761,
+        "all_similarities": {
+          "afhq": -0.07374598830938339,
+          "celebahq": -0.11141831427812576,
+          "church": 0.026679012924432755,
+          "ffhq": -0.09622687101364136,
+          "imagenet": 0.0719011127948761,
+          "laion5b": 0.05063548684120178
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.0994996577501297,
+        "all_similarities": {
+          "afhq": -0.0929463729262352,
+          "celebahq": -0.15035371482372284,
+          "church": 0.08016814291477203,
+          "ffhq": -0.14091137051582336,
+          "imagenet": 0.09641769528388977,
+          "laion5b": 0.0994996577501297
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.0758708193898201,
+        "all_similarities": {
+          "afhq": -0.07913453131914139,
+          "celebahq": -0.12405312061309814,
+          "church": 0.044264428317546844,
+          "ffhq": -0.11160846054553986,
+          "imagenet": 0.0758708193898201,
+          "laion5b": 0.06197991967201233
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.021912602707743645,
+          "celebahq": 0.024791179224848747,
+          "church": 0.09249867498874664,
+          "ffhq": 0.0408628024160862,
+          "imagenet": 0.427530974149704,
+          "laion5b": 0.39240360260009766
+        }
+      }
+    },
+    "Imagen": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.14377133548259735,
+        "all_similarities": {
+          "afhq": -0.13595010340213776,
+          "celebahq": -0.11296124011278152,
+          "church": -0.08053834736347198,
+          "ffhq": -0.1289794147014618,
+          "imagenet": -0.09629974514245987,
+          "laion5b": 0.14377133548259735
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.07565934211015701,
+        "all_similarities": {
+          "afhq": -0.099907286465168,
+          "celebahq": -0.14004459977149963,
+          "church": 0.0244865994900465,
+          "ffhq": -0.12472550570964813,
+          "imagenet": 0.053199782967567444,
+          "laion5b": 0.07565934211015701
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.12039552628993988,
+        "all_similarities": {
+          "afhq": -0.12165993452072144,
+          "celebahq": -0.12257392704486847,
+          "church": -0.041329946368932724,
+          "ffhq": -0.1265212595462799,
+          "imagenet": -0.05206403508782387,
+          "laion5b": 0.12039552628993988
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.011645305901765823,
+          "celebahq": 0.026251181960105896,
+          "church": 0.04402704909443855,
+          "ffhq": 0.03479890525341034,
+          "imagenet": 0.2231355607509613,
+          "laion5b": 0.660142183303833
+        }
+      }
+    },
+    "MAE": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.10723797976970673,
+        "all_similarities": {
+          "afhq": -0.14976519346237183,
+          "celebahq": -0.1213526576757431,
+          "church": -0.018526967614889145,
+          "ffhq": -0.1137571632862091,
+          "imagenet": 0.0005026103463023901,
+          "laion5b": 0.10723797976970673
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.22370214760303497,
+        "all_similarities": {
+          "afhq": -0.1828700304031372,
+          "celebahq": -0.19575338065624237,
+          "church": -0.1088276356458664,
+          "ffhq": -0.21187765896320343,
+          "imagenet": 0.21455131471157074,
+          "laion5b": 0.22370214760303497
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.14061275124549866,
+        "all_similarities": {
+          "afhq": -0.162739098072052,
+          "celebahq": -0.14740411937236786,
+          "church": -0.05245954543352127,
+          "ffhq": -0.15059952437877655,
+          "imagenet": 0.05906076729297638,
+          "laion5b": 0.14061275124549866
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.010612264275550842,
+          "celebahq": 0.023005764931440353,
+          "church": 0.062147241085767746,
+          "ffhq": 0.03752860426902771,
+          "imagenet": 0.31459230184555054,
+          "laion5b": 0.5521137714385986
+        }
+      }
+    },
+    "MAGE": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.22114339470863342,
+        "all_similarities": {
+          "afhq": 0.03588758781552315,
+          "celebahq": -0.07691991329193115,
+          "church": 0.0010567976860329509,
+          "ffhq": -0.054029520601034164,
+          "imagenet": 0.22114339470863342,
+          "laion5b": -0.0048700859770178795
+        }
+      },
+      "dino": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.25316548347473145,
+        "all_similarities": {
+          "afhq": -0.10959338396787643,
+          "celebahq": -0.15702295303344727,
+          "church": -0.12473413348197937,
+          "ffhq": -0.17869271337985992,
+          "imagenet": 0.25316548347473145,
+          "laion5b": 0.1789798140525818
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.22697460651397705,
+        "all_similarities": {
+          "afhq": -0.01680213212966919,
+          "celebahq": -0.10701996833086014,
+          "church": -0.046106092631816864,
+          "ffhq": -0.10427571833133698,
+          "imagenet": 0.22697460651397705,
+          "laion5b": 0.05054928734898567
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.04991287365555763,
+          "celebahq": 0.02140025421977043,
+          "church": 0.05066164582967758,
+          "ffhq": 0.02875731699168682,
+          "imagenet": 0.6602225303649902,
+          "laion5b": 0.18904532492160797
+        }
+      }
+    },
+    "Midjourney_v4": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.08972914516925812,
+        "all_similarities": {
+          "afhq": -0.11103875935077667,
+          "celebahq": -0.11763714253902435,
+          "church": -0.08885195106267929,
+          "ffhq": -0.16515488922595978,
+          "imagenet": -0.15557879209518433,
+          "laion5b": 0.08972914516925812
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.21379947662353516,
+        "all_similarities": {
+          "afhq": -0.16800588369369507,
+          "celebahq": -0.15976180136203766,
+          "church": -0.11052768677473068,
+          "ffhq": -0.18053877353668213,
+          "imagenet": 0.16956627368927002,
+          "laion5b": 0.21379947662353516
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.12164536863565445,
+        "all_similarities": {
+          "afhq": -0.12855394184589386,
+          "celebahq": -0.1305868774652481,
+          "church": -0.09678886085748672,
+          "ffhq": -0.1697213500738144,
+          "imagenet": -0.07649170607328415,
+          "laion5b": 0.12164536863565445
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.017925594002008438,
+          "celebahq": 0.046595145016908646,
+          "church": 0.04607611149549484,
+          "ffhq": 0.0303097665309906,
+          "imagenet": 0.17683857679367065,
+          "laion5b": 0.6822551488876343
+        }
+      }
+    },
+    "Midjourney_v5": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.060925405472517014,
+        "all_similarities": {
+          "afhq": -0.09785584360361099,
+          "celebahq": -0.12397681921720505,
+          "church": -0.09206642955541611,
+          "ffhq": -0.16432218253612518,
+          "imagenet": -0.1792789250612259,
+          "laion5b": 0.060925405472517014
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.14600346982479095,
+        "all_similarities": {
+          "afhq": -0.12490568310022354,
+          "celebahq": -0.14004671573638916,
+          "church": -0.03974096104502678,
+          "ffhq": -0.14832037687301636,
+          "imagenet": 0.11632607877254486,
+          "laion5b": 0.14600346982479095
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.08242999017238617,
+        "all_similarities": {
+          "afhq": -0.10584250837564468,
+          "celebahq": -0.12801411747932434,
+          "church": -0.07754522562026978,
+          "ffhq": -0.1575043499469757,
+          "imagenet": -0.10644807666540146,
+          "laion5b": 0.08242999017238617
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.026597201824188232,
+          "celebahq": 0.0480915829539299,
+          "church": 0.056089892983436584,
+          "ffhq": 0.03270436450839043,
+          "imagenet": 0.1711704283952713,
+          "laion5b": 0.6653464436531067
+        }
+      }
+    },
+    "OriginalSD": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.011913379654288292,
+        "all_similarities": {
+          "afhq": -0.08529882878065109,
+          "celebahq": -0.0020207278430461884,
+          "church": -0.09148002415895462,
+          "ffhq": 0.009411308914422989,
+          "imagenet": -0.16404111683368683,
+          "laion5b": 0.011913379654288292
+        }
+      },
+      "dino": {
+        "top_real_source": "ffhq",
+        "top_similarity": 0.08239273726940155,
+        "all_similarities": {
+          "afhq": -0.01971464231610298,
+          "celebahq": 0.04366857931017876,
+          "church": 0.0670270249247551,
+          "ffhq": 0.08239273726940155,
+          "imagenet": -0.21018120646476746,
+          "laion5b": -0.1265757828950882
+        }
+      },
+      "concat": {
+        "top_real_source": "ffhq",
+        "top_similarity": 0.03788839280605316,
+        "all_similarities": {
+          "afhq": -0.060471486300230026,
+          "celebahq": 0.014062713831663132,
+          "church": -0.03393984213471413,
+          "ffhq": 0.03788839280605316,
+          "imagenet": -0.1756839156150818,
+          "laion5b": -0.030716827139258385
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.02177566848695278,
+          "celebahq": 0.0757129043340683,
+          "church": 0.059213485568761826,
+          "ffhq": 0.17988857626914978,
+          "imagenet": 0.13859058916568756,
+          "laion5b": 0.5248191952705383
+        }
+      }
+    },
+    "PersonalizedSD_Dreambooth": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.013340438716113567,
+        "all_similarities": {
+          "afhq": -0.08817628026008606,
+          "celebahq": -0.06536600738763809,
+          "church": -0.10275772958993912,
+          "ffhq": -0.1164335086941719,
+          "imagenet": -0.2486903816461563,
+          "laion5b": 0.013340438716113567
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.003608179744333029,
+        "all_similarities": {
+          "afhq": -0.06712215393781662,
+          "celebahq": -0.025184854865074158,
+          "church": -0.01561217475682497,
+          "ffhq": -0.027808072045445442,
+          "imagenet": -0.04599742218852043,
+          "laion5b": 0.003608179744333029
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.010283275507390499,
+        "all_similarities": {
+          "afhq": -0.07918789982795715,
+          "celebahq": -0.05167551711201668,
+          "church": -0.07482090592384338,
+          "ffhq": -0.08505024015903473,
+          "imagenet": -0.2007504403591156,
+          "laion5b": 0.010283275507390499
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.024307947605848312,
+          "celebahq": 0.103070467710495,
+          "church": 0.06252605468034744,
+          "ffhq": 0.06634058803319931,
+          "imagenet": 0.12985007464885712,
+          "laion5b": 0.6139047741889954
+        }
+      }
+    },
+    "PersonalizedSD_Finetune": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.10328367352485657,
+        "all_similarities": {
+          "afhq": -0.07211816310882568,
+          "celebahq": -0.12212685495615005,
+          "church": -0.06743263453245163,
+          "ffhq": -0.14854326844215393,
+          "imagenet": -0.06289838999509811,
+          "laion5b": 0.10328367352485657
+        }
+      },
+      "dino": {
+        "top_real_source": "church",
+        "top_similarity": 0.10029140114784241,
+        "all_similarities": {
+          "afhq": -0.004232222214341164,
+          "celebahq": -0.06605710089206696,
+          "church": 0.10029140114784241,
+          "ffhq": -0.05222102999687195,
+          "imagenet": -0.012897634878754616,
+          "laion5b": -0.009354940615594387
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.06951119750738144,
+        "all_similarities": {
+          "afhq": -0.04760323464870453,
+          "celebahq": -0.10069573670625687,
+          "church": -0.009155353531241417,
+          "ffhq": -0.11079367995262146,
+          "imagenet": -0.049864690750837326,
+          "laion5b": 0.06951119750738144
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.032405368983745575,
+          "celebahq": 0.037698131054639816,
+          "church": 0.06558279693126678,
+          "ffhq": 0.037262409925460815,
+          "imagenet": 0.2727508246898651,
+          "laion5b": 0.5543006062507629
+        }
+      }
+    },
+    "SDXL": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.07190297544002533,
+        "all_similarities": {
+          "afhq": -0.06710545718669891,
+          "celebahq": -0.13511060178279877,
+          "church": -0.02606913261115551,
+          "ffhq": -0.1467287242412567,
+          "imagenet": -0.06616336852312088,
+          "laion5b": 0.07190297544002533
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.09001424163579941,
+        "all_similarities": {
+          "afhq": -0.08769512921571732,
+          "celebahq": -0.147913858294487,
+          "church": 0.0675184577703476,
+          "ffhq": -0.1411934345960617,
+          "imagenet": 0.07581618428230286,
+          "laion5b": 0.09001424163579941
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.0759228989481926,
+        "all_similarities": {
+          "afhq": -0.07352352887392044,
+          "celebahq": -0.13781866431236267,
+          "church": 0.0029061788227409124,
+          "ffhq": -0.14318163692951202,
+          "imagenet": -0.03006761707365513,
+          "laion5b": 0.0759228989481926
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.03561003506183624,
+          "celebahq": 0.02969752997159958,
+          "church": 0.08132211118936539,
+          "ffhq": 0.03363465890288353,
+          "imagenet": 0.25162363052368164,
+          "laion5b": 0.568111777305603
+        }
+      }
+    },
+    "SD_ControlNet": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.11722062528133392,
+        "all_similarities": {
+          "afhq": -0.09902335703372955,
+          "celebahq": -0.09290726482868195,
+          "church": -0.06573975086212158,
+          "ffhq": -0.10890637338161469,
+          "imagenet": -0.1191931962966919,
+          "laion5b": 0.11722062528133392
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.08395112305879593,
+        "all_similarities": {
+          "afhq": -0.06691329926252365,
+          "celebahq": -0.09134829044342041,
+          "church": 0.030291162431240082,
+          "ffhq": -0.08621616661548615,
+          "imagenet": 0.03985179215669632,
+          "laion5b": 0.08395112305879593
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.10672470182180405,
+        "all_similarities": {
+          "afhq": -0.08788460493087769,
+          "celebahq": -0.09209317713975906,
+          "church": -0.03405556082725525,
+          "ffhq": -0.09983113408088684,
+          "imagenet": -0.07455258816480637,
+          "laion5b": 0.10672470182180405
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.03355342522263527,
+          "celebahq": 0.048683051019907,
+          "church": 0.05289966240525246,
+          "ffhq": 0.06015975773334503,
+          "imagenet": 0.18795070052146912,
+          "laion5b": 0.6167534589767456
+        }
+      }
+    },
+    "SD_LoRA": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.017293039709329605,
+        "all_similarities": {
+          "afhq": -0.09074485301971436,
+          "celebahq": -0.07084386050701141,
+          "church": -0.10399708896875381,
+          "ffhq": -0.12235717475414276,
+          "imagenet": -0.2507038712501526,
+          "laion5b": 0.017293039709329605
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.006672986317425966,
+        "all_similarities": {
+          "afhq": -0.07308446615934372,
+          "celebahq": -0.033080827444791794,
+          "church": -0.005722304806113243,
+          "ffhq": -0.03438221663236618,
+          "imagenet": -0.04801807552576065,
+          "laion5b": 0.006672986317425966
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.013595005497336388,
+        "all_similarities": {
+          "afhq": -0.0824621394276619,
+          "celebahq": -0.05759356543421745,
+          "church": -0.07227721810340881,
+          "ffhq": -0.09085302799940109,
+          "imagenet": -0.20373758673667908,
+          "laion5b": 0.013595005497336388
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.024391209706664085,
+          "celebahq": 0.09278567135334015,
+          "church": 0.06224444508552551,
+          "ffhq": 0.06378722935914993,
+          "imagenet": 0.1258569061756134,
+          "laion5b": 0.6309345364570618
+        }
+      }
+    },
+    "SD_LyCORIS": {
+      "clip": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.014742683619260788,
+        "all_similarities": {
+          "afhq": -0.0883835107088089,
+          "celebahq": -0.06560318171977997,
+          "church": -0.10562766343355179,
+          "ffhq": -0.11503921449184418,
+          "imagenet": -0.2538990080356598,
+          "laion5b": 0.014742683619260788
+        }
+      },
+      "dino": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.008226816542446613,
+        "all_similarities": {
+          "afhq": -0.07422318309545517,
+          "celebahq": -0.02157970704138279,
+          "church": -0.02928530052304268,
+          "ffhq": -0.025821110233664513,
+          "imagenet": -0.04460426792502403,
+          "laion5b": 0.008226816542446613
+        }
+      },
+      "concat": {
+        "top_real_source": "laion5b",
+        "top_similarity": 0.012382732704281807,
+        "all_similarities": {
+          "afhq": -0.0813688188791275,
+          "celebahq": -0.05063332989811897,
+          "church": -0.08061721920967102,
+          "ffhq": -0.08357979357242584,
+          "imagenet": -0.20459935069084167,
+          "laion5b": 0.012382732704281807
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "laion5b",
+        "mean_probabilities": {
+          "afhq": 0.02385096065700054,
+          "celebahq": 0.09993454068899155,
+          "church": 0.06282396614551544,
+          "ffhq": 0.07272723317146301,
+          "imagenet": 0.12196856737136841,
+          "laion5b": 0.6186948418617249
+        }
+      }
+    },
+    "VQDM": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.21650463342666626,
+        "all_similarities": {
+          "afhq": 0.025004027411341667,
+          "celebahq": -0.08794258534908295,
+          "church": 0.002944797510281205,
+          "ffhq": -0.0696156695485115,
+          "imagenet": 0.21650463342666626,
+          "laion5b": 0.01878310739994049
+        }
+      },
+      "dino": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.24016894400119781,
+        "all_similarities": {
+          "afhq": -0.10881426930427551,
+          "celebahq": -0.16203106939792633,
+          "church": -0.10413357615470886,
+          "ffhq": -0.17738854885101318,
+          "imagenet": 0.24016894400119781,
+          "laion5b": 0.17193448543548584
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.2199040949344635,
+        "all_similarities": {
+          "afhq": -0.023400522768497467,
+          "celebahq": -0.11549145728349686,
+          "church": -0.03755480423569679,
+          "ffhq": -0.11272252351045609,
+          "imagenet": 0.2199040949344635,
+          "laion5b": 0.06443767249584198
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.04794878512620926,
+          "celebahq": 0.0197280365973711,
+          "church": 0.052304092794656754,
+          "ffhq": 0.025312362238764763,
+          "imagenet": 0.6356176137924194,
+          "laion5b": 0.21908915042877197
+        }
+      }
+    },
+    "VQGAN": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.16285771131515503,
+        "all_similarities": {
+          "afhq": -0.09998425096273422,
+          "celebahq": -0.10700136423110962,
+          "church": 0.06669386476278305,
+          "ffhq": -0.09606216102838516,
+          "imagenet": 0.16285771131515503,
+          "laion5b": 0.028546687215566635
+        }
+      },
+      "dino": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.1639081835746765,
+        "all_similarities": {
+          "afhq": -0.1391431838274002,
+          "celebahq": -0.17831489443778992,
+          "church": 0.0037453852128237486,
+          "ffhq": -0.18232333660125732,
+          "imagenet": 0.1639081835746765,
+          "laion5b": 0.15094685554504395
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.1602352261543274,
+        "all_similarities": {
+          "afhq": -0.11344681680202484,
+          "celebahq": -0.13208453357219696,
+          "church": 0.04340597614645958,
+          "ffhq": -0.12848806381225586,
+          "imagenet": 0.1602352261543274,
+          "laion5b": 0.061870086938142776
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.0120057612657547,
+          "celebahq": 0.02278931625187397,
+          "church": 0.09081216156482697,
+          "ffhq": 0.030170118436217308,
+          "imagenet": 0.5947650671005249,
+          "laion5b": 0.24945732951164246
+        }
+      }
+    },
+    "VQVAE": {
+      "clip": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.19398589432239532,
+        "all_similarities": {
+          "afhq": -0.08269792795181274,
+          "celebahq": -0.08421669155359268,
+          "church": 0.0849502757191658,
+          "ffhq": -0.07231604307889938,
+          "imagenet": 0.19398589432239532,
+          "laion5b": 0.004891843069344759
+        }
+      },
+      "dino": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.20617838203907013,
+        "all_similarities": {
+          "afhq": -0.1587054431438446,
+          "celebahq": -0.1923438310623169,
+          "church": -0.046183787286281586,
+          "ffhq": -0.20248030126094818,
+          "imagenet": 0.20617838203907013,
+          "laion5b": 0.1847965270280838
+        }
+      },
+      "concat": {
+        "top_real_source": "imagenet",
+        "top_similarity": 0.19441458582878113,
+        "all_similarities": {
+          "afhq": -0.11082927137613297,
+          "celebahq": -0.12429311126470566,
+          "church": 0.036109425127506256,
+          "ffhq": -0.12353900820016861,
+          "imagenet": 0.19441458582878113,
+          "laion5b": 0.05710650980472565
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "imagenet",
+        "mean_probabilities": {
+          "afhq": 0.012765292078256607,
+          "celebahq": 0.023685531690716743,
+          "church": 0.09013773500919342,
+          "ffhq": 0.028902657330036163,
+          "imagenet": 0.6469565033912659,
+          "laion5b": 0.19755226373672485
+        }
+      }
+    },
+    "starGAN": {
+      "clip": {
+        "top_real_source": "celebahq",
+        "top_similarity": 0.45925000309944153,
+        "all_similarities": {
+          "afhq": 0.03653298318386078,
+          "celebahq": 0.45925000309944153,
+          "church": -0.01596512831747532,
+          "ffhq": 0.38698118925094604,
+          "imagenet": -0.1252744495868683,
+          "laion5b": -0.19679270684719086
+        }
+      },
+      "dino": {
+        "top_real_source": "celebahq",
+        "top_similarity": 0.5265032649040222,
+        "all_similarities": {
+          "afhq": 0.17021334171295166,
+          "celebahq": 0.5265032649040222,
+          "church": -0.18675921857357025,
+          "ffhq": 0.5053156018257141,
+          "imagenet": -0.4068683683872223,
+          "laion5b": -0.3576434850692749
+        }
+      },
+      "concat": {
+        "top_real_source": "celebahq",
+        "top_similarity": 0.48138228058815,
+        "all_similarities": {
+          "afhq": 0.08030052483081818,
+          "celebahq": 0.48138228058815,
+          "church": -0.07012872397899628,
+          "ffhq": 0.427996426820755,
+          "imagenet": -0.1996014416217804,
+          "laion5b": -0.23772354423999786
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "celebahq",
+        "mean_probabilities": {
+          "afhq": 0.01848742924630642,
+          "celebahq": 0.6325449347496033,
+          "church": 0.01823820360004902,
+          "ffhq": 0.2747286856174469,
+          "imagenet": 0.03376951068639755,
+          "laion5b": 0.02223142795264721
+        }
+      }
+    },
+    "styleGAN": {
+      "clip": {
+        "top_real_source": "ffhq",
+        "top_similarity": 0.43501725792884827,
+        "all_similarities": {
+          "afhq": 0.06545073539018631,
+          "celebahq": 0.3186984956264496,
+          "church": -0.004033830016851425,
+          "ffhq": 0.43501725792884827,
+          "imagenet": -0.031382326036691666,
+          "laion5b": -0.19337379932403564
+        }
+      },
+      "dino": {
+        "top_real_source": "ffhq",
+        "top_similarity": 0.43577441573143005,
+        "all_similarities": {
+          "afhq": 0.13811281323432922,
+          "celebahq": 0.4088797867298126,
+          "church": -0.13152636587619781,
+          "ffhq": 0.43577441573143005,
+          "imagenet": -0.33698368072509766,
+          "laion5b": -0.3085097670555115
+        }
+      },
+      "concat": {
+        "top_real_source": "ffhq",
+        "top_similarity": 0.4332710802555084,
+        "all_similarities": {
+          "afhq": 0.09085904061794281,
+          "celebahq": 0.3502652049064636,
+          "church": -0.04735659807920456,
+          "ffhq": 0.4332710802555084,
+          "imagenet": -0.11956926435232162,
+          "laion5b": -0.2234218269586563
+        }
+      },
+      "source_classifier": {
+        "predicted_source": "ffhq",
+        "mean_probabilities": {
+          "afhq": 0.019566934555768967,
+          "celebahq": 0.20045989751815796,
+          "church": 0.0192050039768219,
+          "ffhq": 0.659355878829956,
+          "imagenet": 0.07023409754037857,
+          "laion5b": 0.031178321689367294
+        }
+      }
+    }
+  },
+  "real_source_cv_accuracy": 0.9316190476190476
+}

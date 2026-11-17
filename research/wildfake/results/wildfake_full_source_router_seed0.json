@@ -1,0 +1,1799 @@
+{
+  "seeds": 1,
+  "source_map": {
+    "ADM": "imagenet",
+    "BigGAN": "imagenet",
+    "DALLE2": "imagenet",
+    "DALLE3": "laion5b",
+    "DDIM": "imagenet",
+    "DDPM": "imagenet",
+    "DF-GAN": "imagenet",
+    "GALIP": "imagenet",
+    "GigaGAN": "imagenet",
+    "Imagen": "laion5b",
+    "MAE": "laion5b",
+    "MAGE": "imagenet",
+    "Midjourney_v4": "laion5b",
+    "Midjourney_v5": "laion5b",
+    "OriginalSD": "imagenet",
+    "PersonalizedSD_Dreambooth": "laion5b",
+    "PersonalizedSD_Finetune": "laion5b",
+    "SDXL": "laion5b",
+    "SD_ControlNet": "laion5b",
+    "SD_LoRA": "laion5b",
+    "SD_LyCORIS": "laion5b",
+    "VQDM": "imagenet",
+    "VQGAN": "imagenet",
+    "VQVAE": "imagenet",
+    "starGAN": "celebahq",
+    "styleGAN": "ffhq"
+  },
+  "choices": {
+    "0/ADM": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/BigGAN": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/DALLE2": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/DALLE3": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/DDIM": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/DDPM": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/DF-GAN": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/GALIP": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/GigaGAN": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/Imagen": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/MAE": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/MAGE": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/Midjourney_v4": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/Midjourney_v5": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/OriginalSD": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/PersonalizedSD_Dreambooth": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/PersonalizedSD_Finetune": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/SDXL": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/SD_ControlNet": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/SD_LoRA": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/SD_LyCORIS": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/VQDM": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/VQGAN": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/VQVAE": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/starGAN": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    },
+    "0/styleGAN": {
+      "afhq": "average",
+      "celebahq": "average",
+      "church": "average",
+      "ffhq": "average",
+      "imagenet": "average",
+      "laion5b": "average"
+    }
+  },
+  "results": {
+    "all_real": {
+      "mean": {
+        "ADM": {
+          "mean": 0.8774671052631577,
+          "std": 0.0,
+          "values": [
+            0.8774671052631577
+          ]
+        },
+        "BigGAN": {
+          "mean": 0.9319280343716434,
+          "std": 0.0,
+          "values": [
+            0.9319280343716434
+          ]
+        },
+        "DALLE2": {
+          "mean": 0.924017633369137,
+          "std": 0.0,
+          "values": [
+            0.924017633369137
+          ]
+        },
+        "DALLE3": {
+          "mean": 0.9682297261009667,
+          "std": 0.0,
+          "values": [
+            0.9682297261009667
+          ]
+        },
+        "DDIM": {
+          "mean": 0.9157491944146079,
+          "std": 0.0,
+          "values": [
+            0.9157491944146079
+          ]
+        },
+        "DDPM": {
+          "mean": 0.9117100787683494,
+          "std": 0.0,
+          "values": [
+            0.9117100787683494
+          ]
+        },
+        "DF-GAN": {
+          "mean": 0.9743387486573577,
+          "std": 0.0,
+          "values": [
+            0.9743387486573577
+          ]
+        },
+        "GALIP": {
+          "mean": 0.9780645810955961,
+          "std": 0.0,
+          "values": [
+            0.9780645810955961
+          ]
+        },
+        "GigaGAN": {
+          "mean": 0.9507082438238452,
+          "std": 0.0,
+          "values": [
+            0.9507082438238452
+          ]
+        },
+        "Imagen": {
+          "mean": 0.9139813820264947,
+          "std": 0.0,
+          "values": [
+            0.9139813820264947
+          ]
+        },
+        "MAE": {
+          "mean": 0.9931749015395632,
+          "std": 0.0,
+          "values": [
+            0.9931749015395632
+          ]
+        },
+        "MAGE": {
+          "mean": 0.9384454439670605,
+          "std": 0.0,
+          "values": [
+            0.9384454439670605
+          ]
+        },
+        "Midjourney_v4": {
+          "mean": 0.9778911564625851,
+          "std": 0.0,
+          "values": [
+            0.9778911564625851
+          ]
+        },
+        "Midjourney_v5": {
+          "mean": 0.9683024525599713,
+          "std": 0.0,
+          "values": [
+            0.9683024525599713
+          ]
+        },
+        "OriginalSD": {
+          "mean": 0.960123523093448,
+          "std": 0.0,
+          "values": [
+            0.960123523093448
+          ]
+        },
+        "PersonalizedSD_Dreambooth": {
+          "mean": 0.9641011009667024,
+          "std": 0.0,
+          "values": [
+            0.9641011009667024
+          ]
+        },
+        "PersonalizedSD_Finetune": {
+          "mean": 0.9682856695309702,
+          "std": 0.0,
+          "values": [
+            0.9682856695309702
+          ]
+        },
+        "SDXL": {
+          "mean": 0.9315979681346223,
+          "std": 0.0,
+          "values": [
+            0.9315979681346223
+          ]
+        },
+        "SD_ControlNet": {
+          "mean": 0.9487446294307196,
+          "std": 0.0,
+          "values": [
+            0.9487446294307196
+          ]
+        },
+        "SD_LoRA": {
+          "mean": 0.9641962047977086,
+          "std": 0.0,
+          "values": [
+            0.9641962047977086
+          ]
+        },
+        "SD_LyCORIS": {
+          "mean": 0.9612927407805227,
+          "std": 0.0,
+          "values": [
+            0.9612927407805227
+          ]
+        },
+        "VQDM": {
+          "mean": 0.9544788310060868,
+          "std": 0.0,
+          "values": [
+            0.9544788310060868
+          ]
+        },
+        "VQGAN": {
+          "mean": 0.9866966523451487,
+          "std": 0.0,
+          "values": [
+            0.9866966523451487
+          ]
+        },
+        "VQVAE": {
+          "mean": 0.9678828768349445,
+          "std": 0.0,
+          "values": [
+            0.9678828768349445
+          ]
+        },
+        "starGAN": {
+          "mean": 0.555641335481561,
+          "std": 0.0,
+          "values": [
+            0.555641335481561
+          ]
+        },
+        "styleGAN": {
+          "mean": 0.7438853831006087,
+          "std": 0.0,
+          "values": [
+            0.7438853831006087
+          ]
+        },
+        "_macro": {
+          "macro": 0.9281129076124377,
+          "gan": 0.8557610544217688,
+          "diffusion": 0.9443855872941281,
+          "other": 0.9715499686716793,
+          "min": [
+            "starGAN",
+            0.555641335481561
+          ]
+        }
+      },
+      "clip": {
+        "ADM": {
+          "mean": 0.9257295023272467,
+          "std": 0.0,
+          "values": [
+            0.9257295023272467
+          ]
+        },
+        "BigGAN": {
+          "mean": 0.9728562477622629,
+          "std": 0.0,
+          "values": [
+            0.9728562477622629
+          ]
+        },
+        "DALLE2": {
+          "mean": 0.9002528643036162,
+          "std": 0.0,
+          "values": [
+            0.9002528643036162
+          ]
+        },
+        "DALLE3": {
+          "mean": 0.98874977622628,
+          "std": 0.0,
+          "values": [
+            0.98874977622628
+          ]
+        },
+        "DDIM": {
+          "mean": 0.955390708915145,
+          "std": 0.0,
+          "values": [
+            0.955390708915145
+          ]
+        },
+        "DDPM": {
+          "mean": 0.9648395542427498,
+          "std": 0.0,
+          "values": [
+            0.9648395542427498
+          ]
+        },
+        "DF-GAN": {
+          "mean": 0.9599165324024347,
+          "std": 0.0,
+          "values": [
+            0.9599165324024347
+          ]
+        },
+        "GALIP": {
+          "mean": 0.9519389992839241,
+          "std": 0.0,
+          "values": [
+            0.9519389992839241
+          ]
+        },
+        "GigaGAN": {
+          "mean": 0.9509543949158611,
+          "std": 0.0,
+          "values": [
+            0.9509543949158611
+          ]
+        },
+        "Imagen": {
+          "mean": 0.9459306749015395,
+          "std": 0.0,
+          "values": [
+            0.9459306749015395
+          ]
+        },
+        "MAE": {
+          "mean": 0.9835526315789473,
+          "std": 0.0,
+          "values": [
+            0.9835526315789473
+          ]
+        },
+        "MAGE": {
+          "mean": 0.9198834138918724,
+          "std": 0.0,
+          "values": [
+            0.9198834138918724
+          ]
+        },
+        "Midjourney_v4": {
+          "mean": 0.9809288847117795,
+          "std": 0.0,
+          "values": [
+            0.9809288847117795
+          ]
+        },
+        "Midjourney_v5": {
+          "mean": 0.976749910490512,
+          "std": 0.0,
+          "values": [
+            0.976749910490512
+          ]
+        },
+        "OriginalSD": {
+          "mean": 0.9774939581095595,
+          "std": 0.0,
+          "values": [
+            0.9774939581095595
+          ]
+        },
+        "PersonalizedSD_Dreambooth": {
+          "mean": 0.9870267185821697,
+          "std": 0.0,
+          "values": [
+            0.9870267185821697
+          ]
+        },
+        "PersonalizedSD_Finetune": {
+          "mean": 0.9727947099892589,
+          "std": 0.0,
+          "values": [
+            0.9727947099892589
+          ]
+        },
+        "SDXL": {
+          "mean": 0.9704338972431077,
+          "std": 0.0,
+          "values": [
+            0.9704338972431077
+          ]
+        },
+        "SD_ControlNet": {
+          "mean": 0.9503334228428213,
+          "std": 0.0,
+          "values": [
+            0.9503334228428213
+          ]
+        },
+        "SD_LoRA": {
+          "mean": 0.9908812209094163,
+          "std": 0.0,
+          "values": [
+            0.9908812209094163
+          ]
+        },
+        "SD_LyCORIS": {
+          "mean": 0.9914742212674543,
+          "std": 0.0,
+          "values": [
+            0.9914742212674543
+          ]
+        },
+        "VQDM": {
+          "mean": 0.935217508055854,
+          "std": 0.0,
+          "values": [
+            0.935217508055854
+          ]
+        },
+        "VQGAN": {
+          "mean": 0.9823834138918726,
+          "std": 0.0,
+          "values": [
+            0.9823834138918726
+          ]
+        },
+        "VQVAE": {
+          "mean": 0.9482299498746866,
+          "std": 0.0,
+          "values": [
+            0.9482299498746866
+          ]
+        },
+        "starGAN": {
+          "mean": 0.6852510741138561,
+          "std": 0.0,
+          "values": [
+            0.6852510741138561
+          ]
+        },
+        "styleGAN": {
+          "mean": 0.5315129341210167,
+          "std": 0.0,
+          "values": [
+            0.5315129341210167
+          ]
+        },
+        "_macro": {
+          "macro": 0.934642581729048,
+          "gan": 0.8420716970998926,
+          "diffusion": 0.9633892208199069,
+          "other": 0.9585123523093447,
+          "min": [
+            "styleGAN",
+            0.5315129341210167
+          ]
+        }
+      },
+      "average": {
+        "ADM": {
+          "mean": 0.9336063372717509,
+          "std": 0.0,
+          "values": [
+            0.9336063372717509
+          ]
+        },
+        "BigGAN": {
+          "mean": 0.9731023988542785,
+          "std": 0.0,
+          "values": [
+            0.9731023988542785
+          ]
+        },
+        "DALLE2": {
+          "mean": 0.9440845417114213,
+          "std": 0.0,
+          "values": [
+            0.9440845417114213
+          ]
+        },
+        "DALLE3": {
+          "mean": 0.9900196920873613,
+          "std": 0.0,
+          "values": [
+            0.9900196920873613
+          ]
+        },
+        "DDIM": {
+          "mean": 0.9624060150375938,
+          "std": 0.0,
+          "values": [
+            0.9624060150375938
+          ]
+        },
+        "DDPM": {
+          "mean": 0.9670605084138919,
+          "std": 0.0,
+          "values": [
+            0.9670605084138919
+          ]
+        },
+        "DF-GAN": {
+          "mean": 0.9799498746867167,
+          "std": 0.0,
+          "values": [
+            0.9799498746867167
+          ]
+        },
+        "GALIP": {
+          "mean": 0.9804365825277479,
+          "std": 0.0,
+          "values": [
+            0.9804365825277479
+          ]
+        },
+        "GigaGAN": {
+          "mean": 0.9713569638381668,
+          "std": 0.0,
+          "values": [
+            0.9713569638381668
+          ]
+        },
+        "Imagen": {
+          "mean": 0.9545123970640887,
+          "std": 0.0,
+          "values": [
+            0.9545123970640887
+          ]
+        },
+        "MAE": {
+          "mean": 0.9946965628356605,
+          "std": 0.0,
+          "values": [
+            0.9946965628356605
+          ]
+        },
+        "MAGE": {
+          "mean": 0.9511278195488722,
+          "std": 0.0,
+          "values": [
+            0.9511278195488722
+          ]
+        },
+        "Midjourney_v4": {
+          "mean": 0.9909203813104188,
+          "std": 0.0,
+          "values": [
+            0.9909203813104188
+          ]
+        },
+        "Midjourney_v5": {
+          "mean": 0.985717642320086,
+          "std": 0.0,
+          "values": [
+            0.985717642320086
+          ]
+        },
+        "OriginalSD": {
+          "mean": 0.9846659058360187,
+          "std": 0.0,
+          "values": [
+            0.9846659058360187
+          ]
+        },
+        "PersonalizedSD_Dreambooth": {
+          "mean": 0.9873288131041891,
+          "std": 0.0,
+          "values": [
+            0.9873288131041891
+          ]
+        },
+        "PersonalizedSD_Finetune": {
+          "mean": 0.9844589151450054,
+          "std": 0.0,
+          "values": [
+            0.9844589151450054
+          ]
+        },
+        "SDXL": {
+          "mean": 0.9725149928392409,
+          "std": 0.0,
+          "values": [
+            0.9725149928392409
+          ]
+        },
+        "SD_ControlNet": {
+          "mean": 0.9694940476190476,
+          "std": 0.0,
+          "values": [
+            0.9694940476190476
+          ]
+        },
+        "SD_LoRA": {
+          "mean": 0.9890966254923022,
+          "std": 0.0,
+          "values": [
+            0.9890966254923022
+          ]
+        },
+        "SD_LyCORIS": {
+          "mean": 0.987765171858217,
+          "std": 0.0,
+          "values": [
+            0.987765171858217
+          ]
+        },
+        "VQDM": {
+          "mean": 0.9650968940207661,
+          "std": 0.0,
+          "values": [
+            0.9650968940207661
+          ]
+        },
+        "VQGAN": {
+          "mean": 0.993734335839599,
+          "std": 0.0,
+          "values": [
+            0.993734335839599
+          ]
+        },
+        "VQVAE": {
+          "mean": 0.976906552094522,
+          "std": 0.0,
+          "values": [
+            0.976906552094522
+          ]
+        },
+        "starGAN": {
+          "mean": 0.6393662728249194,
+          "std": 0.0,
+          "values": [
+            0.6393662728249194
+          ]
+        },
+        "styleGAN": {
+          "mean": 0.6861405746509129,
+          "std": 0.0,
+          "values": [
+            0.6861405746509129
+          ]
+        },
+        "_macro": {
+          "macro": 0.9505987238012613,
+          "gan": 0.8717254445637903,
+          "diffusion": 0.9730468050707124,
+          "other": 0.9791163175796634,
+          "min": [
+            "starGAN",
+            0.6393662728249194
+          ]
+        }
+      },
+      "source_route": {
+        "ADM": {
+          "mean": 0.9336063372717509,
+          "std": 0.0,
+          "values": [
+            0.9336063372717509
+          ]
+        },
+        "BigGAN": {
+          "mean": 0.9731023988542785,
+          "std": 0.0,
+          "values": [
+            0.9731023988542785
+          ]
+        },
+        "DALLE2": {
+          "mean": 0.9440845417114213,
+          "std": 0.0,
+          "values": [
+            0.9440845417114213
+          ]
+        },
+        "DALLE3": {
+          "mean": 0.9900196920873613,
+          "std": 0.0,
+          "values": [
+            0.9900196920873613
+          ]
+        },
+        "DDIM": {
+          "mean": 0.9624060150375938,
+          "std": 0.0,
+          "values": [
+            0.9624060150375938
+          ]
+        },
+        "DDPM": {
+          "mean": 0.9670605084138919,
+          "std": 0.0,
+          "values": [
+            0.9670605084138919
+          ]
+        },
+        "DF-GAN": {
+          "mean": 0.9799498746867167,
+          "std": 0.0,
+          "values": [
+            0.9799498746867167
+          ]
+        },
+        "GALIP": {
+          "mean": 0.9804365825277479,
+          "std": 0.0,
+          "values": [
+            0.9804365825277479
+          ]
+        },
+        "GigaGAN": {
+          "mean": 0.9713569638381668,
+          "std": 0.0,
+          "values": [
+            0.9713569638381668
+          ]
+        },
+        "Imagen": {
+          "mean": 0.9545123970640887,
+          "std": 0.0,
+          "values": [
+            0.9545123970640887
+          ]
+        },
+        "MAE": {
+          "mean": 0.9946965628356605,
+          "std": 0.0,
+          "values": [
+            0.9946965628356605
+          ]
+        },
+        "MAGE": {
+          "mean": 0.9511278195488722,
+          "std": 0.0,
+          "values": [
+            0.9511278195488722
+          ]
+        },
+        "Midjourney_v4": {
+          "mean": 0.9909203813104188,
+          "std": 0.0,
+          "values": [
+            0.9909203813104188
+          ]
+        },
+        "Midjourney_v5": {
+          "mean": 0.985717642320086,
+          "std": 0.0,
+          "values": [
+            0.985717642320086
+          ]
+        },
+        "OriginalSD": {
+          "mean": 0.9846659058360187,
+          "std": 0.0,
+          "values": [
+            0.9846659058360187
+          ]
+        },
+        "PersonalizedSD_Dreambooth": {
+          "mean": 0.9873288131041891,
+          "std": 0.0,
+          "values": [
+            0.9873288131041891
+          ]
+        },
+        "PersonalizedSD_Finetune": {
+          "mean": 0.9844589151450054,
+          "std": 0.0,
+          "values": [
+            0.9844589151450054
+          ]
+        },
+        "SDXL": {
+          "mean": 0.9725149928392409,
+          "std": 0.0,
+          "values": [
+            0.9725149928392409
+          ]
+        },
+        "SD_ControlNet": {
+          "mean": 0.9694940476190476,
+          "std": 0.0,
+          "values": [
+            0.9694940476190476
+          ]
+        },
+        "SD_LoRA": {
+          "mean": 0.9890966254923022,
+          "std": 0.0,
+          "values": [
+            0.9890966254923022
+          ]
+        },
+        "SD_LyCORIS": {
+          "mean": 0.987765171858217,
+          "std": 0.0,
+          "values": [
+            0.987765171858217
+          ]
+        },
+        "VQDM": {
+          "mean": 0.9650968940207661,
+          "std": 0.0,
+          "values": [
+            0.9650968940207661
+          ]
+        },
+        "VQGAN": {
+          "mean": 0.993734335839599,
+          "std": 0.0,
+          "values": [
+            0.993734335839599
+          ]
+        },
+        "VQVAE": {
+          "mean": 0.976906552094522,
+          "std": 0.0,
+          "values": [
+            0.976906552094522
+          ]
+        },
+        "starGAN": {
+          "mean": 0.6393662728249194,
+          "std": 0.0,
+          "values": [
+            0.6393662728249194
+          ]
+        },
+        "styleGAN": {
+          "mean": 0.6861405746509129,
+          "std": 0.0,
+          "values": [
+            0.6861405746509129
+          ]
+        },
+        "_macro": {
+          "macro": 0.9505987238012613,
+          "gan": 0.8717254445637903,
+          "diffusion": 0.9730468050707124,
+          "other": 0.9791163175796634,
+          "min": [
+            "starGAN",
+            0.6393662728249194
+          ]
+        }
+      }
+    },
+    "matched_real": {
+      "mean": {
+        "ADM": {
+          "mean": 0.7699382384532761,
+          "std": 0.0,
+          "values": [
+            0.7699382384532761
+          ]
+        },
+        "BigGAN": {
+          "mean": 0.8525107411385607,
+          "std": 0.0,
+          "values": [
+            0.8525107411385607
+          ]
+        },
+        "DALLE2": {
+          "mean": 0.8388829215896885,
+          "std": 0.0,
+          "values": [
+            0.8388829215896885
+          ]
+        },
+        "DALLE3": {
+          "mean": 0.9145743823845327,
+          "std": 0.0,
+          "values": [
+            0.9145743823845327
+          ]
+        },
+        "DDIM": {
+          "mean": 0.8382451664876477,
+          "std": 0.0,
+          "values": [
+            0.8382451664876477
+          ]
+        },
+        "DDPM": {
+          "mean": 0.8114258861439313,
+          "std": 0.0,
+          "values": [
+            0.8114258861439313
+          ]
+        },
+        "DF-GAN": {
+          "mean": 0.9395810955961331,
+          "std": 0.0,
+          "values": [
+            0.9395810955961331
+          ]
+        },
+        "GALIP": {
+          "mean": 0.9491138560687432,
+          "std": 0.0,
+          "values": [
+            0.9491138560687432
+          ]
+        },
+        "GigaGAN": {
+          "mean": 0.8804712674543501,
+          "std": 0.0,
+          "values": [
+            0.8804712674543501
+          ]
+        },
+        "Imagen": {
+          "mean": 0.8015238990332976,
+          "std": 0.0,
+          "values": [
+            0.8015238990332976
+          ]
+        },
+        "MAE": {
+          "mean": 0.9827134801288937,
+          "std": 0.0,
+          "values": [
+            0.9827134801288937
+          ]
+        },
+        "MAGE": {
+          "mean": 0.8803370032223417,
+          "std": 0.0,
+          "values": [
+            0.8803370032223417
+          ]
+        },
+        "Midjourney_v4": {
+          "mean": 0.9387419441460795,
+          "std": 0.0,
+          "values": [
+            0.9387419441460795
+          ]
+        },
+        "Midjourney_v5": {
+          "mean": 0.9232008592910849,
+          "std": 0.0,
+          "values": [
+            0.9232008592910849
+          ]
+        },
+        "OriginalSD": {
+          "mean": 0.896952201933405,
+          "std": 0.0,
+          "values": [
+            0.896952201933405
+          ]
+        },
+        "PersonalizedSD_Dreambooth": {
+          "mean": 0.9208848012889366,
+          "std": 0.0,
+          "values": [
+            0.9208848012889366
+          ]
+        },
+        "PersonalizedSD_Finetune": {
+          "mean": 0.9107478517722879,
+          "std": 0.0,
+          "values": [
+            0.9107478517722879
+          ]
+        },
+        "SDXL": {
+          "mean": 0.8534170247046186,
+          "std": 0.0,
+          "values": [
+            0.8534170247046186
+          ]
+        },
+        "SD_ControlNet": {
+          "mean": 0.8858082706766917,
+          "std": 0.0,
+          "values": [
+            0.8858082706766917
+          ]
+        },
+        "SD_LoRA": {
+          "mean": 0.9074919441460795,
+          "std": 0.0,
+          "values": [
+            0.9074919441460795
+          ]
+        },
+        "SD_LyCORIS": {
+          "mean": 0.9020206766917294,
+          "std": 0.0,
+          "values": [
+            0.9020206766917294
+          ]
+        },
+        "VQDM": {
+          "mean": 0.8955424274973146,
+          "std": 0.0,
+          "values": [
+            0.8955424274973146
+          ]
+        },
+        "VQGAN": {
+          "mean": 0.967407357679914,
+          "std": 0.0,
+          "values": [
+            0.967407357679914
+          ]
+        },
+        "VQVAE": {
+          "mean": 0.920716970998926,
+          "std": 0.0,
+          "values": [
+            0.920716970998926
+          ]
+        },
+        "starGAN": {
+          "mean": 0.5845193340494093,
+          "std": 0.0,
+          "values": [
+            0.5845193340494093
+          ]
+        },
+        "styleGAN": {
+          "mean": 0.8276382921589689,
+          "std": 0.0,
+          "values": [
+            0.8276382921589689
+          ]
+        },
+        "_macro": {
+          "macro": 0.876707995951417,
+          "gan": 0.8389724310776941,
+          "diffusion": 0.8755874060150375,
+          "other": 0.937793703007519,
+          "min": [
+            "starGAN",
+            0.5845193340494093
+          ]
+        }
+      },
+      "clip": {
+        "ADM": {
+          "mean": 0.8307263694951664,
+          "std": 0.0,
+          "values": [
+            0.8307263694951664
+          ]
+        },
+        "BigGAN": {
+          "mean": 0.9335727712137486,
+          "std": 0.0,
+          "values": [
+            0.9335727712137486
+          ]
+        },
+        "DALLE2": {
+          "mean": 0.8094790547798065,
+          "std": 0.0,
+          "values": [
+            0.8094790547798065
+          ]
+        },
+        "DALLE3": {
+          "mean": 0.965594790547798,
+          "std": 0.0,
+          "values": [
+            0.965594790547798
+          ]
+        },
+        "DDIM": {
+          "mean": 0.9030947905477981,
+          "std": 0.0,
+          "values": [
+            0.9030947905477981
+          ]
+        },
+        "DDPM": {
+          "mean": 0.9187701396348015,
+          "std": 0.0,
+          "values": [
+            0.9187701396348015
+          ]
+        },
+        "DF-GAN": {
+          "mean": 0.9052430182599356,
+          "std": 0.0,
+          "values": [
+            0.9052430182599356
+          ]
+        },
+        "GALIP": {
+          "mean": 0.8893662728249194,
+          "std": 0.0,
+          "values": [
+            0.8893662728249194
+          ]
+        },
+        "GigaGAN": {
+          "mean": 0.8877551020408163,
+          "std": 0.0,
+          "values": [
+            0.8877551020408163
+          ]
+        },
+        "Imagen": {
+          "mean": 0.8889299140708915,
+          "std": 0.0,
+          "values": [
+            0.8889299140708915
+          ]
+        },
+        "MAE": {
+          "mean": 0.9517320085929108,
+          "std": 0.0,
+          "values": [
+            0.9517320085929108
+          ]
+        },
+        "MAGE": {
+          "mean": 0.8382451664876478,
+          "std": 0.0,
+          "values": [
+            0.8382451664876478
+          ]
+        },
+        "Midjourney_v4": {
+          "mean": 0.9534774436090225,
+          "std": 0.0,
+          "values": [
+            0.9534774436090225
+          ]
+        },
+        "Midjourney_v5": {
+          "mean": 0.9488453276047261,
+          "std": 0.0,
+          "values": [
+            0.9488453276047261
+          ]
+        },
+        "OriginalSD": {
+          "mean": 0.942736305048335,
+          "std": 0.0,
+          "values": [
+            0.942736305048335
+          ]
+        },
+        "PersonalizedSD_Dreambooth": {
+          "mean": 0.9675416219119227,
+          "std": 0.0,
+          "values": [
+            0.9675416219119227
+          ]
+        },
+        "PersonalizedSD_Finetune": {
+          "mean": 0.9343447905477981,
+          "std": 0.0,
+          "values": [
+            0.9343447905477981
+          ]
+        },
+        "SDXL": {
+          "mean": 0.923939312567132,
+          "std": 0.0,
+          "values": [
+            0.923939312567132
+          ]
+        },
+        "SD_ControlNet": {
+          "mean": 0.9021213748657357,
+          "std": 0.0,
+          "values": [
+            0.9021213748657357
+          ]
+        },
+        "SD_LoRA": {
+          "mean": 0.9727107948442535,
+          "std": 0.0,
+          "values": [
+            0.9727107948442535
+          ]
+        },
+        "SD_LyCORIS": {
+          "mean": 0.9750268528464017,
+          "std": 0.0,
+          "values": [
+            0.9750268528464017
+          ]
+        },
+        "VQDM": {
+          "mean": 0.8604994629430719,
+          "std": 0.0,
+          "values": [
+            0.8604994629430719
+          ]
+        },
+        "VQGAN": {
+          "mean": 0.9568676154672394,
+          "std": 0.0,
+          "values": [
+            0.9568676154672394
+          ]
+        },
+        "VQVAE": {
+          "mean": 0.8841970998925887,
+          "std": 0.0,
+          "values": [
+            0.8841970998925887
+          ]
+        },
+        "starGAN": {
+          "mean": 0.798469387755102,
+          "std": 0.0,
+          "values": [
+            0.798469387755102
+          ]
+        },
+        "styleGAN": {
+          "mean": 0.6803504296455425,
+          "std": 0.0,
+          "values": [
+            0.6803504296455425
+          ]
+        },
+        "_macro": {
+          "macro": 0.9009091237709659,
+          "gan": 0.8491261636233439,
+          "diffusion": 0.9186148966165413,
+          "other": 0.9077604726100967,
+          "min": [
+            "styleGAN",
+            0.6803504296455425
+          ]
+        }
+      },
+      "average": {
+        "ADM": {
+          "mean": 0.8474758324382384,
+          "std": 0.0,
+          "values": [
+            0.8474758324382384
+          ]
+        },
+        "BigGAN": {
+          "mean": 0.9348818474758323,
+          "std": 0.0,
+          "values": [
+            0.9348818474758323
+          ]
+        },
+        "DALLE2": {
+          "mean": 0.8753356605800214,
+          "std": 0.0,
+          "values": [
+            0.8753356605800214
+          ]
+        },
+        "DALLE3": {
+          "mean": 0.9669709989258861,
+          "std": 0.0,
+          "values": [
+            0.9669709989258861
+          ]
+        },
+        "DDIM": {
+          "mean": 0.9181659505907627,
+          "std": 0.0,
+          "values": [
+            0.9181659505907627
+          ]
+        },
+        "DDPM": {
+          "mean": 0.9180988184747582,
+          "std": 0.0,
+          "values": [
+            0.9180988184747582
+          ]
+        },
+        "DF-GAN": {
+          "mean": 0.9548200859291085,
+          "std": 0.0,
+          "values": [
+            0.9548200859291085
+          ]
+        },
+        "GALIP": {
+          "mean": 0.9533096133190118,
+          "std": 0.0,
+          "values": [
+            0.9533096133190118
+          ]
+        },
+        "GigaGAN": {
+          "mean": 0.928873523093448,
+          "std": 0.0,
+          "values": [
+            0.928873523093448
+          ]
+        },
+        "Imagen": {
+          "mean": 0.8774503222341566,
+          "std": 0.0,
+          "values": [
+            0.8774503222341566
+          ]
+        },
+        "MAE": {
+          "mean": 0.9831834049409236,
+          "std": 0.0,
+          "values": [
+            0.9831834049409236
+          ]
+        },
+        "MAGE": {
+          "mean": 0.8991339957035445,
+          "std": 0.0,
+          "values": [
+            0.8991339957035445
+          ]
+        },
+        "Midjourney_v4": {
+          "mean": 0.971233888292159,
+          "std": 0.0,
+          "values": [
+            0.971233888292159
+          ]
+        },
+        "Midjourney_v5": {
+          "mean": 0.9581431256713212,
+          "std": 0.0,
+          "values": [
+            0.9581431256713212
+          ]
+        },
+        "OriginalSD": {
+          "mean": 0.9624395810955961,
+          "std": 0.0,
+          "values": [
+            0.9624395810955961
+          ]
+        },
+        "PersonalizedSD_Dreambooth": {
+          "mean": 0.9632787325456498,
+          "std": 0.0,
+          "values": [
+            0.9632787325456498
+          ]
+        },
+        "PersonalizedSD_Finetune": {
+          "mean": 0.9544508592910849,
+          "std": 0.0,
+          "values": [
+            0.9544508592910849
+          ]
+        },
+        "SDXL": {
+          "mean": 0.9215561224489794,
+          "std": 0.0,
+          "values": [
+            0.9215561224489794
+          ]
+        },
+        "SD_ControlNet": {
+          "mean": 0.9226302363050483,
+          "std": 0.0,
+          "values": [
+            0.9226302363050483
+          ]
+        },
+        "SD_LoRA": {
+          "mean": 0.96468850698174,
+          "std": 0.0,
+          "values": [
+            0.96468850698174
+          ]
+        },
+        "SD_LyCORIS": {
+          "mean": 0.9627081095596133,
+          "std": 0.0,
+          "values": [
+            0.9627081095596133
+          ]
+        },
+        "VQDM": {
+          "mean": 0.9213211600429646,
+          "std": 0.0,
+          "values": [
+            0.9213211600429646
+          ]
+        },
+        "VQGAN": {
+          "mean": 0.9848952738990333,
+          "std": 0.0,
+          "values": [
+            0.9848952738990333
+          ]
+        },
+        "VQVAE": {
+          "mean": 0.9457236842105263,
+          "std": 0.0,
+          "values": [
+            0.9457236842105263
+          ]
+        },
+        "starGAN": {
+          "mean": 0.7488251879699249,
+          "std": 0.0,
+          "values": [
+            0.7488251879699249
+          ]
+        },
+        "styleGAN": {
+          "mean": 0.8129363587540279,
+          "std": 0.0,
+          "values": [
+            0.8129363587540279
+          ]
+        },
+        "_macro": {
+          "macro": 0.9250973415682062,
+          "gan": 0.8889411027568922,
+          "diffusion": 0.9316217440923737,
+          "other": 0.953234089688507,
+          "min": [
+            "starGAN",
+            0.7488251879699249
+          ]
+        }
+      },
+      "source_route": {
+        "ADM": {
+          "mean": 0.8474758324382384,
+          "std": 0.0,
+          "values": [
+            0.8474758324382384
+          ]
+        },
+        "BigGAN": {
+          "mean": 0.9348818474758323,
+          "std": 0.0,
+          "values": [
+            0.9348818474758323
+          ]
+        },
+        "DALLE2": {
+          "mean": 0.8753356605800214,
+          "std": 0.0,
+          "values": [
+            0.8753356605800214
+          ]
+        },
+        "DALLE3": {
+          "mean": 0.9669709989258861,
+          "std": 0.0,
+          "values": [
+            0.9669709989258861
+          ]
+        },
+        "DDIM": {
+          "mean": 0.9181659505907627,
+          "std": 0.0,
+          "values": [
+            0.9181659505907627
+          ]
+        },
+        "DDPM": {
+          "mean": 0.9180988184747582,
+          "std": 0.0,
+          "values": [
+            0.9180988184747582
+          ]
+        },
+        "DF-GAN": {
+          "mean": 0.9548200859291085,
+          "std": 0.0,
+          "values": [
+            0.9548200859291085
+          ]
+        },
+        "GALIP": {
+          "mean": 0.9533096133190118,
+          "std": 0.0,
+          "values": [
+            0.9533096133190118
+          ]
+        },
+        "GigaGAN": {
+          "mean": 0.928873523093448,
+          "std": 0.0,
+          "values": [
+            0.928873523093448
+          ]
+        },
+        "Imagen": {
+          "mean": 0.8774503222341566,
+          "std": 0.0,
+          "values": [
+            0.8774503222341566
+          ]
+        },
+        "MAE": {
+          "mean": 0.9831834049409236,
+          "std": 0.0,
+          "values": [
+            0.9831834049409236
+          ]
+        },
+        "MAGE": {
+          "mean": 0.8991339957035445,
+          "std": 0.0,
+          "values": [
+            0.8991339957035445
+          ]
+        },
+        "Midjourney_v4": {
+          "mean": 0.971233888292159,
+          "std": 0.0,
+          "values": [
+            0.971233888292159
+          ]
+        },
+        "Midjourney_v5": {
+          "mean": 0.9581431256713212,
+          "std": 0.0,
+          "values": [
+            0.9581431256713212
+          ]
+        },
+        "OriginalSD": {
+          "mean": 0.9624395810955961,
+          "std": 0.0,
+          "values": [
+            0.9624395810955961
+          ]
+        },
+        "PersonalizedSD_Dreambooth": {
+          "mean": 0.9632787325456498,
+          "std": 0.0,
+          "values": [
+            0.9632787325456498
+          ]
+        },
+        "PersonalizedSD_Finetune": {
+          "mean": 0.9544508592910849,
+          "std": 0.0,
+          "values": [
+            0.9544508592910849
+          ]
+        },
+        "SDXL": {
+          "mean": 0.9215561224489794,
+          "std": 0.0,
+          "values": [
+            0.9215561224489794
+          ]
+        },
+        "SD_ControlNet": {
+          "mean": 0.9226302363050483,
+          "std": 0.0,
+          "values": [
+            0.9226302363050483
+          ]
+        },
+        "SD_LoRA": {
+          "mean": 0.96468850698174,
+          "std": 0.0,
+          "values": [
+            0.96468850698174
+          ]
+        },
+        "SD_LyCORIS": {
+          "mean": 0.9627081095596133,
+          "std": 0.0,
+          "values": [
+            0.9627081095596133
+          ]
+        },
+        "VQDM": {
+          "mean": 0.9213211600429646,
+          "std": 0.0,
+          "values": [
+            0.9213211600429646
+          ]
+        },
+        "VQGAN": {
+          "mean": 0.9848952738990333,
+          "std": 0.0,
+          "values": [
+            0.9848952738990333
+          ]
+        },
+        "VQVAE": {
+          "mean": 0.9457236842105263,
+          "std": 0.0,
+          "values": [
+            0.9457236842105263
+          ]
+        },
+        "starGAN": {
+          "mean": 0.7488251879699249,
+          "std": 0.0,
+          "values": [
+            0.7488251879699249
+          ]
+        },
+        "styleGAN": {
+          "mean": 0.8129363587540279,
+          "std": 0.0,
+          "values": [
+            0.8129363587540279
+          ]
+        },
+        "_macro": {
+          "macro": 0.9250973415682062,
+          "gan": 0.8889411027568922,
+          "diffusion": 0.9316217440923737,
+          "other": 0.953234089688507,
+          "min": [
+            "starGAN",
+            0.7488251879699249
+          ]
+        }
+      }
+    }
+  }
+}

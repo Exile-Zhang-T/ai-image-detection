@@ -22,6 +22,8 @@ unstable unless shard-level uncertainty is reported.
 | Verification record | [`docs/verification.md`](docs/verification.md) |
 | Theory notes | [`docs/theory.md`](docs/theory.md) |
 | Literature survey (114 papers) | [`docs/literature-survey.md`](docs/literature-survey.md) |
+| Final results and claim boundary | [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) |
+| Team branch and merge status | [`docs/TEAM_STATUS.md`](docs/TEAM_STATUS.md) |
 
 ## Key results
 
@@ -36,9 +38,9 @@ unstable unless shard-level uncertainty is reported.
 | Calibration | ECE 0.004 in-distribution, 0.51-0.54 under shift |
 | Recalibration | isotonic on 30% of target data: ECE 0.02-0.03, accuracy 0.83-0.84 |
 
-### Final detector
+### GenImage detector study
 
-Frozen CLIP ViT-B/32 layer-10 CLS (512-d) concatenated with DINOv2-small
+Frozen CLIP ViT-B/32 layer-10 CLS (768-d) concatenated with DINOv2-small
 patch-token standard deviation (384-d), followed by an L2 logistic probe. No
 fine-tuning and no PCA in the final system.
 
@@ -51,6 +53,20 @@ fine-tuning and no PCA in the final system.
 Pooled over three shards. Paired bootstrap: **+0.026 on ADM** (p < 0.001) and
 **+0.013 on GLIDE** (p = 0.002). The fusion gain replicates on both unseen
 generators.
+
+### Frozen deployment model (2026-11-05)
+
+The current implementation freeze uses a 50:50 late fusion of two independently
+standardised logistic probes:
+
+- CLIP layer-10 CLS (768-d) on a 128x128 JPEG-90 canonical image;
+- DINOv2-small patch-token mean (384-d) on the native RGB image.
+
+The frozen model bundle and complete data/threshold provenance are documented in
+[`docs/MODEL_FREEZE.md`](docs/MODEL_FREEZE.md). Runtime scores must be labelled
+`model_score`; they are not calibrated probabilities. The WildFake research
+handoff is documented in
+[`docs/RESEARCH_HANDOFF.md`](docs/RESEARCH_HANDOFF.md).
 
 ### What did not survive replication
 
@@ -72,6 +88,8 @@ src/aidetect/           data adapters, feature extractors, metrics
 scripts/                runnable experiments and verification
 experiments/            cached features and result JSON (features are git-ignored)
 data/                   downloaded shards (git-ignored)
+artifacts/               frozen model bundle, manifest, and evaluation record
+research/wildfake/       versioned research scripts, notebooks, docs, and JSON results
 ```
 
 ## Reproduction
@@ -136,5 +154,14 @@ this is *not enough* for stable fine-grained conclusions.
 
 ## Environment
 
+Python **3.10 or newer** is required. The contributor and integration tests
+target Python 3.10+ and the latest NumPy/PyTorch dependency ranges.
+
 Apple M4 Max, 48 GB unified memory, PyTorch MPS backend. All features are frozen
 and cached to disk; downstream comparisons reuse identical arrays.
+
+## Single-image inference
+
+For the frozen detector CLI, model assets, offline operation and tests, see
+[the inference guide](docs/inference-cli.md). This CLI requires the frozen model
+handoff in PR #4.

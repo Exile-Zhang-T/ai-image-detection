@@ -1,0 +1,228 @@
+{
+  "protocol": {
+    "label_convention": "y=1 is fake",
+    "old_cache_labels_flipped": false,
+    "n_train": 2500,
+    "n_train_fake": 1272,
+    "n_test": 1250,
+    "n_test_fake": 609,
+    "n_reddit": 1250,
+    "n_reddit_fake": 1020,
+    "train_real_sources": [
+      "laion",
+      "pexels"
+    ],
+    "test_real_sources": [
+      "docci",
+      "imagenet"
+    ],
+    "val_frac": 0.2,
+    "seeds": 5
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "C": 0.001,
+      "val_auroc": 0.9196627146034336,
+      "test_auroc": 0.9624483501507548,
+      "test_ci95": [
+        0.9541435795362849,
+        0.9705744436674019
+      ],
+      "test_tpr_at_fpr1": 0.5993431855500821
+    },
+    {
+      "seed": 1,
+      "C": 0.01,
+      "val_auroc": 0.9064305028880463,
+      "test_auroc": 0.9525935717231645,
+      "test_ci95": [
+        0.9421523609712862,
+        0.963476672071809
+      ],
+      "test_tpr_at_fpr1": 0.5287356321839081
+    },
+    {
+      "seed": 2,
+      "C": 0.001,
+      "val_auroc": 0.9323329966815757,
+      "test_auroc": 0.9624483501507548,
+      "test_ci95": [
+        0.9525644966685366,
+        0.9701366527567507
+      ],
+      "test_tpr_at_fpr1": 0.5993431855500821
+    },
+    {
+      "seed": 3,
+      "C": 0.001,
+      "val_auroc": 0.9163626472094214,
+      "test_auroc": 0.9624483501507548,
+      "test_ci95": [
+        0.9537562536984238,
+        0.9708975354088055
+      ],
+      "test_tpr_at_fpr1": 0.5993431855500821
+    },
+    {
+      "seed": 4,
+      "C": 0.01,
+      "val_auroc": 0.8983632312156336,
+      "test_auroc": 0.9525935717231645,
+      "test_ci95": [
+        0.9429136919171348,
+        0.9633721555758782
+      ],
+      "test_tpr_at_fpr1": 0.5287356321839081
+    }
+  ],
+  "summary": {
+    "auroc_mean": 0.9585064387797188,
+    "auroc_std": 0.004827835735156678,
+    "tpr_at_fpr1_mean": 0.5711001642036125,
+    "macro_auroc_mean_n20": 0.9627837827438853,
+    "family_groups": {
+      "seen_family": {
+        "n_fake": 543,
+        "auroc_mean": 0.9651315997391275,
+        "auroc_std": 0.0044983633525741895
+      },
+      "unseen_family": {
+        "n_fake": 66,
+        "auroc_mean": 0.9039994327045809,
+        "auroc_std": 0.007538494882767753
+      }
+    },
+    "reddit": {
+      "auroc_mean": 0.8239232736572889,
+      "real_fpr_at_core_real_fpr1_mean": 0.04521739130434783,
+      "fake_tpr_at_core_real_fpr1_mean": 0.4407843137254902,
+      "real_fpr_at_core_real_fpr5_mean": 0.17565217391304347,
+      "fake_tpr_at_core_real_fpr5_mean": 0.6849019607843136
+    },
+    "per_model": {
+      "flux.2-klein-9b": {
+        "n_fake": 118,
+        "family": "flux",
+        "seen_family_in_train": true,
+        "auroc_mean": 0.9469340807530605,
+        "auroc_std": 0.004320076306714555,
+        "ci95_low_mean": 0.9275055527644834,
+        "ci95_high_mean": 0.9638499167085328,
+        "tpr_at_fpr1_mean": 0.38813559322033897
+      },
+      "gpt-image-1.5": {
+        "n_fake": 65,
+        "family": "gpt-image",
+        "seen_family_in_train": true,
+        "auroc_mean": 0.9831417256690267,
+        "auroc_std": 0.004891336771860281,
+        "ci95_low_mean": 0.9695433817352693,
+        "ci95_high_mean": 0.9936979479179169,
+        "tpr_at_fpr1_mean": 0.8153846153846155
+      },
+      "illustrious": {
+        "n_fake": 100,
+        "family": "illustrious",
+        "seen_family_in_train": true,
+        "auroc_mean": 0.9989734789391577,
+        "auroc_std": 0.0006267025238945988,
+        "ci95_low_mean": 0.9977231669266772,
+        "ci95_high_mean": 0.9998052262090485,
+        "tpr_at_fpr1_mean": 0.968
+      },
+      "midjourney-7": {
+        "n_fake": 44,
+        "family": "midjourney",
+        "seen_family_in_train": true,
+        "auroc_mean": 0.9488654091618212,
+        "auroc_std": 0.010039746641105332,
+        "ci95_low_mean": 0.9208530704864557,
+        "ci95_high_mean": 0.9727737200397106,
+        "tpr_at_fpr1_mean": 0.39090909090909093
+      },
+      "recraft-v3": {
+        "n_fake": 14,
+        "family": "recraft",
+        "seen_family_in_train": false,
+        "auroc_mean": 0.8447737909516381,
+        "auroc_std": 0.003002494670226749,
+        "ci95_low_mean": 0.7278164698016492,
+        "ci95_high_mean": 0.9489280142634275,
+        "tpr_at_fpr1_mean": 0.32857142857142857
+      },
+      "veo-3": {
+        "n_fake": 28,
+        "family": "veo",
+        "seen_family_in_train": false,
+        "auroc_mean": 0.942689993314018,
+        "auroc_std": 0.01553108606690023,
+        "ci95_low_mean": 0.9072637619790507,
+        "ci95_high_mean": 0.973005070202808,
+        "tpr_at_fpr1_mean": 0.38571428571428573
+      },
+      "wan-video-2.5": {
+        "n_fake": 16,
+        "family": "wan",
+        "seen_family_in_train": true,
+        "auroc_mean": 0.9511700468018722,
+        "auroc_std": 0.007977082430670659,
+        "ci95_low_mean": 0.8702067082683307,
+        "ci95_high_mean": 0.9974483229329174,
+        "tpr_at_fpr1_mean": 0.7125
+      },
+      "z-image-turbo": {
+        "n_fake": 187,
+        "family": "z-image",
+        "seen_family_in_train": true,
+        "auroc_mean": 0.9560980086262274,
+        "auroc_std": 0.005051547668799591,
+        "ci95_low_mean": 0.9397391692459142,
+        "ci95_high_mean": 0.9697920612011647,
+        "tpr_at_fpr1_mean": 0.5058823529411764
+      }
+    }
+  },
+  "reddit_runs": [
+    {
+      "seed": 0,
+      "auc": 0.8314407502131287,
+      "real_fpr_at_core_real_fpr1": 0.05217391304347826,
+      "fake_tpr_at_core_real_fpr1": 0.4823529411764706,
+      "real_fpr_at_core_real_fpr5": 0.17391304347826086,
+      "fake_tpr_at_core_real_fpr5": 0.7029411764705882
+    },
+    {
+      "seed": 1,
+      "auc": 0.8126470588235294,
+      "real_fpr_at_core_real_fpr1": 0.034782608695652174,
+      "fake_tpr_at_core_real_fpr1": 0.3784313725490196,
+      "real_fpr_at_core_real_fpr5": 0.1782608695652174,
+      "fake_tpr_at_core_real_fpr5": 0.657843137254902
+    },
+    {
+      "seed": 2,
+      "auc": 0.8314407502131287,
+      "real_fpr_at_core_real_fpr1": 0.05217391304347826,
+      "fake_tpr_at_core_real_fpr1": 0.4823529411764706,
+      "real_fpr_at_core_real_fpr5": 0.17391304347826086,
+      "fake_tpr_at_core_real_fpr5": 0.7029411764705882
+    },
+    {
+      "seed": 3,
+      "auc": 0.8314407502131287,
+      "real_fpr_at_core_real_fpr1": 0.05217391304347826,
+      "fake_tpr_at_core_real_fpr1": 0.4823529411764706,
+      "real_fpr_at_core_real_fpr5": 0.17391304347826086,
+      "fake_tpr_at_core_real_fpr5": 0.7029411764705882
+    },
+    {
+      "seed": 4,
+      "auc": 0.8126470588235294,
+      "real_fpr_at_core_real_fpr1": 0.034782608695652174,
+      "fake_tpr_at_core_real_fpr1": 0.3784313725490196,
+      "real_fpr_at_core_real_fpr5": 0.1782608695652174,
+      "fake_tpr_at_core_real_fpr5": 0.657843137254902
+    }
+  ]
+}

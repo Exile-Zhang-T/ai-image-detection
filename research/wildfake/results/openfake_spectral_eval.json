@@ -1,0 +1,173 @@
+{
+  "protocol": {
+    "n_train": 1250,
+    "n_test": 1250,
+    "seen_models": [
+      "flux.2-klein-9b",
+      "gpt-image-1.5",
+      "ideogram-2.0",
+      "illustrious",
+      "midjourney-7",
+      "nano-banana-pro",
+      "seedream-v5.0",
+      "wan-video-2.5",
+      "z-image-turbo"
+    ],
+    "unseen_models": [
+      "aurora-20-1-25",
+      "frames-23-1-25",
+      "halfmoon-4-4-25",
+      "lumina-17-2-25",
+      "recraft-v2",
+      "recraft-v3",
+      "veo-3"
+    ],
+    "feature_names": [
+      "res_std",
+      "res_absmean",
+      "res_kurtosis",
+      "res_skew",
+      "spectral_slope",
+      "spectral_intercept",
+      "spectral_r2",
+      "band_low",
+      "band_mid",
+      "band_high",
+      "high_low",
+      "mid_low",
+      "ac_10",
+      "ac_01",
+      "ac_11",
+      "ac_20",
+      "ac_02",
+      "ac_22",
+      "block_std",
+      "block_cv",
+      "peak_ratio",
+      "peak_p999",
+      "chroma_rg",
+      "chroma_gb",
+      "chroma_rb",
+      "grad_res_corr",
+      "jpeg_grid_x",
+      "jpeg_grid_y"
+    ],
+    "seeds": 5
+  },
+  "results": {
+    "spectral_png": {
+      "pooled": {
+        "auroc_mean": 0.6497063035230768,
+        "auroc_std": 0.04098090831687037
+      },
+      "seen_family": {
+        "auroc_mean": 0.6560812266744813,
+        "auroc_std": 0.03921671687467178
+      },
+      "unseen_family": {
+        "auroc_mean": 0.5972580721410675,
+        "auroc_std": 0.05684815520224767
+      }
+    },
+    "spectral_jpeg": {
+      "pooled": {
+        "auroc_mean": 0.6685454019145987,
+        "auroc_std": 0.015792065153631345
+      },
+      "seen_family": {
+        "auroc_mean": 0.6747979532440966,
+        "auroc_std": 0.01574679570000122
+      },
+      "unseen_family": {
+        "auroc_mean": 0.6171039568855481,
+        "auroc_std": 0.021860099393828995
+      }
+    },
+    "clip": {
+      "pooled": {
+        "auroc_mean": 0.9252087127820088,
+        "auroc_std": 0.009293955814699873
+      },
+      "seen_family": {
+        "auroc_mean": 0.9347060733258059,
+        "auroc_std": 0.009094357072639668
+      },
+      "unseen_family": {
+        "auroc_mean": 0.8470713373989505,
+        "auroc_std": 0.011130913024987137
+      }
+    },
+    "clip+spectral_png": {
+      "pooled": {
+        "auroc_mean": 0.9258271020495993,
+        "auroc_std": 0.008459874928238914
+      },
+      "seen_family": {
+        "auroc_mean": 0.935175528568104,
+        "auroc_std": 0.008202723911438968
+      },
+      "unseen_family": {
+        "auroc_mean": 0.8489150475109912,
+        "auroc_std": 0.010674514587865622
+      }
+    },
+    "clip+spectral_jpeg": {
+      "pooled": {
+        "auroc_mean": 0.9258101949693751,
+        "auroc_std": 0.008577609246218412
+      },
+      "seen_family": {
+        "auroc_mean": 0.9352186242145819,
+        "auroc_std": 0.008309209200859589
+      },
+      "unseen_family": {
+        "auroc_mean": 0.8484044816338108,
+        "auroc_std": 0.010872305056047254
+      }
+    },
+    "random_forest_spectral_png": {
+      "pooled": {
+        "auroc_mean": 0.6033159224562743,
+        "auroc_std": 0.011419304131886117
+      }
+    },
+    "controls": {
+      "real_source_spectral_png": 0.803604919466322,
+      "real_source_clip": 0.9894302162855787,
+      "generator_family_spectral_png": {
+        "accuracy": 0.04604051565377532,
+        "macro_f1": 0.027628923305636217,
+        "majority": 0.3443830570902394,
+        "n": 543
+      },
+      "generator_family_clip": {
+        "accuracy": 0.19521178637200737,
+        "macro_f1": 0.05674437241785805,
+        "majority": 0.3443830570902394,
+        "n": 543
+      }
+    },
+    "feature_groups": {
+      "residual": {
+        "auroc_mean": 0.5574956003166235,
+        "auroc_std": 0.009479298595707784
+      },
+      "radial": {
+        "auroc_mean": 0.5543762440152779,
+        "auroc_std": 0.03256333579192983
+      },
+      "autocorr": {
+        "auroc_mean": 0.6588581572819563,
+        "auroc_std": 0.02956927202985684
+      },
+      "spatial_peak": {
+        "auroc_mean": 0.5226180869894894,
+        "auroc_std": 0.00844455690315011
+      },
+      "chroma_grid": {
+        "auroc_mean": 0.4229505929005633,
+        "auroc_std": 0.02310348318139274
+      }
+    }
+  }
+}
