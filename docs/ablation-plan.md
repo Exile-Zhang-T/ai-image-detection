@@ -1,10 +1,12 @@
-# Ablation Plan (v0.4)
+# Ablation Plan (v0.5)
 
-Status: draft for the Nov 9 milestone; v0.4 (2026-11-12) adds the paper-v1
-shard-0 table and refreshes the merged-main provenance. v0.3 (2026-11-06) corrected
-the shard-scope and preprocessing labels after the Stage A provenance review in
-PR #5. It incorporates the scope decisions in #2 (2026-11-05) and the provisional
-freeze in `docs/MODEL_FREEZE.md` (merged via PR #4).
+Status: draft for the Nov 9 milestone; v0.5 (2026-11-18) corrects S7 to the raw
+71-d spectral row and records the paper-v1 projected-CLIP distinction from JC's
+review. v0.4 (2026-11-12) added the paper-v1 shard-0 table and refreshed the
+merged-main provenance. v0.3 (2026-11-06) corrected the shard-scope and
+preprocessing labels after the Stage A provenance review in PR #5. It incorporates
+the scope decisions in #2 (2026-11-05) and the provisional freeze in
+`docs/MODEL_FREEZE.md` (merged via PR #4).
 Owner: ZHANG, Bingkun [BK]. Branch: `member/bk/ablation`.
 
 This document defines the comparison matrix, the protocol that makes rows
@@ -56,7 +58,7 @@ Out of scope:
 | S4 | CLIP + patch-std concat | S0 + S2, block-standardised, canonical | 1152 | L2 LR, C grid | reference (pooled 3-shard) | pending | `summary_metrics.json#fusion` |
 | S5 | CLIP + DINO-mean late fusion | S0 (canonical CLIP) + DINO mean (native), separate probes, 50:50 probability average | 768 + 384 | two probes, C 0.01/1.0 | `PENDING_ASSET` | **frozen final** (val 0.9785, test 0.9761) | GenImage: `PENDING_ASSET`; WildFake: `docs/MODEL_FREEZE.md` |
 | S6 | Canonicalised fusion | S0 (canonical CLIP) + DINO mean (canonical), 50:50 late fusion | 768 + 384 | two probes | `PENDING_ASSET` | `PENDING_ASSET` | GenImage: `PENDING_ASSET`; WildFake: `wildfake_dino_canon_mean.npz` |
-| S7 | Frequency/spectral baseline | 68-d scale-invariant spectral shape, canonical 128/Lanczos/q90 | 68 | L2 LR | reference (shard 0) | pending | `results-2026-10-18.md` §4 |
+| S7 | Frequency/spectral baseline | 71-d raw spectral profile (64 radial bins + 4 high-pass statistics + 3 peak statistics), canonical 128/Lanczos/q90 | 71 | L2 LR | reference (shard 0) | pending | `results-2026-10-18.md` §4 |
 
 Notes:
 
@@ -79,9 +81,21 @@ Notes:
 - **S6 isolates preprocessing only on WildFake.** On GenImage, S3 is already
   canonical, so S6 there is a fusion-mechanism row, not a native-vs-canonical
   control.
-- **S0 is 768-d**, not 512-d: the layer cache stores `hidden_states[10][:, 0]`.
-  The 512-d vector is the projected `image_embeds`, which is not used by the
-  frozen detector. S4 is therefore 768 + 384 = **1152-d**, not 896-d.
+- **The pooled S0 row in this plan is 768-d**, not 512-d: the layer cache stores
+  `hidden_states[10][:, 0]`. The 512-d vector is the projected `image_embeds`,
+  which is not used by the frozen detector. The pooled S4 row is therefore
+  768 + 384 = **1152-d**, not 896-d. The paper-v1 insert is a different slice:
+  it uses the historical projected CLIP-global row (512/896-d) and is labelled
+  separately.
+- **S7 is raw spectral, not the 68-d shape variant.** The main-table row is the
+  71-d raw spectral profile from `results-2026-10-18.md` §4 (64 radial bins plus
+  high-pass and peak statistics). The 68-d scale-invariant shape variant is
+  0.949/0.646/0.897 in §9.2 and is appendix/negative-control material; it is not
+  the main-table S7 row.
+- **The paper-v1 insert is a separate representation slice.** `docs/ablation-paper-v1.md`
+  uses the historical projected CLIP-global row (512-d, concat 896-d) with five-seed
+  std. The pooled S0/S4 rows in this plan are the L10 pooled artifact (768/1152-d).
+  Do not treat the two as the same representation or compare their numbers directly.
 - **S7 is the only proposal baseline** in scope: frequency/spectral, reusing the
   existing spectral code and results. ResNet-50/DeiT are future work, not Nov 9.
 - PCA variants, CLIP patch-std alone, and the remaining exploratory mechanisms are

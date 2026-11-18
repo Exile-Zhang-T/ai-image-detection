@@ -1,7 +1,9 @@
-# Ablation Results (provisional scaffold, v0.3)
+# Ablation Results (provisional scaffold, v0.4)
 
 Status: provisional, populated from `repo-2026-10-18` GenImage artifacts.
-v0.3 (2026-11-06) corrects the shard-scope and preprocessing labels after PR #5.
+v0.4 (2026-11-18) corrects S7 to the raw 71-d spectral row and cross-references the
+paper-v1 projected-CLIP table. v0.3 (2026-11-06) corrected the shard-scope and
+preprocessing labels after PR #5.
 Owner: ZHANG, Bingkun [BK]. Plan: `docs/ablation-plan.md`.
 Machine-readable source: `results/ablation_summary.json`.
 
@@ -51,10 +53,13 @@ or Reddit results. The protocol and data labels are part of the number.
 | S4 | CLIP + patch-std concat | canonical | 0.9995 | 0.8774 | 0.8657 | `repo-2026-10-18` / pooled-3shard | `summary_metrics.json#fusion` | reference |
 | S5 | CLIP + DINO-mean late fusion | CLIP canonical / DINO native | — | — | — | `repo-2026-10-18` / pending | `PENDING_ASSET` | `PENDING_ASSET` |
 | S6 | Canonicalised fusion | CLIP canonical / DINO canonical | — | — | — | `repo-2026-10-18` / pending | `PENDING_ASSET` | `PENDING_ASSET` |
-| S7 | Frequency/spectral | canonical | 0.957 | 0.694 | 0.918 | `repo-2026-10-18` / shard 0 | `results-2026-10-18.md` §4 | reference |
+| S7 | Raw frequency/spectral (71-d) | canonical | 0.957 | 0.694 | 0.918 | `repo-2026-10-18` / shard 0 | `results-2026-10-18.md` §4 | reference |
 
 All `reference` rows are `DOCUMENTED-ONLY`: they are transcribed from tracked
-artifacts, not regenerated in a clean checkout (PR #5 Stage A).
+artifacts, not regenerated in a clean checkout (PR #5 Stage A). The paper-v1
+insert (`docs/ablation-paper-v1.md`) uses the historical projected CLIP-global
+row for S0/S4 (512/896-d), while the pooled S0/S4 rows here are the L10 pooled
+artifact (768/1152-d). Do not merge those two representations or tables.
 
 ## 3. Comparability notes
 
@@ -81,8 +86,9 @@ artifacts, not regenerated in a clean checkout (PR #5 Stage A).
    does not evaluate them in single-key mode. Their `source_path` is
    `PENDING_ASSET`; the WildFake numbers live only in §4, under the WildFake
    data_id. Do not attach a WildFake path to a GenImage row.
-7. **S7 is the proposal baseline.** It reuses the existing spectral features and
-   result table; it is not a new model.
+7. **S7 is the proposal baseline.** It reuses the existing raw 71-d spectral
+   features and result table; it is not a new model. The 68-d scale-invariant
+   shape variant is 0.949/0.646/0.897 and is not the main-table S7 row.
 
 ## 4. WildFake reference (separate data, not a main-table row)
 
