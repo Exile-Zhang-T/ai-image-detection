@@ -15,6 +15,10 @@ YYYY-MM-DD | Member [TAG] | Branch | Commit/PR | Delivered artifact | Reviewer
 
 2026-11-11 | lijz0128 [ljz] | `member/ljz/inference-cli` | [PR #7](https://github.com/Exile-Zhang-T/ai-image-detection/pull/7) (`7fad7c2`, `a91ee37`) | Single-image JPEG/PNG inference CLI, offline CPU integration tests, input validation, and usage documentation | Reviewer: Exile-Zhang-T
 
+## Pending branch work (not merged)
+
+2026-11-18 | ZONG, Yiran [YR] | `member/yr/interactive-test-system` | Local commit `134b178`; PR pending | Local interactive frozen-model evaluation system: image/batch inference, corruption previews and runs, ROC/calibration/threshold diagnostics, failure analysis, reproducible exports, 16 passing new tests and user guide (`docs/yr-test-system.md`); full-suite reference-score discrepancy documented in `docs/yr-test-system-verification.md` | Independent review pending (JT: protocol; LJ: inference)
+
 ## Audit rules
 
 - Every member must use their own GitHub identity.
