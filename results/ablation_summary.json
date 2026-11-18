@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "status": "provisional",
+  "generated_at": null,
+  "owner": "BK",
+  "plan": "docs/ablation-plan.md",
+  "data_ids": {
+    "repo-2026-10-18": {
+      "description": "GenImage pilot artifacts tracked in the repository (Oct 18 snapshot); no sample-level manifest",
+      "protocols": [
+        "genimage-50-15-35-pooled-3shard",
+        "genimage-50-15-35-shard0"
+      ],
+      "provenance": {
+        "immutable_revision": null,
+        "sample_ids": null,
+        "raw_sha256": null,
+        "cache_sha256": null,
+        "evidence_status": "DOCUMENTED-ONLY",
+        "note": "Values are transcribed from experiments/summary_metrics.json and docs/results-2026-10-18.md; they are not regenerated from a frozen cache. README.md says the fusion rows are pooled over three shards; summary_metrics._note's 'two-shard' applies to layers, not fusion."
+      }
+    },
+    "research-handoff-wildfake-30k": {
+      "description": "WildFake 30k handoff; the final table uses this data",
+      "protocols": [
+        "wildfake-70-15-15"
+      ],
+      "provenance": {
+        "manifest": "artifacts/manifests/wildfake-30k.json",
+        "cache_identity": "index == arange(30000); exporter rejects non-covering or duplicate indices and reorders non-identity permutations (PR #4 abf33f8)",
+        "evidence_status": "FROZEN_HANDOFF",
+        "note": "Current 30k handoff is identity-ordered. This statement does not cover the historical GenImage caches or wildfake_dino_canon_mean.npz."
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "S0",
+      "system": "clip_l10",
+      "features": "CLIP ViT-B/32 hidden_states[10][:, 0]",
+      "dim": 768,
+      "condition": "canonical-128-lanczos-q90",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-pooled-3shard",
+      "protocol_evidence": "README.md says 'Pooled over three shards'; fusion CLIP L10 0.8500/0.8510 equals replication.pooled 0.850/0.851. summary_metrics._note's 'two-shard' applies to layers, not fusion.",
+      "seed_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_path": "experiments/summary_metrics.json#fusion",
+      "evidence_status": "DOCUMENTED-ONLY",
+      "seen": 0.9991,
+      "adm": 0.85,
+      "glide": 0.851,
+      "status": "reference"
+    },
+    {
+      "id": "S1",
+      "system": "dino_cls",
+      "features": "DINOv2-small CLS (canonical 128/Lanczos/q90)",
+      "dim": 384,
+      "condition": "canonical-128-lanczos-q90",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-shard0",
+      "protocol_evidence": "docs/results-2026-10-18.md section 12 says 'same 128x128 Lanczos preprocessing'; scripts/extract_dino.py canonicalises.",
+      "seed_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_path": "docs/results-2026-10-18.md#12",
+      "evidence_status": "DOCUMENTED-ONLY",
+      "seen": 0.995,
+      "adm": 0.733,
+      "glide": 0.847,
+      "note": "Historical GenImage DINO CLS is canonical, not native.",
+      "status": "reference"
+    },
+    {
+      "id": "S2",
+      "system": "dino_patch_std",
+      "features": "DINOv2-small patch-token std (canonical 128/Lanczos/q90)",
+      "dim": 384,
+      "condition": "canonical-128-lanczos-q90",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-pooled-3shard",
+      "protocol_evidence": "README.md says 'Pooled over three shards'; fusion DINO std 0.7672/0.6518 matches the pooled table. summary_metrics._note's 'two-shard' is stale for fusion.",
+      "seed_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_path": "experiments/summary_metrics.json#fusion",
+      "evidence_status": "DOCUMENTED-ONLY",
+      "seen": 0.9717,
+      "adm": 0.7672,
+      "glide": 0.6518,
+      "note": "Alternative shard-0 value 0.788/0.795 in docs/results-2026-10-18.md section 12; the two values differ by shard scope, not by probe.",
+      "status": "reference"
+    },
+    {
+      "id": "S3",
+      "system": "dino_mean",
+      "features": "DINOv2-small patch-token mean (canonical 128/Lanczos/q90)",
+      "dim": 384,
+      "condition": "canonical-128-lanczos-q90",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-shard0",
+      "protocol_evidence": "docs/results-2026-10-18.md section 12 says 'same 128x128 Lanczos preprocessing'; scripts/extract_dino.py canonicalises. Native DINO mean exists only in the WildFake freeze.",
+      "seed_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_path": "docs/results-2026-10-18.md#12",
+      "evidence_status": "DOCUMENTED-ONLY",
+      "seen": 0.997,
+      "adm": 0.749,
+      "glide": 0.86,
+      "note": "Historical GenImage DINO mean is canonical, not native.",
+      "status": "reference"
+    },
+    {
+      "id": "S4",
+      "system": "clip_plus_patch_std_concat",
+      "features": "CLIP L10 + DINO patch std, block-standardised, canonical",
+      "dim": 1152,
+      "condition": "canonical-128-lanczos-q90",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-pooled-3shard",
+      "protocol_evidence": "README.md says 'Pooled over three shards'; fusion concat 0.8774/0.8657 matches the pooled table. summary_metrics._note's 'two-shard' is stale for fusion.",
+      "seed_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_path": "experiments/summary_metrics.json#fusion",
+      "evidence_status": "DOCUMENTED-ONLY",
+      "seen": 0.9995,
+      "adm": 0.8774,
+      "glide": 0.8657,
+      "alignment": "UNVERIFIED",
+      "alignment_note": "CLIP and DINO caches do not persist stable row IDs; fusion joins by minimum length and index (PR #5 section 7). The pooled GenImage cache is absent, so 0.8774/0.8657 are documented, not reproduced.",
+      "status": "reference"
+    },
+    {
+      "id": "S5",
+      "system": "clip_plus_dino_mean_late_fusion",
+      "features": "CLIP L10 (canonical) + DINO mean (native), separate probes, 50:50 probability average",
+      "dim": "768 + 384",
+      "condition": "CLIP canonical-128-lanczos-q90; DINO native",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-pooled-3shard",
+      "protocol_evidence": "Intended pooled split for the Nov 9 table; the native DINO GenImage mean cache is PENDING_ASSET.",
+      "seed_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_path": "PENDING_ASSET",
+      "evidence_status": "PENDING_ASSET",
+      "note": "GenImage late-fusion number is not frozen; it also needs a native DINO GenImage mean cache, which does not exist (historical S3 is canonical). The WildFake reference is kept separately.",
+      "seen": null,
+      "adm": null,
+      "glide": null,
+      "status": "PENDING_ASSET"
+    },
+    {
+      "id": "S6",
+      "system": "canonicalised_fusion",
+      "features": "CLIP L10 (canonical) + DINO mean (canonical), 50:50 late fusion",
+      "dim": "768 + 384",
+      "condition": "CLIP canonical-128-lanczos-q90; DINO canonical-128-lanczos-q90",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-pooled-3shard",
+      "protocol_evidence": "Intended pooled split for the Nov 9 table; the canonical DINO GenImage mean cache is PENDING_ASSET.",
+      "seed_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_path": "PENDING_ASSET",
+      "evidence_status": "PENDING_ASSET",
+      "note": "GenImage canonicalised-fusion number is not frozen; it needs a canonical DINO mean cache. On WildFake, S6 is the canonical-DINO counterpart to S5; the canon cache's index base is not covered by the 30k identity-order statement.",
+      "seen": null,
+      "adm": null,
+      "glide": null,
+      "status": "PENDING_ASSET"
+    },
+    {
+      "id": "S7",
+      "system": "frequency_spectral_raw",
+      "features": "71-d raw spectral profile (64 radial bins + 4 high-pass statistics + 3 peak statistics), canonical 128/Lanczos/q90",
+      "dim": 71,
+      "condition": "canonical-128-lanczos-q90",
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-shard0",
+      "protocol_evidence": "docs/results-2026-10-18.md section 4 is the 128x128 Lanczos run with raw spectral features; scripts/pilot_clip_probe.py calls spectral_features, which produces 64 radial bins plus 4 high-pass and 3 peak statistics (71-d).",
+      "seed_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_path": "docs/results-2026-10-18.md#4",
+      "evidence_status": "DOCUMENTED-ONLY",
+      "representation_note": "Raw 71-d spectral row from section 4. The 68-d scale-invariant shape variant is 0.949/0.646/0.897 in section 9.2, without retained seed std.",
+      "seen": 0.957,
+      "adm": 0.694,
+      "glide": 0.918,
+      "status": "reference"
+    }
+  ],
+  "wildfake_reference": {
+    "data_id": "research-handoff-wildfake-30k",
+    "protocol": "wildfake-70-15-15",
+    "condition": "CLIP canonical-128-lanczos-q90; DINO native",
+    "seed_set": [
+      0
+    ],
+    "model_version": "wildfake-clipdino-mean-latefusion-v1",
+    "clip_val_auroc": 0.9701,
+    "dino_mean_val_auroc": 0.9598,
+    "fusion_val_auroc": 0.9785,
+    "heldout_test_auroc": 0.9761,
+    "test_tpr_at_1pct_fpr": 0.6837,
+    "threshold": 0.8605600703803945,
+    "cache_identity": "index == arange(30000); exporter rejects non-covering or duplicate indices and reorders non-identity permutations (PR #4 abf33f8)",
+    "source_path": "PR #4 docs/MODEL_FREEZE.md",
+    "evidence_status": "FROZEN_HANDOFF"
+  },
+  "notes": [
+    "v0.3 (2026-11-06): S0/S2/S4 are pooled over three shards, not two-shard; S1/S3/S7 are shard 0.",
+    "Historical GenImage DINO rows are canonical 128/Lanczos/q90, not native; native DINO exists only in the WildFake freeze (S5).",
+    "GenImage values are DOCUMENTED-ONLY: transcribed from tracked artifacts, no sample IDs or checksums, not regenerated from a frozen cache.",
+    "S2 has a shard-0 alternative: 0.788 ADM / 0.795 GLIDE in docs/results-2026-10-18.md section 12; the pooled value is 0.767/0.652.",
+    "S4 row alignment is UNVERIFIED: CLIP/DINO caches do not persist stable row IDs; fusion joins by minimum length and index (PR #5 section 7).",
+    "S5/S6 are late-fusion systems with no frozen GenImage numbers or matching caches; S5 needs native DINO mean, S6 needs canonical DINO mean.",
+    "Never mix GenImage rows with the WildFake reference block.",
+    "The WildFake 30k handoff is identity-ordered (index == arange(30000), abf33f8); this does not cover wildfake_dino_canon_mean.npz."
+  ]
+}
