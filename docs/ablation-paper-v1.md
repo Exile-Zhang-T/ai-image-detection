@@ -52,8 +52,10 @@ not comparable across the two shard scopes.
 \caption{GenImage shard 0, 50/15/35 split, five seeds. AUROC mean $\pm$ std over
 seeds. All rows use canonical $128\times128$ Lanczos/JPEG-90 preprocessing.
 S0/S4 use the historical projected CLIP-global representation, not L10 CLS.
-Pooled three-shard estimates are reported separately in Table~\ref{tab:main};
-rows are not comparable across the two shard scopes.}
+S4's 896-d width is inferred from 512 projected CLIP + 384 DINO because the
+historical cache shape was not retained. Pooled three-shard estimates are
+reported separately in Table~\ref{tab:main}; rows are not comparable across the
+two shard scopes.}
 \label{tab:ablation-shard0}
 \begin{tabular}{llrccc}
 \toprule
