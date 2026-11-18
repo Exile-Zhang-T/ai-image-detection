@@ -165,3 +165,13 @@ and cached to disk; downstream comparisons reuse identical arrays.
 For the frozen detector CLI, model assets, offline operation and tests, see
 [the inference guide](docs/inference-cli.md). This CLI requires the frozen model
 handoff in PR #4.
+
+## Interactive evaluation system (YR)
+
+Run `python scripts/test_system.py --cache-dir .cache/huggingface` and open
+<http://127.0.0.1:8765> for image/batch detection, native-image corruption
+experiments, imported-score analysis, ROC/calibration diagnostics and exports.
+Backbone downloads remain opt-in (`--allow-download`). See
+[the test-system guide](docs/yr-test-system.md) for setup, contribution scope,
+reproducibility and evaluation limits. Synthetic teaching examples are explicitly
+separate from real inference results.
