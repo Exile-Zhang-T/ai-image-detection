@@ -168,6 +168,9 @@ handoff in PR #4.
 
 ## Interactive evaluation system (YR)
 
+**v0.1 — initial version.** Available for team testing and review; further
+testing, fixes and updates will follow. This is not a final acceptance release.
+
 Run `python scripts/test_system.py --cache-dir .cache/huggingface` and open
 <http://127.0.0.1:8765> for image/batch detection, native-image corruption
 experiments, imported-score analysis, ROC/calibration diagnostics and exports.

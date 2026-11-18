@@ -1,6 +1,15 @@
 # YR Interactive Detection Lab
 
 Owner: ZONG, Yiran [YR]. Branch: `member/yr/interactive-test-system`.
+
+**Status: v0.1 — initial version, under active testing and development.**
+
+这是交互式测试系统的初始版本，供团队试用与评审，尚非最终验收版本。
+后续将继续测试和更新，包括核查参考图片分数差异、扩大真实图片与批量
+实验覆盖、完善交互和结果导出，并根据团队反馈修复问题。
+当前测试结果和已知限制见 `docs/yr-test-system-verification.md`；本次提交
+不表示已完成全部研究评估或独立复现验收。
+
 This work implements the team's robustness/calibration/limitations evaluation
 interface before paper writing. It reuses JT's frozen model and LJ's inference
 contract. It does not replace or retrain either backbone.

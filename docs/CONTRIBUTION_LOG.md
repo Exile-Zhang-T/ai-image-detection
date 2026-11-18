@@ -17,7 +17,7 @@ YYYY-MM-DD | Member [TAG] | Branch | Commit/PR | Delivered artifact | Reviewer
 
 ## Pending branch work (not merged)
 
-2026-11-18 | ZONG, Yiran [YR] | `member/yr/interactive-test-system` | Local commit `134b178`; PR pending | Local interactive frozen-model evaluation system: image/batch inference, corruption previews and runs, ROC/calibration/threshold diagnostics, failure analysis, reproducible exports, 16 passing new tests and user guide (`docs/yr-test-system.md`); full-suite reference-score discrepancy documented in `docs/yr-test-system-verification.md` | Independent review pending (JT: protocol; LJ: inference)
+2026-11-18 | ZONG, Yiran [YR] | `member/yr/interactive-test-system` | Implementation commit `134b178`; PR pending | Initial v0.1 interactive frozen-model evaluation system: image/batch inference, corruption previews and runs, ROC/calibration/threshold diagnostics, failure analysis, reproducible exports, 16 passing new tests and user guide (`docs/yr-test-system.md`); testing and updates will continue, including the reference-score discrepancy documented in `docs/yr-test-system-verification.md`; not a final acceptance release | Independent review pending (JT: protocol; LJ: inference)
 
 ## Audit rules
 
