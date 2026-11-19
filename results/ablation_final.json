@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "status": "final-11-22-partial",
+  "owner": "ZHANG, Bingkun [BK]",
+  "generated_at": "2026-11-19",
+  "summary": "Final controlled GenImage table is complete. WildFake S5 is frozen-documented on a single 70/15/15 split; S6 canonical fusion remains PENDING_ASSET, so the final fusion-vs-canonical comparison is incomplete.",
+  "panels": {
+    "genimage_shard0": {
+      "data_id": "repo-2026-10-18",
+      "protocol": "genimage-50-15-35-shard0",
+      "condition": "canonical-128-lanczos-q90",
+      "seed_set": [0, 1, 2, 3, 4],
+      "evidence_status": "DOCUMENTED-ONLY",
+      "source_document": "docs/results-2026-10-18.md",
+      "rows": [
+        {
+          "id": "S0",
+          "system": "CLIP global (projected image_embeds)",
+          "dim": 512,
+          "seen": {"mean": 0.995, "std": 0.001},
+          "adm": {"mean": 0.833, "std": 0.018},
+          "glide": {"mean": 0.928, "std": 0.006},
+          "source_path": "docs/results-2026-10-18.md#12",
+          "status": "reference"
+        },
+        {
+          "id": "S1",
+          "system": "DINO CLS",
+          "dim": 384,
+          "seen": {"mean": 0.995, "std": 0.001},
+          "adm": {"mean": 0.733, "std": 0.032},
+          "glide": {"mean": 0.847, "std": 0.012},
+          "source_path": "docs/results-2026-10-18.md#12",
+          "status": "reference"
+        },
+        {
+          "id": "S2",
+          "system": "DINO patch std",
+          "dim": 384,
+          "seen": {"mean": 0.983, "std": 0.002},
+          "adm": {"mean": 0.788, "std": 0.007},
+          "glide": {"mean": 0.795, "std": 0.007},
+          "source_path": "docs/results-2026-10-18.md#12",
+          "status": "reference"
+        },
+        {
+          "id": "S3",
+          "system": "DINO patch mean",
+          "dim": 384,
+          "seen": {"mean": 0.997, "std": 0.001},
+          "adm": {"mean": 0.749, "std": 0.010},
+          "glide": {"mean": 0.860, "std": 0.006},
+          "source_path": "docs/results-2026-10-18.md#12",
+          "status": "reference"
+        },
+        {
+          "id": "S4",
+          "system": "CLIP global + DINO patch-std concat",
+          "dim": 896,
+          "dim_note": "896 = 512 projected CLIP + 384 DINO; historical cache shape not retained, so this width is inferred.",
+          "seen": {"mean": 0.998, "std": 0.000},
+          "adm": {"mean": 0.881, "std": 0.006},
+          "glide": {"mean": 0.925, "std": 0.005},
+          "source_path": "docs/results-2026-10-18.md#12.1",
+          "alignment": "UNVERIFIED",
+          "status": "reference"
+        },
+        {
+          "id": "S7",
+          "system": "Raw frequency/spectral",
+          "dim": 71,
+          "seen": {"mean": 0.957, "std": 0.001},
+          "adm": {"mean": 0.694, "std": 0.007},
+          "glide": {"mean": 0.918, "std": 0.003},
+          "source_path": "docs/results-2026-10-18.md#4",
+          "status": "reference"
+        }
+      ]
+    },
+    "wildfake_final": {
+      "data_id": "research-handoff-wildfake-30k",
+      "protocol": "wildfake-70-15-15",
+      "condition": "CLIP canonical-128-lanczos-q90; DINO native",
+      "seed_set": [0],
+      "evidence_status": "FROZEN-DOCUMENTED",
+      "source_document": "docs/MODEL_FREEZE.md",
+      "rows": [
+        {
+          "id": "S5",
+          "system": "CLIP L10 + DINO mean late fusion",
+          "dim": "768 + 384",
+          "val_auroc": 0.9785,
+          "test_auroc": 0.9761,
+          "test_tpr_at_1pct_fpr": 0.6837,
+          "test_fpr_at_threshold": 0.009398,
+          "seed_set": [0],
+          "source_path": "docs/MODEL_FREEZE.md#frozen-evaluation",
+          "status": "FROZEN-SINGLE-SPLIT",
+          "notes": "In-distribution 70/15/15 held-out split. Single frozen split (seed 0); no seed std. Not a LOGO or cross-generator estimate."
+        },
+        {
+          "id": "S6",
+          "system": "Canonicalised fusion",
+          "dim": "768 + 384",
+          "status": "PENDING_ASSET",
+          "source_path": null,
+          "reason": "The canonical DINO mean cache (wildfake_dino_canon_mean.npz) is not available locally and the historical cache index base is not confirmed. No S6 number is reported."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Panel A is the final controlled GenImage shard-0 comparison and is DOCUMENTED-ONLY.",
+    "Panel B S5 is the frozen model evaluation on one 70/15/15 split; it is not a seed-variance estimate.",
+    "S6 is PENDING_ASSET; the final fusion-vs-canonical comparison is therefore incomplete.",
+    "Do not compare Panel A with Panel B: different data, protocol and evidence type.",
+    "Do not use research/wildfake/results/wildfake_native_vs_canon_mean.json as S5/S6: its 'clip' key is CLIP+patch-std concat and its fusion is not the frozen CLIP-only + DINO-mean model."
+  ],
+  "claim_boundary": "The GenImage representation comparison is final and documented. The WildFake final model has a frozen single-split test AUROC of 0.9761. S6 canonical fusion is not available; no claim about canonical fusion or a five-seed WildFake comparison is made."
+}

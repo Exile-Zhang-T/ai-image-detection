@@ -6,6 +6,7 @@ paper-v1 projected-CLIP table. v0.3 (2026-11-06) corrected the shard-scope and
 preprocessing labels after PR #5.
 Owner: ZHANG, Bingkun [BK]. Plan: `docs/ablation-plan.md`.
 Machine-readable source: `results/ablation_summary.json`.
+11/22 final status: `docs/ablation-final.md` (Panel A final; S5 frozen; S6 pending).
 
 This file is the human-readable table for the Nov 9 milestone. It is **not** the
 final paper table: the final table will use `research-handoff-wildfake-30k` and the
