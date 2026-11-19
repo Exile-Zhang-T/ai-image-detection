@@ -1,11 +1,12 @@
 # Final Ablation Status (2026-11-22 Freeze)
 
-Status: **PARTIAL**. Owner: ZHANG, Bingkun [BK]. Generated: 2026-11-19.
-Machine-readable source: `results/ablation_final.json`.
+Status: **F1-COMPLETE / S5-S6-PENDING**. Owner: ZHANG, Bingkun [BK].
+Generated: 2026-11-19. Machine-readable source: `results/ablation_final.json`.
 
 This is the 11/22 handoff. Panel A is the final controlled GenImage comparison.
-Panel B reports the frozen WildFake model and the remaining S6 gap. The two panels
-use different data and protocols and must not be compared.
+Panel B reports the frozen WildFake model and the remaining S6 gap. Panel C is the
+complete native-vs-canonical fusion comparison for the 26-generator F1 control.
+The panels use different data and protocols and must not be compared.
 
 ## Panel A — GenImage shard 0 (final controlled)
 
@@ -49,19 +50,39 @@ no five-seed comparison.
 base is not confirmed. No S6 number is reported, and the final
 fusion-vs-canonical comparison is therefore **incomplete**.
 
+## Panel C — Fusion vs canonical, F1 control (complete)
+
+Source: `research/wildfake/results/wildfake_native_vs_canon_mean.json`.
+Protocol: 26-generator strict leave-one-generator-out, seeds 0-4, macro AUROC.
+Base system **F1**: CLIP L10 + DINO patch-std concat, then 50:50 late fusion with
+DINO mean. **This is not the frozen S5/S6 CLIP-only model.**
+
+| ID | Fusion branch | all-real macro | matched-real macro |
+|---|---|---:|---:|
+| F1-native | S4 concat + DINO mean native | 0.9506 ± 0.0030 | 0.9255 ± 0.0049 |
+| F1-canonical | S4 concat + DINO mean canonical | 0.9435 ± 0.0033 | 0.9079 ± 0.0062 |
+| Δ (canonical − native) | | **−0.0071** | **−0.0176** |
+
+**Answer.** For F1, canonicalising the DINO branch lowers fusion performance on
+both real protocols: −0.0071 all-real and −0.0176 matched-real. This supports the
+native DINO choice for the fusion system, but it does **not** establish the
+frozen S5/S6 numbers, because the base feature and protocol differ.
+
 ## What is final, what is not
 
 Final:
 
 - Panel A: GenImage controlled representation comparison, shard 0, five seeds,
   mean ± std.
+- Panel C: F1 native-vs-canonical fusion comparison, 26-generator LOGO, five
+  seeds, mean ± std.
 - S5: frozen deployment metric on the declared 70/15/15 split.
 
 Not final / not claimed:
 
-- S6 canonical fusion: `PENDING_ASSET`.
+- S6 canonical fusion in the frozen S5/S6 sense: `PENDING_ASSET`.
 - A five-seed WildFake S5/S6 comparison.
-- Any cross-panel delta between GenImage and WildFake.
+- Any cross-panel delta between GenImage and WildFake/F1.
 - Any use of `wildfake_native_vs_canon_mean.json` as S5/S6: its `clip` key is
   CLIP+patch-std concat and its fusion is not the frozen CLIP-only + DINO-mean
   model.
@@ -69,19 +90,20 @@ Not final / not claimed:
 ## Figure
 
 [paper/figures/fig_ablation_final.pdf](../paper/figures/fig_ablation_final.pdf)
-is the GenImage controlled panel (ADM/GLIDE, error bars). It does not plot S5/S6;
-those are in Panel B as a status table because S5 has no seed std and S6 is
-pending.
+is the GenImage controlled panel (ADM/GLIDE, error bars). It does not plot S5/S6
+or F1; those are table-only because S5 has no seed std, frozen S6 is pending, and
+F1 uses a different data/protocol.
 
 ## 11/22 acceptance checklist
 
 - [x] Same split/seed within Panel A.
 - [x] Mean ± std for Panel A.
 - [x] Fusion vs single-branch answer for Panel A.
+- [x] F1 fusion vs canonical comparison (Panel C, five seeds, mean ± std).
 - [x] S5 frozen metric documented.
-- [ ] S6 canonical fusion number.
+- [ ] S6 canonical fusion in the frozen S5/S6 sense.
 - [ ] Five-seed WildFake S5/S6 comparison.
-- [x] No GenImage/WildFake mixing.
+- [x] No GenImage/WildFake/F1 mixing.
 - [x] Pending cells marked, not estimated.
 
 ## If S6 cache becomes available

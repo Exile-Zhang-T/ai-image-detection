@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "status": "final-11-22-partial",
+  "status": "final-11-22-f1-complete-s5s6-pending",
   "owner": "ZHANG, Bingkun [BK]",
   "generated_at": "2026-11-19",
-  "summary": "Final controlled GenImage table is complete. WildFake S5 is frozen-documented on a single 70/15/15 split; S6 canonical fusion remains PENDING_ASSET, so the final fusion-vs-canonical comparison is incomplete.",
+  "summary": "Final controlled GenImage table is complete. Panel C completes the native-vs-canonical fusion comparison for F1 (S4 base). WildFake S5 is frozen-documented on a single 70/15/15 split; frozen S6 canonical fusion remains PENDING_ASSET.",
   "panels": {
     "genimage_shard0": {
       "data_id": "repo-2026-10-18",
@@ -107,14 +107,45 @@
           "reason": "The canonical DINO mean cache (wildfake_dino_canon_mean.npz) is not available locally and the historical cache index base is not confirmed. No S6 number is reported."
         }
       ]
+    },
+    "f1_fusion_canonical": {
+      "data_id": "research-handoff-wildfake-30k",
+      "protocol": "wildfake-26gen-logo-5seed",
+      "condition": "CLIP L10 + DINO patch-std concat; DINO mean native vs canonical",
+      "seed_set": [0, 1, 2, 3, 4],
+      "evidence_status": "TRACKED-JSON",
+      "source_path": "research/wildfake/results/wildfake_native_vs_canon_mean.json",
+      "base_system": "F1 = CLIP L10 + DINO patch-std concat, then 50:50 fusion with DINO mean. This is not the frozen S5/S6 CLIP-only + DINO-mean model.",
+      "rows": [
+        {
+          "id": "F1-native",
+          "system": "S4 concat + DINO mean native",
+          "all_real": {"mean": 0.9506, "std": 0.0030},
+          "matched_real": {"mean": 0.9255, "std": 0.0049},
+          "status": "reference"
+        },
+        {
+          "id": "F1-canonical",
+          "system": "S4 concat + DINO mean canonical",
+          "all_real": {"mean": 0.9435, "std": 0.0033},
+          "matched_real": {"mean": 0.9079, "std": 0.0062},
+          "status": "reference"
+        }
+      ],
+      "delta_canon_minus_native": {
+        "all_real": -0.0071,
+        "matched_real": -0.0176
+      },
+      "notes": "Complete native-vs-canonical fusion comparison for F1: 26 generators, strict leave-one-generator-out, 5 seeds, macro AUROC. Not 70/15/15 and not S5/S6."
     }
   },
   "notes": [
     "Panel A is the final controlled GenImage shard-0 comparison and is DOCUMENTED-ONLY.",
     "Panel B S5 is the frozen model evaluation on one 70/15/15 split; it is not a seed-variance estimate.",
-    "S6 is PENDING_ASSET; the final fusion-vs-canonical comparison is therefore incomplete.",
-    "Do not compare Panel A with Panel B: different data, protocol and evidence type.",
+    "Panel C F1 is a complete fusion-vs-canonical comparison, but its base is S4 concat, not frozen S5/S6.",
+    "S6 is PENDING_ASSET; the frozen S5/S6 fusion-vs-canonical comparison is therefore still incomplete.",
+    "Do not compare Panel A with Panel B or Panel C: different data, protocol and evidence type.",
     "Do not use research/wildfake/results/wildfake_native_vs_canon_mean.json as S5/S6: its 'clip' key is CLIP+patch-std concat and its fusion is not the frozen CLIP-only + DINO-mean model."
   ],
-  "claim_boundary": "The GenImage representation comparison is final and documented. The WildFake final model has a frozen single-split test AUROC of 0.9761. S6 canonical fusion is not available; no claim about canonical fusion or a five-seed WildFake comparison is made."
+  "claim_boundary": "The GenImage representation comparison is final and documented. Panel C completes the native-vs-canonical fusion comparison for F1 (S4 base), showing canonicalization lowers both all-real and matched-real macro AUROC. The frozen S5/S6 CLIP-only model still lacks S6; no S5/S6 comparison is claimed."
 }

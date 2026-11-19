@@ -56,6 +56,21 @@ def main() -> int:
     if wild["S6"]["status"] != "PENDING_ASSET":
         failures.append("S6 must remain PENDING_ASSET in this revision")
 
+    f1 = {row["id"]: row for row in final["panels"]["f1_fusion_canonical"]["rows"]}
+    expected_f1 = {
+        "F1-native": (0.9506, 0.0030, 0.9255, 0.0049),
+        "F1-canonical": (0.9435, 0.0033, 0.9079, 0.0062),
+    }
+    for sid, expected in expected_f1.items():
+        got = (
+            f1[sid]["all_real"]["mean"],
+            f1[sid]["all_real"]["std"],
+            f1[sid]["matched_real"]["mean"],
+            f1[sid]["matched_real"]["std"],
+        )
+        if got != expected:
+            failures.append(f"{sid}: {got} != {expected}")
+
     freeze = FREEZE.read_text(encoding="utf-8")
     for value in ("0.9785", "0.9761", "0.6837"):
         if value not in freeze:
@@ -96,7 +111,18 @@ def main() -> int:
     if seen_a != set(panel_a):
         failures.append(f"Markdown Panel A ids {sorted(seen_a)} != {list(panel_a)}")
 
-    for value in ("0.9785", "0.9761", "0.6837", "PENDING_ASSET"):
+    for value in (
+        "0.9785",
+        "0.9761",
+        "0.6837",
+        "PENDING_ASSET",
+        "0.9506",
+        "0.9435",
+        "0.9255",
+        "0.9079",
+        "0.0071",
+        "0.0176",
+    ):
         if value not in text:
             failures.append(f"ablation-final.md missing {value}")
 
@@ -106,8 +132,9 @@ def main() -> int:
             print(" -", failure)
         return 1
 
-    print("PASS: Panel A matches paper-v1 JSON and Markdown; S5 matches freeze")
-    print("PARTIAL: S6 is PENDING_ASSET; the fusion-vs-canonical comparison is incomplete")
+    print("PASS: Panel A matches paper-v1 JSON; Panel C F1 fusion/canonical is complete")
+    print("PASS: S5 matches freeze")
+    print("PARTIAL: frozen S6 is PENDING_ASSET; the S5/S6 comparison is still incomplete")
     return 0
 
 
