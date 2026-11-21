@@ -1,12 +1,14 @@
 # Final Ablation Status (2026-11-22 Freeze)
 
-Status: **F1-COMPLETE / S5-S6-PENDING**. Owner: ZHANG, Bingkun [BK].
-Generated: 2026-11-19. Machine-readable source: `results/ablation_final.json`.
+Status: **COMPLETE**. Owner: ZHANG, Bingkun [BK].
+Generated: 2026-11-21. Machine-readable sources:
+`results/ablation_final.json` (panels A-C) and
+`results/ablation_s5_s6_final.json` (five-seed S5/S6 detail).
 
 This is the 11/22 handoff. Panel A is the final controlled GenImage comparison.
-Panel B reports the frozen WildFake model and the remaining S6 gap. Panel C is the
-complete native-vs-canonical fusion comparison for the 26-generator F1 control.
-The panels use different data and protocols and must not be compared.
+Panel B is the completed five-seed WildFake S5/S6 comparison. Panel C is the
+separate F1 native-vs-canonical fusion control. The panels use different data and
+protocols and must not be compared.
 
 ## Panel A — GenImage shard 0 (final controlled)
 
@@ -30,25 +32,39 @@ generators. S4 raises ADM by +0.048 over S0 but is neutral on GLIDE (-0.003). Th
 GenImage fusion gain is therefore ADM-specific on shard 0; the pooled three-shard
 estimate (+0.013 GLIDE) is a different scope.
 
-## Panel B — WildFake final model
+## Panel B — WildFake S5/S6 (five-seed, complete)
 
-Data: `research-handoff-wildfake-30k`. Protocol: `wildfake-70-15-15`, seed 0.
-Condition: CLIP canonical 128/Lanczos/q90; DINO native. This is in-distribution,
-not LOGO and not five-seed.
+Data: `research-handoff-wildfake-30k`. Protocol: `wildfake-70-15-15`, seeds 0-4,
+stratified by `group x condition`. Condition: CLIP canonical 128/Lanczos/q90;
+S5 uses the native DINO mean, S6 the canonical DINO mean. Evidence:
+`REPRODUCED-FROM-CACHE`. This is in-distribution, not LOGO and not cross-dataset.
 
-| ID | System | Val AUROC | Test AUROC | Test TPR@1% FPR | Status |
-|---|---|---:|---:|---:|---|
-| S5 | CLIP L10 + DINO mean late fusion | 0.9785 | 0.9761 | 0.6837 | `FROZEN-SINGLE-SPLIT` |
-| S6 | Canonicalised fusion | — | — | — | `PENDING_ASSET` |
+| ID | System | Val AUROC | Test AUROC | Test TPR@1% FPR |
+|---|---|---:|---:|---:|
+| S5 | CLIP L10 + native DINO mean, 50:50 | 0.9768 ± 0.0011 | 0.9768 ± 0.0025 | 0.6760 ± 0.0364 |
+| S6 | CLIP L10 + canonical DINO mean, 50:50 | 0.9711 ± 0.0013 | 0.9707 ± 0.0029 | 0.5607 ± 0.0520 |
 
-**S5** is the frozen model documented in `docs/MODEL_FREEZE.md`; threshold
-`0.8605600703803945`. It is one frozen split (seed 0), so there is no seed std and
-no five-seed comparison.
+**What the five seeds mean.** These are `REFIT-PER-SEED` numbers: each seed
+refits the CLIP probe and the DINO probe and reselects `C` on its own validation
+split. The frozen seed-0 artifact remains the deployment reference and is not
+replaced by this table.
 
-**S6** is still `PENDING_ASSET`: the canonical DINO mean cache
-(`wildfake_dino_canon_mean.npz`) is not available locally and its historical index
-base is not confirmed. No S6 number is reported, and the final
-fusion-vs-canonical comparison is therefore **incomplete**.
+**S6 − S5.** Test AUROC: **−0.0061 ± 0.0007** (per-seed deltas are all negative).
+Test TPR@1% FPR: **−0.1152** (0.5607 vs 0.6760). Canonicalising the DINO branch
+therefore hurts the frozen CLIP-only + DINO-mean system on both ranking and the
+low-FPR operating point.
+
+**Seed-0 reproduction.** At the frozen `C` values (CLIP 0.01, DINO 1.0), seed 0
+reproduces the frozen report: CLIP val 0.9701, DINO-native val 0.9598, S5 val
+0.9785, S5 test 0.9761, S5 TPR@1% 0.6837. Re-running the probe today gives
+0.9701 / 0.9598 / 0.9785 / 0.9761 / 0.6823 at the same selected `C`. AUROCs are
+within 5e-4 and TPR within 5e-3; the residual is the current sklearn build, not a
+data or split change. The exact values and tolerance are in
+`results/ablation_s5_s6_final.json`.
+
+**Answer.** S6 is worse than S5 on all five seeds. The direction agrees with the
+F1 canonicalisation loss in Panel C, but the base system and protocol differ, so
+the magnitudes are not comparable.
 
 ## Panel C — Fusion vs canonical, F1 control (complete)
 
@@ -74,25 +90,50 @@ Final:
 
 - Panel A: GenImage controlled representation comparison, shard 0, five seeds,
   mean ± std.
+- Panel B: WildFake S5/S6, five seeds, group x condition 70/15/15, mean ± std.
 - Panel C: F1 native-vs-canonical fusion comparison, 26-generator LOGO, five
   seeds, mean ± std.
-- S5: frozen deployment metric on the declared 70/15/15 split.
+- S5 frozen deployment metric on the declared seed-0 split.
 
-Not final / not claimed:
+Not claimed:
 
-- S6 canonical fusion in the frozen S5/S6 sense: `PENDING_ASSET`.
-- A five-seed WildFake S5/S6 comparison.
-- Any cross-panel delta between GenImage and WildFake/F1.
+- LOGO or cross-dataset generalization from Panel B; it is in-distribution.
+- A cross-panel delta between GenImage, S5/S6, and F1.
+- The five-seed S5 mean as the frozen deployment result; the deployment artifact
+  is the seed-0 model.
 - Any use of `wildfake_native_vs_canon_mean.json` as S5/S6: its `clip` key is
   CLIP+patch-std concat and its fusion is not the frozen CLIP-only + DINO-mean
   model.
 
 ## Figure
 
-[paper/figures/fig_ablation_final.pdf](../paper/figures/fig_ablation_final.pdf)
-is the GenImage controlled panel (ADM/GLIDE, error bars). It does not plot S5/S6
-or F1; those are table-only because S5 has no seed std, frozen S6 is pending, and
-F1 uses a different data/protocol.
+- [paper/figures/fig_ablation_final.pdf](../paper/figures/fig_ablation_final.pdf)
+  is the GenImage controlled panel (ADM/GLIDE, error bars).
+- [paper/figures/fig_s5_s6_final.pdf](../paper/figures/fig_s5_s6_final.pdf)
+  is the five-seed S5 vs S6 WildFake comparison (test AUROC, mean ± std, seed
+  points). It does not plot Panel A or the S4-based F1 control.
+
+## Cache verification and reproduction
+
+The three private feature caches were verified against the handoff README before
+evaluation:
+
+| File | Rows | SHA-256 |
+|---|---:|---|
+| `wildfake_features.npz` | 30,000 | `e77d55a50a8308f1bf6c469c2f608c96da27a7c6110000154243fda354831089` |
+| `wildfake_patch_features_corrected.npz` | 30,000 | `6946d17ea99b8a7218a54fa64ea41e260db480abd76d68663fb0d029811f15e7` |
+| `wildfake_dino_canon_mean.npz` | 30,000 | `0460137a2d0e4e204f42acc022d82de82fd7eac02594c63c702ef58b3e87cb48` |
+
+All rows are aligned by `index == arange(30000)`; `y`, `group`, and `condition`
+match across the three caches; all feature values are finite. The caches are not
+committed.
+
+Reproduce:
+
+```powershell
+D:\Python\python.exe research/wildfake/scripts/eval_s5_s6_final.py --seeds 5
+D:\Python\python.exe scripts/make_s5_s6_figure.py
+```
 
 ## 11/22 acceptance checklist
 
@@ -101,22 +142,8 @@ F1 uses a different data/protocol.
 - [x] Fusion vs single-branch answer for Panel A.
 - [x] F1 fusion vs canonical comparison (Panel C, five seeds, mean ± std).
 - [x] S5 frozen metric documented.
-- [ ] S6 canonical fusion in the frozen S5/S6 sense.
-- [ ] Five-seed WildFake S5/S6 comparison.
+- [x] S6 canonical fusion in the frozen S5/S6 sense.
+- [x] Five-seed WildFake S5/S6 comparison.
+- [x] Seed-0 reproduction against the frozen report (same selected `C`).
 - [x] No GenImage/WildFake/F1 mixing.
-- [x] Pending cells marked, not estimated.
-
-## If S6 cache becomes available
-
-Run the true five-seed 70/15/15 comparison:
-
-1. Load `wildfake_features.npz` (CLIP L10) and
-   `wildfake_dino_canon_mean.npz` (canonical DINO mean).
-2. Build S5 = CLIP-only probe + native DINO mean probe, 50:50.
-3. Build S6 = CLIP-only probe + canonical DINO mean probe, 50:50.
-4. Use seeds 0-4 and the frozen 70/15/15 split.
-5. Report mean ± std and update Panel B; do not reuse the S4-based
-   `native_vs_canon` JSON.
-
-Until then, Panel B is a status report, not a completed fusion/canonical
-comparison.
+- [x] Pending cells removed; all reported cells are measured.

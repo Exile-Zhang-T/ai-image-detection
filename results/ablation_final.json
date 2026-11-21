@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "status": "final-11-22-f1-complete-s5s6-pending",
+  "status": "final-11-22-complete",
   "owner": "ZHANG, Bingkun [BK]",
-  "generated_at": "2026-11-19",
-  "summary": "Final controlled GenImage table is complete. Panel C completes the native-vs-canonical fusion comparison for F1 (S4 base). WildFake S5 is frozen-documented on a single 70/15/15 split; frozen S6 canonical fusion remains PENDING_ASSET.",
+  "generated_at": "2026-11-21",
+  "summary": "Final controlled GenImage table is complete. Panel B now completes the five-seed WildFake S5/S6 comparison: S5 test AUROC 0.9768 +/- 0.0025, S6 0.9707 +/- 0.0029, delta -0.0061 +/- 0.0007. Panel C remains the separate S4-based F1 native-vs-canonical control.",
   "panels": {
     "genimage_shard0": {
       "data_id": "repo-2026-10-18",
@@ -80,33 +80,75 @@
     "wildfake_final": {
       "data_id": "research-handoff-wildfake-30k",
       "protocol": "wildfake-70-15-15",
-      "condition": "CLIP canonical-128-lanczos-q90; DINO native",
-      "seed_set": [0],
-      "evidence_status": "FROZEN-DOCUMENTED",
-      "source_document": "docs/MODEL_FREEZE.md",
+      "condition": "CLIP canonical-128-lanczos-q90; S5 DINO native, S6 DINO canonical",
+      "seed_set": [0, 1, 2, 3, 4],
+      "evidence_status": "REPRODUCED-FROM-CACHE",
+      "source_path": "results/ablation_s5_s6_final.json",
+      "source_cache_manifest": "research/wildfake/kaggle_outputs/README.md",
       "rows": [
         {
           "id": "S5",
-          "system": "CLIP L10 + DINO mean late fusion",
+          "system": "CLIP L10 + native DINO mean, 50:50",
           "dim": "768 + 384",
-          "val_auroc": 0.9785,
-          "test_auroc": 0.9761,
-          "test_tpr_at_1pct_fpr": 0.6837,
-          "test_fpr_at_threshold": 0.009398,
-          "seed_set": [0],
-          "source_path": "docs/MODEL_FREEZE.md#frozen-evaluation",
-          "status": "FROZEN-SINGLE-SPLIT",
-          "notes": "In-distribution 70/15/15 held-out split. Single frozen split (seed 0); no seed std. Not a LOGO or cross-generator estimate."
+          "val_auroc": {"mean": 0.9768, "std": 0.0011},
+          "test_auroc": {"mean": 0.9768, "std": 0.0025},
+          "test_tpr_at_1pct_fpr": {"mean": 0.6760, "std": 0.0364},
+          "test_fpr_at_threshold": {"mean": 0.0080, "std": 0.0016},
+          "test_tpr_at_threshold": {"mean": 0.6458, "std": 0.0234},
+          "seed_set": [0, 1, 2, 3, 4],
+          "status": "REFIT-PER-SEED",
+          "frozen_single_split": {
+            "val_auroc": 0.9785,
+            "test_auroc": 0.9761,
+            "test_tpr_at_1pct_fpr": 0.6837,
+            "test_fpr_at_threshold": 0.009398,
+            "seed": 0,
+            "threshold": 0.8605600703803945,
+            "source_path": "docs/MODEL_FREEZE.md#frozen-evaluation"
+          },
+          "notes": "Five-seed refit. Each seed reselects C on its own validation split. Seed 0 reproduces the frozen artifact at CLIP C=0.01 and DINO C=1.0. The frozen single-split values remain the deployment reference."
         },
         {
           "id": "S6",
-          "system": "Canonicalised fusion",
+          "system": "CLIP L10 + canonical DINO mean, 50:50",
           "dim": "768 + 384",
-          "status": "PENDING_ASSET",
-          "source_path": null,
-          "reason": "The canonical DINO mean cache (wildfake_dino_canon_mean.npz) is not available locally and the historical cache index base is not confirmed. No S6 number is reported."
+          "val_auroc": {"mean": 0.9711, "std": 0.0013},
+          "test_auroc": {"mean": 0.9707, "std": 0.0029},
+          "test_tpr_at_1pct_fpr": {"mean": 0.5607, "std": 0.0520},
+          "test_fpr_at_threshold": {"mean": 0.0100, "std": 0.0022},
+          "test_tpr_at_threshold": {"mean": 0.5736, "std": 0.0371},
+          "seed_set": [0, 1, 2, 3, 4],
+          "status": "REFIT-PER-SEED",
+          "notes": "Five-seed refit using the same CLIP branch as S5 and the canonical 128/Lanczos/q90 DINO mean branch. No frozen artifact is claimed for S6."
         }
-      ]
+      ],
+      "delta_s6_minus_s5": {
+        "val_auroc": -0.0057,
+        "test_auroc": {"mean": -0.0061, "std": 0.0007},
+        "test_tpr_at_1pct_fpr": -0.1152
+      },
+      "seed0_frozen_reproduction": {
+        "expected": {
+          "clip_val_auroc": 0.9700635947698919,
+          "dino_native_val_auroc": 0.9598141128921204,
+          "s5_val_auroc": 0.97847189229943,
+          "s5_test_auroc": 0.976056857459583,
+          "s5_test_tpr_at_1pct_fpr": 0.6837225274725275
+        },
+        "observed": {
+          "clip_val_auroc": 0.9700756441240463,
+          "dino_native_val_auroc": 0.9598095943843122,
+          "s5_val_auroc": 0.9784671586245834,
+          "s5_test_auroc": 0.9760615911344296,
+          "s5_test_tpr_at_1pct_fpr": 0.6823489010989011
+        },
+        "tolerance": {"auroc": 0.0005, "tpr_at_1pct_fpr": 0.005},
+        "max_abs_delta": 0.0013736263736263687,
+        "passed": true,
+        "selected_c": {"clip": 0.01, "dino_native": 1.0},
+        "note": "Same selected C and split size 20984/4508/4508. Residual AUROC differences are ~1e-5 from the current sklearn build."
+      },
+      "notes": "In-distribution five-seed comparison; not LOGO, not cross-dataset. S5 and S6 share the CLIP L10 branch. S6 is lower on every seed. The direction agrees with F1 Panel C, but F1 uses an S4 concat base and a different protocol."
     },
     "f1_fusion_canonical": {
       "data_id": "research-handoff-wildfake-30k",
@@ -141,11 +183,12 @@
   },
   "notes": [
     "Panel A is the final controlled GenImage shard-0 comparison and is DOCUMENTED-ONLY.",
-    "Panel B S5 is the frozen model evaluation on one 70/15/15 split; it is not a seed-variance estimate.",
+    "Panel B is the completed five-seed WildFake S5/S6 comparison; its numbers are REFIT-PER-SEED.",
+    "Panel B also records the frozen seed-0 S5 single-split reference; that artifact is not replaced by the five-seed mean.",
     "Panel C F1 is a complete fusion-vs-canonical comparison, but its base is S4 concat, not frozen S5/S6.",
-    "S6 is PENDING_ASSET; the frozen S5/S6 fusion-vs-canonical comparison is therefore still incomplete.",
+    "S6 is no longer pending. S5/S6 are complete; no cell is estimated.",
     "Do not compare Panel A with Panel B or Panel C: different data, protocol and evidence type.",
     "Do not use research/wildfake/results/wildfake_native_vs_canon_mean.json as S5/S6: its 'clip' key is CLIP+patch-std concat and its fusion is not the frozen CLIP-only + DINO-mean model."
   ],
-  "claim_boundary": "The GenImage representation comparison is final and documented. Panel C completes the native-vs-canonical fusion comparison for F1 (S4 base), showing canonicalization lowers both all-real and matched-real macro AUROC. The frozen S5/S6 CLIP-only model still lacks S6; no S5/S6 comparison is claimed."
+  "claim_boundary": "The GenImage representation comparison is final and documented. Panel B completes the five-seed WildFake S5/S6 comparison: canonicalising the DINO branch lowers test AUROC by 0.0061 +/- 0.0007 and TPR@1% by 0.1152 versus native. Panel C separately shows canonicalisation lowers the S4-based F1 fusion, but its base and protocol differ, so no cross-panel effect size is claimed."
 }
