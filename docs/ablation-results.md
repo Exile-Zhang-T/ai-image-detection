@@ -105,8 +105,9 @@ artifact (768/1152-d). Do not merge those two representations or tables.
 Protocol: `research-handoff-wildfake-30k`, `wildfake-70-15-15`, seed 0 for the
 freeze evaluation. Condition: CLIP canonical 128/Lanczos/q90; DINO native. Cache
 identity: `index == arange(30000)`; the exporter rejects non-covering or duplicate
-indices and reorders non-identity permutations (`abf33f8`). This identity
-statement does not cover `wildfake_dino_canon_mean.npz` (S6). This is W-SEEN
+indices and reorders non-identity permutations (`abf33f8`). The canonical cache was
+independently verified on 2026-11-21: 30,000 rows, `index == arange(30000)`, and
+aligned labels/groups/conditions. This is W-SEEN
 (in-distribution), not LOGO. Do not compare it with the GenImage table above.
 
 ## 5. Reproduction
@@ -146,6 +147,7 @@ the frozen bundle; the single-key harness above is not sufficient.
 - S4 row alignment: `UNVERIFIED`.
 - Three-shard acquisition path: `scripts/fetch_data.py` implements only `--pilot`
   (shard 0); not reproducible from tracked code.
-- `wildfake_dino_canon_mean.npz` index base: pending JT confirmation.
+- `wildfake_dino_canon_mean.npz` index base: confirmed identity on 2026-11-21;
+  five-seed S6 result is in `docs/ablation-final.md`.
 - `MODEL_FREEZE.md` is on main (merged via PR #4); `data-manifest.md` is still on
   PR #5. Update that link after #5 merges.

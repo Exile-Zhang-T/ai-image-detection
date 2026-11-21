@@ -1,13 +1,14 @@
-# Ablation Plan (v0.5)
+# Ablation Plan (v0.6)
 
-Status: draft for the Nov 9 milestone; v0.5 (2026-11-18) corrects S7 to the raw
+Status: v0.6 (2026-11-21) completes the WildFake five-seed S5/S6 comparison and
+records the frozen seed-0 reference. v0.5 (2026-11-18) corrected S7 to the raw
 71-d spectral row and records the paper-v1 projected-CLIP distinction from JC's
 review. v0.4 (2026-11-12) added the paper-v1 shard-0 table and refreshed the
 merged-main provenance. v0.3 (2026-11-06) corrected the shard-scope and
 preprocessing labels after the Stage A provenance review in PR #5. It incorporates
 the scope decisions in #2 (2026-11-05) and the provisional freeze in
 `docs/MODEL_FREEZE.md` (merged via PR #4).
-Owner: ZHANG, Bingkun [BK]. Branch: `member/bk/ablation`.
+Owner: ZHANG, Bingkun [BK]. Branch: `member/bk/final-ablation`.
 
 This document defines the comparison matrix, the protocol that makes rows
 comparable, and the acceptance criteria for the ablation table. It does not report
@@ -56,15 +57,17 @@ Out of scope:
 | S2 | DINO patch std | DINOv2-small patch-token std, canonical 128/Lanczos/q90 | 384 | L2 LR, C grid | reference (pooled 3-shard) | pending | `summary_metrics.json#fusion` |
 | S3 | DINO mean | DINOv2-small patch-token mean, canonical 128/Lanczos/q90 | 384 | L2 LR, C grid (freeze C=1.0) | reference (shard 0) | reference (val 0.9598, native) | `results-2026-10-18.md` §12; `MODEL_FREEZE.md` |
 | S4 | CLIP + patch-std concat | S0 + S2, block-standardised, canonical | 1152 | L2 LR, C grid | reference (pooled 3-shard) | pending | `summary_metrics.json#fusion` |
-| S5 | CLIP + DINO-mean late fusion | S0 (canonical CLIP) + DINO mean (native), separate probes, 50:50 probability average | 768 + 384 | two probes, C 0.01/1.0 | `PENDING_ASSET` | **frozen final** (val 0.9785, test 0.9761) | GenImage: `PENDING_ASSET`; WildFake: `docs/MODEL_FREEZE.md` |
-| S6 | Canonicalised fusion | S0 (canonical CLIP) + DINO mean (canonical), 50:50 late fusion | 768 + 384 | two probes | `PENDING_ASSET` | `PENDING_ASSET` | GenImage: `PENDING_ASSET`; WildFake: `wildfake_dino_canon_mean.npz` |
+| S5 | CLIP + DINO-mean late fusion | S0 (canonical CLIP) + DINO mean (native), separate probes, 50:50 probability average | 768 + 384 | two probes, C 0.01/1.0 | `PENDING_ASSET` | **frozen seed-0 final** (val 0.9785, test 0.9761); five-seed 0.9768/0.9768 | GenImage: `PENDING_ASSET`; WildFake: `docs/MODEL_FREEZE.md`, `results/ablation_s5_s6_final.json` |
+| S6 | Canonicalised fusion | S0 (canonical CLIP) + DINO mean (canonical), 50:50 late fusion | 768 + 384 | two probes | `PENDING_ASSET` | **five-seed complete** (val 0.9711, test 0.9707) | GenImage: `PENDING_ASSET`; WildFake: `results/ablation_s5_s6_final.json` |
 | S7 | Frequency/spectral baseline | 71-d raw spectral profile (64 radial bins + 4 high-pass statistics + 3 peak statistics), canonical 128/Lanczos/q90 | 71 | L2 LR | reference (shard 0) | pending | `results-2026-10-18.md` §4 |
 
 Notes:
 
-- **S5 is the provisional final system**, model version
+- **S5 is the frozen final system**, model version
   `wildfake-clipdino-mean-latefusion-v1`; S4 is a comparison row. On WildFake, S6
-  is the canonical-DINO control.
+  is the canonical-DINO control. The five-seed S5/S6 comparison is complete:
+  S5 test 0.9768 ± 0.0025, S6 test 0.9707 ± 0.0029, S6 − S5 = −0.0061 ± 0.0007
+  (`results/ablation_s5_s6_final.json`).
 - **Shard scope is not two-shard.** S0/S2/S4 are pooled over three shards. The
   README's frozen-detector table says "Pooled over three shards" and its numbers
   match `fusion` exactly; `replication.pooled` is 0.850/0.851. `layers` is the
@@ -77,7 +80,8 @@ Notes:
   (0.9598) is the native DINO mean, not the canonical GenImage row.
 - **S5/S6 GenImage are not computable from the existing caches.** S5 needs a native
   DINO GenImage mean cache; the historical S3 cache is canonical. S6 needs a
-  canonical DINO mean cache. Both stay `PENDING_ASSET`.
+  canonical DINO mean cache. Both stay `PENDING_ASSET` on GenImage; this is a
+  separate scope from the completed WildFake comparison.
 - **S6 isolates preprocessing only on WildFake.** On GenImage, S3 is already
   canonical, so S6 there is a fusion-mechanism row, not a native-vs-canonical
   control.
@@ -246,8 +250,10 @@ OpenFake/StyleGAN3/Reddit results without carrying the data and protocol labels.
   `exile86/uncharted-wildfake-30k-feature-handoff`; paths, sizes and SHA-256 are in
   `artifacts/manifests/wildfake-30k.json`. JT's PR #5 comment confirms the current
   30k handoff is identity-ordered (`index == arange(30000)`) and the exporter
-  rejects non-covering or duplicate indices (`abf33f8`). That statement does not
-  cover the historical GenImage caches or `wildfake_dino_canon_mean.npz` (S6).
+  rejects non-covering or duplicate indices (`abf33f8`). The three WildFake caches
+  used for S5/S6 were independently verified on 2026-11-21: all 30,000 rows,
+  `index == arange(30000)`, and aligned `y/group/condition`. This does not cover
+  the historical GenImage caches.
 - GenImage caches (`experiments/features_*.npz`) are not in Git. Path/checksum:
   `PENDING_ASSET`.
 - `src/aidetect/data/` is present on main (merged via PR #4). Re-extraction still
@@ -270,9 +276,10 @@ OpenFake/StyleGAN3/Reddit results without carrying the data and protocol labels.
 | Nov 15 | paper v1: shard-0 five-seed ablation table, figure, Method/Ablation text |
 | Nov 22 | final WildFake table and figures |
 
-Actual status on 2026-11-12: PR #4 and PR #7 merged on 2026-11-11; PR #3 remains
-open. The 11/15 paper-v1 table is tracked in `docs/ablation-paper-v1.md`; it is a
-shard-0 table and does not replace the pooled Nov 9 table.
+Actual status on 2026-11-21: PR #3 merged on 2026-11-18 (`454bc46`); PR #9
+(`member/bk/final-ablation`) contains the completed five-seed S5/S6 comparison and
+is open for review. The 11/15 paper-v1 table is tracked in `docs/ablation-paper-v1.md`;
+it is a shard-0 table and does not replace the pooled Nov 9 table.
 
 ## 11. Decision log (#2 and PR #5 review, 2026-11-05/06)
 
