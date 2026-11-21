@@ -15,6 +15,8 @@ YYYY-MM-DD | Member [TAG] | Branch | Commit/PR | Delivered artifact | Reviewer
 
 2026-11-11 | lijz0128 [ljz] | `member/ljz/inference-cli` | [PR #7](https://github.com/Exile-Zhang-T/ai-image-detection/pull/7) (`7fad7c2`, `a91ee37`) | Single-image JPEG/PNG inference CLI, offline CPU integration tests, input validation, and usage documentation | Reviewer: Exile-Zhang-T
 
+2026-11-18 | ZHANG, Bingkun [BK] | `member/bk/ablation` | [PR #3](https://github.com/Exile-Zhang-T/ai-image-detection/pull/3) (`0ba5d88`, `30d858e`, `b917f9a`, `af305bf`, `5a0be5b`, `22d13d5`, `0c1fb06`, `c65e078`, `7056564`; merge `454bc46`) | Ablation matrix and harness; Nov 9 pooled table; paper-v1 shard-0 table, figure and LaTeX insert; representation/provenance audit and checker | Reviewer: BAO, Jiacheng (`baobaowudi`) |
+
 ## Audit rules
 
 - Every member must use their own GitHub identity.
