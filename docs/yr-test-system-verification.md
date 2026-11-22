@@ -78,3 +78,21 @@ Calibration fitting, formal selective-risk guarantees, bootstrap intervals,
 full held-out evaluation data and paper writing remain separate research work.
 The tool supports those workflows through reproducible scores and metadata;
 it does not claim to have completed them.
+
+## Main integration recheck — 2026-11-22
+
+Integrated `origin/main` at `4ad12cd` into the YR branch. The only merge
+conflict was in `docs/CONTRIBUTION_LOG.md`; both BK's merged contribution
+and YR's pending contribution were retained under their respective headings.
+
+- Full suite with offline real-model integration: **38 tests, 36 pass,
+  2 fail, no skips or errors**. Local HTTP access was enabled for server tests.
+- All **16 interactive-system tests pass**.
+- The two failures remain the existing real-PNG reference-score discrepancy:
+  observed `0.6548326212044098`, reference `0.6502269765005974`, tolerance
+  `0.0005`. This is the same result observed before the merge.
+- `scripts/check_ablation_paper_v1.py` passes its six-row consistency check.
+- `node --check web/test-system/app.js` and `git diff --check` pass.
+
+This recheck covers automated integration; it is not a new browser acceptance
+run or an independent review. The branch remains an initial v0.1 release.
