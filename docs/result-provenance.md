@@ -50,6 +50,17 @@ An "expected producing path" is a code/result compatibility link, **not proof of
 
 R12's declared 6,000 is per source/key, not the total real+fake binary test size. Its code tests evenness of `n_real`, not exact equality to 6,000; neither the comment nor the reported value supplies independently counted samples.
 
+### Population metadata addendum — 2026-11-23
+
+For subsequent result inventories, record `shard_scope` as a separate key or
+column alongside dataset/revision, protocol, seed/fold, split and condition.
+Use the [population contract](evaluation-protocol.md#population-level-shard_scope--post-merge-correction-2026-11-23)
+to distinguish GenImage shard-0, pooled-three-shard and named WildFake populations.
+The preceding matrix remains the original November 5 evidence snapshot.
+Its population descriptions are documented claims until the matching producer
+records and membership are available. The optional v1 declaration supplies no
+new historical identity, metric reproduction or actual cache-byte evidence.
+
 ## 4. Source/index and model-description decisions still open
 
 1. **Main adapter gap:** the trustworthy original adapter exists in J, introduced by JT's packaging change `266af9d8c84afda47247a6702989a0dc7480ef3b`; main still lacks it. Do not implement a guessed substitute. Confirm historical adapter revision and skipped-row behavior with JT/LJ.

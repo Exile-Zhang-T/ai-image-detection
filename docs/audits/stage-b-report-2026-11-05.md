@@ -75,3 +75,43 @@ The sidecar checker proves only **declared** metadata consistency. Two identical
 Require explicit authorization; teammate-reviewed protocol and identity producer contract; approved immutable dataset/cache access and source terms; actual full-population hashes/shapes and physical row/parent mappings; agreed train/selection/calibration/test membership; isolated dependencies; JT/LJ-approved production integration. Then run exact/perceptual and variant-group leakage/alignment checks on those inputs, retaining failures and applicability scope. Do not reconstruct unknown historical IDs by position and call them verified.
 
 Sole-agent author self-review is not independent review or teammate approval. PR5 and PR6 were subsequently reviewed and merged on 2026-11-23; the canonical contribution log is now `docs/CONTRIBUTION_LOG.md`. Stop after Stage B.
+
+
+## 8. Post-merge governance correction — 2026-11-23
+
+This appendix records current main at
+[`1b4f203`](https://github.com/Exile-Zhang-T/ai-image-detection/commit/1b4f20322d70b26d1eb148f9ff85cee996a25639).
+The original November 5 observations and validation outcomes above retain their
+historical scope. Stage A [PR #5](https://github.com/Exile-Zhang-T/ai-image-detection/pull/5)
+merged as `7c759136`, and Stage B
+[PR #6](https://github.com/Exile-Zhang-T/ai-image-detection/pull/6) merged as `02f9a15`.
+
+The [population contract](../evaluation-protocol.md#population-level-shard_scope--post-merge-correction-2026-11-23)
+now defines an independent `shard_scope` and companion producer evidence.
+The [v1 compatibility note](../cache-identity-contract.md#optional-population-declaration--2026-11-23)
+makes it an optional declaration. The current auditor continues to check only
+the existing v1 declared identities, order, metadata and protocol agreement;
+it does not enforce population-declaration equality or correctness.
+
+Current main includes JT's [Parquet adapter](../../src/aidetect/data/parquet_source.py)
+and the [exporter's explicit index reordering](../../src/aidetect/freeze.py).
+The exporter requires full, unique CLIP-row coverage and sorts DINO rows before
+positional splitting. The [strict-LORSO evaluator](../../research/wildfake/scripts/eval_wildfake.py)
+uses `real_source_masks()` to exclude the held real source from training and
+validation and select it for testing. These incorporated corrections supersede
+the corresponding current-code questions in the older snapshot.
+
+[JT's current WildFake alignment statement](https://github.com/Exile-Zhang-T/ai-image-detection/pull/5#issuecomment-6657959797)
+is owner-reported evidence for the native-DINO handoff. Historical GenImage cache
+identity, original producer revisions, invocation, source rows and parent-image
+lineage remain **UNVERIFIED**. The 20 synthetic tests establish declared-sidecar
+consistency within their tested cases. Actual feature bytes, complete population,
+real-image identity and leakage freedom require separate evidence and authorization.
+Merged Stage A/B documents provide no Stage C authorization.
+
+Suggested owner follow-up from the post-merge audit: the team-status owner should
+update `docs/TEAM_STATUS.md`, which still calls merged PR #8 Draft, and distinguish
+the default 40-pass/two-skip run from separately enabled pretrained-test results.
+LJ/JT's [Windows PNG acceptance follow-up](https://github.com/Exile-Zhang-T/ai-image-detection/pull/7#issuecomment-7095185169)
+remains a separate runtime acceptance issue. A project-reference environment's
+successful run does not close that Windows discrepancy.
