@@ -30,7 +30,7 @@ PR5 was marked **Ready for Review** and review requests to verified accounts **B
 | [stage-b-validation-2026-11-05.json](stage-b-validation-2026-11-05.json) | Exact bounded commands, outputs, config snapshots, timestamps, source/bundle hashes and explicit scope |
 | This report | Closure, review handoff and Stage C prerequisites |
 | [Stage B plan](../superpowers/plans/2026-11-05-jc-stage-b.md) | Design decisions, work units and review focus |
-| [CONTRIBUTION_LOG.md](../../CONTRIBUTION_LOG.md) | JC continuity, actual contributions and publication receipts |
+| [CONTRIBUTION_LOG.md](../CONTRIBUTION_LOG.md) | JC continuity, actual contributions and publication receipts |
 
 No teammate production fusion, model freeze, adapter, inference CLI, ablation, paper, old result or original verification file changed. A root/docs contribution-log location divergence with unmerged PR4 remains a team integration decision; no teammate record is overwritten.
 
@@ -74,4 +74,4 @@ The sidecar checker proves only **declared** metadata consistency. Two identical
 
 Require explicit authorization; teammate-reviewed protocol and identity producer contract; approved immutable dataset/cache access and source terms; actual full-population hashes/shapes and physical row/parent mappings; agreed train/selection/calibration/test membership; isolated dependencies; JT/LJ-approved production integration. Then run exact/perceptual and variant-group leakage/alignment checks on those inputs, retaining failures and applicability scope. Do not reconstruct unknown historical IDs by position and call them verified.
 
-Sole-agent author self-review is not independent review or teammate approval. PR5 waits for real teammate review/merge; PR6 stays Draft for the user's next GPT-6 independent audit. Stop after Stage B.
+Sole-agent author self-review is not independent review or teammate approval. PR5 and PR6 were subsequently reviewed and merged on 2026-11-23; the canonical contribution log is now `docs/CONTRIBUTION_LOG.md`. Stop after Stage B.
