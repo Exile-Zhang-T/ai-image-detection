@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-23T22:17:46.148858+00:00",
+  "partial": false,
+  "dataset": {
+    "repo_id": "dragonintelligence/CIFAKE-image-dataset",
+    "revision": "6eebd6090fe3c0d9d44f899a25f0a34e3c2dad31",
+    "split": "test",
+    "license": null,
+    "expected_rows": 20000,
+    "label_semantics": {
+      "0": "fake",
+      "1": "real"
+    },
+    "files": [
+      {
+        "path": "data/external/CIFAKE/test-00000-of-00001.parquet",
+        "size_bytes": 8406974,
+        "sha256": "7767d5285d009471175ac7985c60367d82a34088f29c67185da7af2c53b7975d"
+      }
+    ]
+  },
+  "protocol": {
+    "model_version": "wildfake-clipdino-mean-latefusion-v1",
+    "bundle_sha256": "2cfa3e8d43973894c98db27b1361f2d4292b626b33f4ab4cd5164a4b40272a86",
+    "threshold": 0.8605600703803945,
+    "decision": "model_score > threshold",
+    "refit_on_external_data": false,
+    "threshold_selected_on_external_data": false,
+    "device": "mps",
+    "batch_size": 64,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 20261124,
+    "repository_git_revision": "2535a6cf36075249c15ee7b4cf75a2285dbe2d1d",
+    "runtime": {
+      "python": "3.12.14",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "seconds": 71.8832734169846,
+      "rows_per_second": 278.22884308541234
+    }
+  },
+  "audit": {
+    "rows_read": 20000,
+    "rows_evaluated": 20000,
+    "label_counts": {
+      "real": 10000,
+      "fake": 10000
+    },
+    "decoded_rows": 20000,
+    "corrupt_rows": 0,
+    "formats": {
+      "JPEG": 20000
+    },
+    "source_modes": {
+      "RGB": 20000
+    },
+    "unique_original_sizes": 1,
+    "most_common_original_sizes": [
+      {
+        "width": 32,
+        "height": 32,
+        "count": 20000
+      }
+    ]
+  },
+  "metrics_by_system": {
+    "clip": {
+      "auroc": 0.6516143999999999,
+      "auroc_ci_95_bootstrap": [
+        0.6446195007500001,
+        0.65914011925
+      ],
+      "tpr_at_fpr_1pct": 0.0444,
+      "tpr_at_fpr_1pct_ci_95_bootstrap": [
+        0.0392,
+        0.05320249999999999
+      ],
+      "fixed_threshold": 0.8605600703803945,
+      "fixed_threshold_confusion": {
+        "true_positive": 9993,
+        "false_positive": 9966,
+        "false_negative": 7,
+        "true_negative": 34
+      },
+      "fixed_threshold_tpr": 0.9993,
+      "fixed_threshold_tpr_ci_95_wilson": [
+        0.9985556655587302,
+        0.9996608736683119
+      ],
+      "fixed_threshold_fpr": 0.9966,
+      "fixed_threshold_fpr_ci_95_wilson": [
+        0.9952527946345442,
+        0.9975658181836999
+      ],
+      "fixed_threshold_balanced_accuracy": 0.50135,
+      "fixed_threshold_accuracy": 0.50135,
+      "score_median_real": 0.9994989795359426,
+      "score_median_fake": 0.9998002724194894
+    },
+    "dino": {
+      "auroc": 0.57291384,
+      "auroc_ci_95_bootstrap": [
+        0.5650849422499999,
+        0.5809449649999999
+      ],
+      "tpr_at_fpr_1pct": 0.0274,
+      "tpr_at_fpr_1pct_ci_95_bootstrap": [
+        0.0222975,
+        0.033602499999999993
+      ],
+      "fixed_threshold": 0.8605600703803945,
+      "fixed_threshold_confusion": {
+        "true_positive": 8453,
+        "false_positive": 8099,
+        "false_negative": 1547,
+        "true_negative": 1901
+      },
+      "fixed_threshold_tpr": 0.8453,
+      "fixed_threshold_tpr_ci_95_wilson": [
+        0.838079934324594,
+        0.8522548764006167
+      ],
+      "fixed_threshold_fpr": 0.8099,
+      "fixed_threshold_fpr_ci_95_wilson": [
+        0.8020910499735783,
+        0.8174709478362763
+      ],
+      "fixed_threshold_balanced_accuracy": 0.5177,
+      "fixed_threshold_accuracy": 0.5177,
+      "score_median_real": 0.9837140128196611,
+      "score_median_fake": 0.9922853164097474
+    },
+    "fusion": {
+      "auroc": 0.5793554,
+      "auroc_ci_95_bootstrap": [
+        0.57152664125,
+        0.58749234625
+      ],
+      "tpr_at_fpr_1pct": 0.0265,
+      "tpr_at_fpr_1pct_ci_95_bootstrap": [
+        0.0212975,
+        0.0323025
+      ],
+      "fixed_threshold": 0.8605600703803945,
+      "fixed_threshold_confusion": {
+        "true_positive": 9077,
+        "false_positive": 8840,
+        "false_negative": 923,
+        "true_negative": 1160
+      },
+      "fixed_threshold_tpr": 0.9077,
+      "fixed_threshold_tpr_ci_95_wilson": [
+        0.9018692773212698,
+        0.9132176104072804
+      ],
+      "fixed_threshold_fpr": 0.884,
+      "fixed_threshold_fpr_ci_95_wilson": [
+        0.8775757244107678,
+        0.8901293648405526
+      ],
+      "fixed_threshold_balanced_accuracy": 0.5118499999999999,
+      "fixed_threshold_accuracy": 0.51185,
+      "score_median_real": 0.9908016289670073,
+      "score_median_fake": 0.995613209387455
+    }
+  },
+  "metrics_by_source": {
+    "CIFAKE/FAKE": {
+      "clip": {
+        "n": 10000,
+        "rate": 0.9993,
+        "successes": 9993,
+        "wilson_ci_95": [
+          0.9985556655587302,
+          0.9996608736683119
+        ],
+        "interpretation": "TPR",
+        "score_median": 0.9998002724194894
+      },
+      "dino": {
+        "n": 10000,
+        "rate": 0.8453,
+        "successes": 8453,
+        "wilson_ci_95": [
+          0.838079934324594,
+          0.8522548764006167
+        ],
+        "interpretation": "TPR",
+        "score_median": 0.9922853164097474
+      },
+      "fusion": {
+        "n": 10000,
+        "rate": 0.9077,
+        "successes": 9077,
+        "wilson_ci_95": [
+          0.9018692773212698,
+          0.9132176104072804
+        ],
+        "interpretation": "TPR",
+        "score_median": 0.995613209387455
+      }
+    },
+    "CIFAKE/REAL": {
+      "clip": {
+        "n": 10000,
+        "rate": 0.9966,
+        "successes": 9966,
+        "wilson_ci_95": [
+          0.9952527946345442,
+          0.9975658181836999
+        ],
+        "interpretation": "FPR",
+        "score_median": 0.9994989795359426
+      },
+      "dino": {
+        "n": 10000,
+        "rate": 0.8099,
+        "successes": 8099,
+        "wilson_ci_95": [
+          0.8020910499735783,
+          0.8174709478362763
+        ],
+        "interpretation": "FPR",
+        "score_median": 0.9837140128196611
+      },
+      "fusion": {
+        "n": 10000,
+        "rate": 0.884,
+        "successes": 8840,
+        "wilson_ci_95": [
+          0.8775757244107678,
+          0.8901293648405526
+        ],
+        "interpretation": "FPR",
+        "score_median": 0.9908016289670073
+      }
+    }
+  },
+  "source_macro_fake_tpr": null,
+  "paired_same_content_control": null
+}

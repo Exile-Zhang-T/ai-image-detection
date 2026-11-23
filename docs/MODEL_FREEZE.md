@@ -80,6 +80,23 @@ The bundle contains only scaler and logistic-probe parameters. Backbone weights
 are loaded by the frozen Hugging Face model IDs above and are not copied into
 this repository.
 
+## Routed 32x32 specialist (post-freeze)
+
+The original frozen model remains unchanged. To address its measured 32x32
+failure, a separate specialist was trained on the official CIFAKE train split:
+
+- artifact: `artifacts/models/cifake32_clipdino_specialist_v1.npz`;
+- artifact SHA-256:
+  `43c625bd6e3873b39ae6cc1b3d1bea59cbd43b4a543fb8094e2e1cbca71d6ac2`;
+- router: inputs whose largest side is at most 32 pixels use the specialist;
+- larger inputs continue to use `wildfake-clipdino-mean-latefusion-v1`;
+- clean-test AUROC: 0.9945;
+- clean-test TPR at 1% FPR: 90.22%;
+- exact train/test image duplicates removed before evaluation: 378.
+
+This specialist requires labeled low-resolution training data. It is not a
+zero-shot fix and does not remove the modern-generator failure boundary.
+
 ## Frozen evaluation
 
 | Measurement | Value |
@@ -140,6 +157,11 @@ Source cache checksums are recorded in
 
 - High-quality GAN faces remain the weakest slice.
 - Real-world social-media images remain substantially harder than WildFake.
+- The full 20,000-image CIFAKE test at 32x32 gives fusion AUROC 0.579; an
+  in-domain same-sample 32x32 control also collapses, so very low resolution is
+  outside the useful input domain.
+- The full 2,800-image Synthbuster+ test gives fusion AUROC 0.682 and TPR at 1%
+  FPR 0.113; modern-generator transfer remains highly heterogeneous.
 - Corrected strict leave-one-real-source-out AUROC ranges from 0.579
   (LAION-5B) to 0.942 (Church); ImageNet is 0.758. Source shift remains a major
   limitation.

@@ -228,15 +228,15 @@ function note(slide, value, y = 610) {
   title(s, "Cross-generator evidence is strong on average and uneven by domain");
   const rows = [
     ["Evaluation", "Protocol", "AUROC"],
-    ["WildFake 26-generator macro", "Strict LOGO, 5 seeds", "0.9346 ± 0.0992"],
-    ["WildFake GAN macro", "Strict LOGO, 5 seeds", "0.8421 ± 0.1712"],
-    ["WildFake diffusion macro", "Strict LOGO, 5 seeds", "0.9634 ± 0.0254"],
+    ["WildFake 26-generator macro", "LOGO, seed 0", "0.9346 ± 0.0992"],
+    ["WildFake GAN macro", "LOGO, seed 0", "0.8421 ± 0.1712"],
+    ["WildFake diffusion macro", "LOGO, seed 0", "0.9634 ± 0.0254"],
     ["Independent StyleGAN3", "External transfer", "0.708"],
     ["OpenFake Reddit", "External transfer", "0.599"],
     ["Strict real-source holdout · LAION-5B", "Corrected LORSO", "0.5794 ± 0.0123"],
   ];
   table(s, { x: M, y: 205, w: CW, rows: 7, values: rows, rowH: 54, size: 16, colTracks: [ {mode:"fr",value:2.0}, {mode:"fr",value:1.35}, {mode:"fr",value:1.0} ] });
-  note(s, "Source: docs/FINAL_RESULTS.md. Protocols differ, so compare trends within each row family rather than across every number.");
+  note(s, "LOGO used fold seed 0. ± is the population SD across generator AUROCs (26 all, 6 GAN, 16 diffusion), not seed variance.");
 }
 
 // ---------------------------------------------------------------- slide 11
@@ -277,7 +277,7 @@ function note(slide, value, y = 610) {
   const items = [
     ["1", "Construction can dominate the apparent detector advantage.", "Container, resolution, resampling and real-domain pairing each changed AUROC by more than a typical model gain."],
     ["2", "Native DINO features improve the final five-seed in-distribution result.", "S5 reaches 0.9768 AUROC and 0.6760 TPR at 1% FPR. The canonical control trails on every seed."],
-    ["3", "Cross-generator performance remains bounded and protocol-specific.", "Strict LOGO macro is 0.9346 ± 0.0992. StyleGAN, Reddit and real-source holdouts expose clear failure boundaries."],
+    ["3", "Cross-generator performance remains bounded and protocol-specific.", "Seed-0 LOGO macro is 0.9346; ± 0.0992 is cross-generator SD. StyleGAN, Reddit and real-source holdouts expose clear failure boundaries."],
   ];
   let y = 220;
   for (const [n, head, detail] of items) {

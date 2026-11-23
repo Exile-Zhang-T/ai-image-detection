@@ -54,6 +54,21 @@ class InferenceBundleTests(unittest.TestCase):
         p_dino = 1.0 / (1.0 + math.exp(-2.0))
         self.assertAlmostEqual(float(score[0]), 0.5 * (p_clip + p_dino), places=7)
 
+    def test_branch_probabilities_are_returned_separately(self):
+        from aidetect.inference import branch_probabilities
+
+        p_clip, p_dino = branch_probabilities(
+            self._bundle(),
+            clip_features=np.array([[1.0]]),
+            dino_features=np.array([[2.0]]),
+        )
+        self.assertAlmostEqual(
+            float(p_clip[0]), 1.0 / (1.0 + math.exp(-2.0)), places=7
+        )
+        self.assertAlmostEqual(
+            float(p_dino[0]), 1.0 / (1.0 + math.exp(-2.0)), places=7
+        )
+
     def test_bundle_loader_rejects_missing_fields(self):
         try:
             from aidetect.inference import load_model_bundle

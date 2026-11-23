@@ -23,6 +23,7 @@ unstable unless shard-level uncertainty is reported.
 | Theory notes | [`docs/theory.md`](docs/theory.md) |
 | Literature survey (114 papers) | [`docs/literature-survey.md`](docs/literature-survey.md) |
 | Final results and claim boundary | [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) |
+| Independent external tests | [`docs/EXTERNAL_TESTS.md`](docs/EXTERNAL_TESTS.md) |
 | Team branch and merge status | [`docs/TEAM_STATUS.md`](docs/TEAM_STATUS.md) |
 
 ## Key results
@@ -67,6 +68,32 @@ The frozen model bundle and complete data/threshold provenance are documented in
 `model_score`; they are not calibrated probabilities. The WildFake research
 handoff is documented in
 [`docs/RESEARCH_HANDOFF.md`](docs/RESEARCH_HANDOFF.md).
+
+### Independent external validation (2026-11-24)
+
+The frozen artifact was also tested without refitting or threshold selection on
+two new public datasets:
+
+| Test | Rows | Fusion AUROC | Fusion TPR@1% FPR |
+|---|---:|---:|---:|
+| CIFAKE official test, all 32x32 JPEG | 20,000 | 0.5794 | 0.0265 |
+| Synthbuster+ official test, 13 generators | 2,800 | 0.6820 | 0.1135 |
+
+These are negative transfer results, not replacements for the in-domain
+W-SEEN numbers. A same-sample 32x32 control also collapses in-domain AUROC,
+while a 512x512 Synthbuster control leaves AUROC essentially unchanged. The
+practical conclusion is that the current detector is benchmark/domain-specific
+rather than universal. Full provenance, per-generator results, paired-content
+controls, and reproduction commands are in
+[`docs/EXTERNAL_TESTS.md`](docs/EXTERNAL_TESTS.md).
+
+The negative diagnosis was also closed with a routed low-resolution
+intervention. After excluding 378 exact train/test duplicates and training only
+on the official CIFAKE train split, a dedicated 32x32 probe raises clean-test
+AUROC from 0.584 to 0.995 and TPR at 1% FPR from 2.71% to 90.22%. With 50
+fit-set images per class, AUROC reaches 0.950 while using separate fixed
+development and calibration sets. This is a domain-specific branch, not a
+claim that the general detector became universal.
 
 ### What did not survive replication
 

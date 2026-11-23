@@ -1,6 +1,6 @@
 # Final Results Handoff
 
-Date: 2026-11-23
+Date: 2026-11-24
 
 This document is the source-of-truth summary for the final paper and slides.
 Do not copy numbers from historical drafts unless that number is repeated here
@@ -50,18 +50,21 @@ Evidence: `results/ablation_s5_s6_final.json`; checker:
 
 | Evaluation | Protocol | Result | Evidence |
 |---|---|---:|---|
-| WildFake 26-generator macro | strict LOGO, 5 seeds | 0.9346 +/- 0.0992 | `research/wildfake/results/wildfake_logo.json` |
-| WildFake GAN macro | strict LOGO, 5 seeds | 0.8421 +/- 0.1712 | same |
-| WildFake diffusion macro | strict LOGO, 5 seeds | 0.9634 +/- 0.0254 | same |
-| StyleGAN LOGO | strict LOGO, 5 seeds | 0.5315 | same |
-| StarGAN LOGO | strict LOGO, 5 seeds | 0.6853 | same |
+| WildFake 26-generator macro | strict LOGO, seed 0; mean +/- std across generators | 0.9346 +/- 0.0992 | `research/wildfake/results/wildfake_logo.json` |
+| WildFake GAN macro | strict LOGO, seed 0; mean +/- std across GAN generators | 0.8421 +/- 0.1712 | same |
+| WildFake diffusion macro | strict LOGO, seed 0; mean +/- std across diffusion generators | 0.9634 +/- 0.0254 | same |
+| StyleGAN LOGO | strict LOGO, seed 0 | 0.5315 | same |
+| StarGAN LOGO | strict LOGO, seed 0 | 0.6853 | same |
 | WildFake CLIP+DINO mean fusion | all real | 0.951 | `research/wildfake/results/wildfake_native_vs_canon_mean.json` |
 | WildFake CLIP+DINO mean fusion | matched real | 0.926 | same |
 | Matched-source fusion | 5 seeds | 0.941 | `research/wildfake/results/wildfake_full_matched_controls_corrected.json` |
 | Real-only source control | same matched split | 0.734 | same |
 
-The matched-source protocol uses unlabeled held-out fake features to choose the
-nearest real source. It is a diagnostic control, not strict LOGO.
+The source JSON records `protocol.seeds: 1`. The reported uncertainty is the
+population standard deviation across generator AUROCs (26 all, 6 GAN, 16
+diffusion), not seed-to-seed uncertainty. The matched-source protocol uses
+unlabeled held-out fake features to choose the nearest real source. It is a
+diagnostic control, not strict LOGO.
 
 ## External transfer
 
@@ -73,10 +76,19 @@ nearest real source. It is a diagnostic control, not strict LOGO.
 | GenImage ADM | CLIP | 0.885 | `research/wildfake/results/wildfake_to_genimage_full.json` |
 | GenImage GLIDE | CLIP | 0.872 | same |
 | Independent StyleGAN3 | WildFake-trained fusion | 0.708 | `research/wildfake/results/wildfake_to_stylegan3.json` |
+| CIFAKE full official test, 32x32 | CLIP only | 0.652 | `experiments/external/cifake_test.json` |
+| CIFAKE full official test, 32x32 | deployment fusion | 0.579 | same |
+| Synthbuster+ full official test, 13 generators | CLIP only | 0.688 | `experiments/external/synthbuster_test.json` |
+| Synthbuster+ full official test, 13 generators | deployment fusion | 0.682 | same |
+| CIFAKE 32x32, labels used | routed specialist fusion | 0.995 | `experiments/external/cifake_specialist.json` |
 
 The CLIP backbone transfers more consistently than the fused local-token
 detector. The independent StyleGAN3 result is the strongest warning against
-calling the detector universal.
+calling the detector universal. CIFAKE and Synthbuster+ add two explicit
+external failure boundaries: extreme low resolution and several recent
+generators. A routed CIFAKE-trained specialist is a validated fix for the
+32x32 regime after removing 378 exact train/test duplicates; it is not a
+zero-shot or universal improvement.
 
 ## Strict real-source holdout
 
@@ -113,10 +125,14 @@ from 0.947 to 0.942. It is not part of the final model.
 
 Safe:
 
-- Multi-generator coverage and CLIP+DINO fusion provide strong evidence on many
-  unseen diffusion families.
+- Multi-generator coverage and CLIP+DINO fusion provide strong evidence within
+  the declared WildFake strict-LOGO protocol; new external tests are weaker
+  and heterogeneous.
 - CLIP is the most stable external-transfer component.
 - High-quality GAN faces remain a major failure boundary.
+- Extreme 32x32 inputs are outside the deployed model's useful domain.
+- Recent-generator transfer is heterogeneous; FLUX, Imagen 3, and SD3 cannot
+  be treated as solved.
 - Source/content controls explain a substantial fraction of apparent gains.
 - The real-world Reddit distribution remains materially harder.
 
@@ -127,3 +143,5 @@ Not safe:
 - "The score is a calibrated probability."
 - "All LORSO AUROCs exceed 0.96."
 - "The diffusion residual is a new primary mechanism."
+- "The detector generalises to arbitrary public AI-image datasets."
+- "0.0992 is seed variance." It is cross-generator dispersion for seed-0 LOGO.
