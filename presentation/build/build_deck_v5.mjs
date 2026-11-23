@@ -209,8 +209,9 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
     ["FLUX.1-dev paired win", "50.0%", "Coin flip"],
     ["Score saturation", "real median 0.991  ·  fake 0.996", "Threshold meaningless"],
   ];
-  table(s, { x: M, y: 210, w: CW, rows: 6, values: rows, rowH: 62, size: 15, colTracks: [ {mode:"fr",value:1.35}, {mode:"fr",value:1.8}, {mode:"fr",value:1.05} ] });
-  text(s, { x: M, y: 590, w: CW, h: 40, value: "A domain-coverage failure — not a bug in the ranking.", size: 22, bold: true, color: ACCENT });
+  table(s, { x: M, y: 210, w: CW, rows: 6, values: rows, rowH: 58, size: 15, colTracks: [ {mode:"fr",value:1.35}, {mode:"fr",value:1.8}, {mode:"fr",value:1.05} ] });
+  text(s, { x: M, y: 570, w: CW, h: 40, value: "A domain-coverage failure — not a bug in the ranking.", size: 22, bold: true, color: ACCENT });
+  note(s, "CIFAKE and Synthbuster rows use the full frozen fusion; the OpenFake row uses the frozen CLIP branch (DINO mean is not cached for that test).", 620);
 }
 
 // ---------------------------------------------------------------- slide 7: diagnosis
