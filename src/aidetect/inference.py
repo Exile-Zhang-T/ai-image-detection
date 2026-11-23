@@ -90,12 +90,12 @@ def _branch_probability(
     return _sigmoid(logits)
 
 
-def late_fusion_score(
+def branch_probabilities(
     bundle: Mapping[str, np.ndarray],
     clip_features: np.ndarray,
     dino_features: np.ndarray,
-) -> np.ndarray:
-    """Return the 50:50 average of the two frozen branch probabilities."""
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return the CLIP and DINO AI-class probabilities separately."""
     p_clip = _branch_probability(
         clip_features,
         np.asarray(bundle["clip_mean"], dtype=np.float64).reshape(-1),
@@ -112,6 +112,20 @@ def late_fusion_score(
     )
     if p_clip.shape != p_dino.shape:
         raise ValueError("CLIP and DINO feature batch sizes do not match")
+    return p_clip, p_dino
+
+
+def late_fusion_score(
+    bundle: Mapping[str, np.ndarray],
+    clip_features: np.ndarray,
+    dino_features: np.ndarray,
+) -> np.ndarray:
+    """Return the 50:50 average of the two frozen branch probabilities."""
+    p_clip, p_dino = branch_probabilities(
+        bundle,
+        clip_features=clip_features,
+        dino_features=dino_features,
+    )
     return 0.5 * (p_clip + p_dino)
 
 
