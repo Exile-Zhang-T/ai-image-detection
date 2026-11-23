@@ -19,6 +19,7 @@ unstable unless shard-level uncertainty is reported.
 | 6-page CVPR-style report | [`paper/main.pdf`](paper/main.pdf) |
 | 13-slide presentation (v5) | [`presentation/out/CV_AI_Image_Detection_Talk_v5.pptx`](presentation/out/CV_AI_Image_Detection_Talk_v5.pptx) |
 | Presentation script and Q&A (v5) | [`presentation/CV_Team17_Presentation_Script_and_QA_v5.md`](presentation/CV_Team17_Presentation_Script_and_QA_v5.md) |
+| Speaker cue cards (v5) | [`presentation/CV_Team17_Cue_Cards_v5.md`](presentation/CV_Team17_Cue_Cards_v5.md) |
 | Presentation PDF backup (v5) | [`presentation/out/CV_AI_Image_Detection_Talk_v5.pdf`](presentation/out/CV_AI_Image_Detection_Talk_v5.pdf) |
 | Experiment log | [`docs/results-2026-10-18.md`](docs/results-2026-10-18.md) |
 | Verification record | [`docs/verification.md`](docs/verification.md) |
@@ -123,9 +124,10 @@ splits, and evaluated once on held-out test splits. On cached held-out features:
 
 The router separates the two evaluated domains at AUROC 0.9985 and abstains on
 2.31% of the mixed test set. This is a **domain fingerprint**, not a universal
-OOD detector; a genuinely new domain can still be misrouted. The modern branch
-is a single-split result with bootstrap CIs; five-seed replication is still
-pending. See [`docs/SYSTEM_KERNEL.md`](docs/SYSTEM_KERNEL.md) and
+OOD detector; a genuinely new domain can still be misrouted. The modern-branch
+row uses the seed-0 production artifact; the five-seed replication gives
+**0.9592 ± 0.0036 AUROC** and **0.5836 ± 0.0339 TPR@1% FPR**. See
+[`docs/SYSTEM_KERNEL.md`](docs/SYSTEM_KERNEL.md) and
 [`docs/MODERN_BRANCH.md`](docs/MODERN_BRANCH.md).
 
 ### What did not survive replication

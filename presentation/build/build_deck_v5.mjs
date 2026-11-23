@@ -255,17 +255,17 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
 // ---------------------------------------------------------------- slide 9: modern branch
 {
   const s = slideBase(9, "08 / System change 4");
-  title(s, "2.5k modern images moved AUROC from 0.847 to 0.963");
+  title(s, "2.5k modern images moved AUROC from 0.847 to 0.959");
   const rows = [
     ["Evaluation", "Legacy CLIP", "Modern branch"],
-    ["OpenFakeTiny core_test (2025-26)", "0.847  ·  0.391", "0.963  ·  0.611"],
-    ["OpenFakeTiny Reddit", "0.638  ·  0.090", "0.831  ·  0.349"],
-    ["New families (66 fakes)", "0.888  ·  0.364", "0.903  ·  0.409"],
-    ["WildFake test (legacy)", "0.965  ·  0.518", "0.655  ·  0.184"],
+    ["OpenFakeTiny core_test (2025-26)", "0.847  ·  0.391", "0.959 ± 0.004  ·  0.584 ± 0.034"],
+    ["OpenFakeTiny Reddit", "0.638  ·  0.090", "0.823 ± 0.008  ·  0.311 ± 0.033"],
+    ["New families (66 fakes)", "0.888  ·  0.364", "0.908 ± 0.007  ·  0.367 ± 0.035"],
+    ["WildFake test (legacy, seed 0)", "0.965  ·  0.518", "0.655  ·  0.184"],
   ];
-  table(s, { x: M, y: 215, w: CW, rows: 5, values: rows, rowH: 64, size: 16, colTracks: [ {mode:"fr",value:1.8}, {mode:"fr",value:1.0}, {mode:"fr",value:1.0} ] });
+  table(s, { x: M, y: 215, w: CW, rows: 5, values: rows, rowH: 64, size: 14, colTracks: [ {mode:"fr",value:1.55}, {mode:"fr",value:0.95}, {mode:"fr",value:1.35} ] });
   text(s, { x: M, y: 548, w: CW, h: 55, value: "Data coverage beats architecture — and the branch collapses on the legacy domain. That is why the system routes.", size: 20, bold: true, color: ACCENT, leading: 1.3 });
-  note(s, "Values are AUROC · TPR@1% FPR. Legacy CLIP column; the deployed legacy branch adds DINO-mean fusion (0.976 on WildFake).", 628);
+  note(s, "AUROC · TPR@1% FPR. Modern = 5-seed mean ± SD; system artifact = seed 0 (0.963/0.611). Legacy CLIP column; deployed legacy adds DINO mean (0.976 on WildFake).", 626);
 }
 
 // ---------------------------------------------------------------- slide 10: router + abstention
@@ -312,7 +312,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
   ];
   table(s, { x: M, y: 215, w: CW, rows: 5, values: rows, rowH: 58, size: 16, colTracks: [ {mode:"fr",value:1.45}, {mode:"fr",value:1.2}, {mode:"fr",value:0.8}, {mode:"fr",value:0.8}, {mode:"fr",value:0.9}, {mode:"fr",value:0.8} ] });
   text(s, { x: M, y: 520, w: CW, h: 55, value: "Old single model: 0.579 on CIFAKE and 0.682 on Synthbuster. New system: explicit route, calibrated score, or abstain.", size: 20, bold: true, color: GREEN, leading: 1.3 });
-  note(s, "Coverage = fraction receiving ai/real. TPR@thr = TPR at the branch decision threshold. 32px row from the specialist report; others from experiments/system/system_eval.json.", 628);
+  note(s, "System artifact = seed 0; modern 5-seed mean 0.959 ± 0.004. Coverage = fraction receiving ai/real. 32px row from specialist report; others from system_eval.json.", 626);
 }
 
 // ---------------------------------------------------------------- slide 12: what we learned
@@ -323,7 +323,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
     ["Lesson", "Evidence"],
     ["Benchmark construction can dominate the result", "Four confounds each moved AUROC by 0.07–0.51"],
     ["Domain shift is the real problem", "0.976 in-domain → 0.579 on CIFAKE"],
-    ["Data coverage beats architecture", "2.5k modern images: 0.847 → 0.963"],
+    ["Data coverage beats architecture", "2.5k modern images: 0.847 → 0.959"],
     ["A strong branch can collapse elsewhere", "Modern branch: 0.655 on legacy WildFake"],
     ["Calibration is domain-specific", "Reddit ECE 0.259; in-domain 0.076"],
   ];
@@ -337,8 +337,8 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
   title(s, "A trustworthy detector is a system that knows its domain — and says when it doesn’t know");
   const cols = [
     { x: M, head: "Built", body: "Routed kernel\n3 branches + router\n88 tests passing · versioned artifacts" },
-    { x: M + 360, head: "Evidence", body: "In-domain 0.976\nModern 0.963\n32px 0.995\nAbstain 2.31%" },
-    { x: M + 720, head: "Next", body: "Five-seed replication\nSynthbuster+ validation\nTarget calibration\nHuman review + monitoring" },
+    { x: M + 360, head: "Evidence", body: "In-domain 0.976\nModern 0.959\n32px 0.995\nAbstain 2.31%" },
+    { x: M + 720, head: "Next", body: "Synthbuster+ validation\nTarget calibration\nHuman review + monitoring\nService layer" },
   ];
   for (const c of cols) {
     box(s, { x: c.x, y: 230, w: 330, h: 260, fill: LIGHT, line: RULE, radius: 8 });

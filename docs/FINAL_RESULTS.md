@@ -99,21 +99,28 @@ label x family stratified 80/20 fit/calibration split, 5-fold C selection on
 fit only, and temperature-calibrated on the calibration split. The core_test
 split was untouched.
 
-| Evaluation | AUROC [95% CI] | TPR@1% FPR [95% CI] |
+Five-seed mean ± sample SD (each seed re-fits the split, C, threshold, and
+temperature; `core_test` is fixed and untouched):
+
+| Evaluation | AUROC | TPR@1% FPR |
 |---|---:|---:|
-| OpenFakeTiny core_test (2025-2026 generators) | **0.9632** [0.9547, 0.9714] | **0.6108** [0.5090, 0.6798] |
-| OpenFakeTiny Reddit | 0.8313 [0.8058, 0.8570] | 0.3490 [0.2343, 0.4294] |
-| core_test, seen families (543 fakes) | 0.9704 | 0.6354 |
-| core_test, new families (66 fakes) | 0.9034 | 0.4091 |
-| WildFake test (legacy domain) | 0.6550 | 0.1840 |
+| OpenFakeTiny core_test (2025-2026 generators) | **0.9592 ± 0.0036** | **0.5836 ± 0.0339** |
+| OpenFakeTiny Reddit | 0.8234 ± 0.0077 | 0.3114 ± 0.0331 |
+| core_test, seen families (543 fakes) | 0.9654 ± 0.0038 | 0.6099 ± 0.0344 |
+| core_test, new families (66 fakes) | 0.9084 ± 0.0068 | 0.3667 ± 0.0346 |
+| WildFake test (legacy domain, seed 0) | 0.6550 | 0.1840 |
+
+Seed 0 is the production artifact: core_test AUROC **0.9632** (bootstrap 95% CI
+0.9547–0.9714), TPR@1% **0.6108** (0.5090–0.6798). The routed system table uses
+this seed-0 artifact; the five-seed mean is the paper-level estimate.
 
 The branch is a **modern-family coverage** improvement, not a universal
 detector: the gain is concentrated in families represented in training, and the
 branch collapses on the legacy WildFake domain. It must be routed, not used as a
 drop-in replacement. Evidence:
-`experiments/system/openfake_modern_branch.json`; documented in
-`docs/MODERN_BRANCH.md`. This is a single fixed split; five-seed replication is
-still pending.
+`experiments/system/openfake_modern_branch.json` and
+`experiments/system/openfake_modern_branch_5seed.json`; documented in
+`docs/MODERN_BRANCH.md`.
 
 ## Routed system kernel (2026-11-24)
 
@@ -190,10 +197,11 @@ Safe:
   be treated as solved.
 - Source/content controls explain a substantial fraction of apparent gains.
 - The real-world Reddit distribution remains materially harder.
-- A generator-disjoint modern branch trained on 2,500 OpenFakeTiny images (2,001 fit + 499 calibration)
-  improves held-out 2025-2026 generator AUROC to 0.9632 and TPR at 1% FPR to
-  0.6108 in a single fixed split; the gain is concentrated in families
-  represented in training (new-family AUROC 0.9034).
+- A generator-disjoint modern branch trained on 2,500 OpenFakeTiny images
+  (2,001 fit + 499 calibration) improves held-out 2025-2026 generator AUROC to
+  0.9592 ± 0.0036 and TPR at 1% FPR to 0.5836 ± 0.0339 across five seeds; the
+  gain is concentrated in families represented in training (new-family AUROC
+  0.9084 ± 0.0068).
 - A supervised legacy-vs-modern router separates the two evaluated domains at
   AUROC 0.9985 and enables explicit abstention (2.31% on the mixed test set).
 
