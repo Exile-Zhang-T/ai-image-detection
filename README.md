@@ -19,6 +19,7 @@ unstable unless shard-level uncertainty is reported.
 | 6-page CVPR-style report | [`paper/main.pdf`](paper/main.pdf) |
 | 13-slide presentation (v5) | [`presentation/out/CV_AI_Image_Detection_Talk_v5.pptx`](presentation/out/CV_AI_Image_Detection_Talk_v5.pptx) |
 | Presentation script and Q&A (v5) | [`presentation/CV_Team17_Presentation_Script_and_QA_v5.md`](presentation/CV_Team17_Presentation_Script_and_QA_v5.md) |
+| Presentation PDF backup (v5) | [`presentation/out/CV_AI_Image_Detection_Talk_v5.pdf`](presentation/out/CV_AI_Image_Detection_Talk_v5.pdf) |
 | Experiment log | [`docs/results-2026-10-18.md`](docs/results-2026-10-18.md) |
 | Verification record | [`docs/verification.md`](docs/verification.md) |
 | Theory notes | [`docs/theory.md`](docs/theory.md) |
