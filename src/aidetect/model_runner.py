@@ -132,6 +132,14 @@ class FrozenDetector:
         )
         return clip_feature, dino_feature
 
+    def extract_features(self, image_path: str | Path) -> tuple[np.ndarray, np.ndarray]:
+        """Public feature extraction for multi-branch system consumers.
+
+        Returns the CLIP layer-10 CLS features and the DINOv2 mean patch-token
+        features, both produced with the frozen preprocessing contract.
+        """
+        return self._extract_features(image_path)
+
     def predict(self, image_path: str | Path) -> dict:
         clip_features, dino_features = self._extract_features(image_path)
         score = float(

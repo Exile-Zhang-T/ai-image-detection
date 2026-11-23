@@ -90,6 +90,61 @@ generators. A routed CIFAKE-trained specialist is a validated fix for the
 32x32 regime after removing 378 exact train/test duplicates; it is not a
 zero-shot or universal improvement.
 
+## Modern-generator branch (2026-11-24)
+
+The frozen legacy detector is trained on WildFake (2022-2023 generator
+families). A separate CLIP-only branch was trained on OpenFakeTiny's
+generator-disjoint core_train + core_validation rows (1,250 + 1,250), with a
+label x family stratified 80/20 fit/calibration split, 5-fold C selection on
+fit only, and temperature-calibrated on the calibration split. The core_test
+split was untouched.
+
+| Evaluation | AUROC [95% CI] | TPR@1% FPR [95% CI] |
+|---|---:|---:|
+| OpenFakeTiny core_test (2025-2026 generators) | **0.9632** [0.9547, 0.9714] | **0.6108** [0.5090, 0.6798] |
+| OpenFakeTiny Reddit | 0.8313 [0.8058, 0.8570] | 0.3490 [0.2343, 0.4294] |
+| core_test, seen families (543 fakes) | 0.9704 | 0.6354 |
+| core_test, new families (66 fakes) | 0.9034 | 0.4091 |
+| WildFake test (legacy domain) | 0.6550 | 0.1840 |
+
+The branch is a **modern-family coverage** improvement, not a universal
+detector: the gain is concentrated in families represented in training, and the
+branch collapses on the legacy WildFake domain. It must be routed, not used as a
+drop-in replacement. Evidence:
+`experiments/system/openfake_modern_branch.json`; documented in
+`docs/MODERN_BRANCH.md`. This is a single fixed split; five-seed replication is
+still pending.
+
+## Routed system kernel (2026-11-24)
+
+The kernel routes each image to the branch whose evidence covers it:
+
+- max side <= 32 -> CIFAKE 32x32 specialist;
+- router logit < -1 -> frozen legacy CLIP+DINO fusion;
+- router logit > +1 -> modern CLIP branch;
+- router logit in [-1, +1] -> `abstain`.
+
+The router is a supervised legacy-vs-modern fingerprint trained on WildFake
+train and OpenFakeTiny core_train, calibrated on the corresponding validation
+splits, and evaluated once on the held-out test splits. Held-out evidence:
+
+| Domain | Route | Branch AUROC | Branch TPR@1% | Coverage | TPR at threshold | FPR at threshold |
+|---|---|---|---:|---:|---:|---:|
+| WildFake test (legacy) | legacy 98.5% | 0.9761 | 0.6837 | 98.6% | 0.6813 | 0.82% |
+| OpenFakeTiny core_test | modern 93.6% | 0.9632 | 0.6108 | 94.6% | 0.4269 | 1.03% |
+| OpenFakeTiny Reddit | modern 96.6% | 0.8313 | 0.3490 | 97.0% | 0.3065 | 0.92% |
+| CIFAKE 32x32 | specialist | 0.9945 | 0.9022 | 100% | 0.8983 | 0.97% |
+
+Router held-out metrics: domain AUROC 0.9985, route accuracy 0.9746, abstain
+rate 2.31%. Evidence: `experiments/system/system_eval.json`; contract and
+artifacts in `docs/SYSTEM_KERNEL.md`.
+
+The OpenFake/Reddit legacy fallback uses CLIP only because DINO mean features
+are not cached for those datasets; the deployed kernel uses the full fusion.
+Reddit calibrated ECE is 0.2592, so calibration is an in-domain statement, not a
+cross-domain guarantee. The router is a two-domain fingerprint, not a universal
+OOD detector.
+
 ## Strict real-source holdout
 
 The old LORSO number is retracted. Corrected five-seed AUROC:
@@ -135,6 +190,12 @@ Safe:
   be treated as solved.
 - Source/content controls explain a substantial fraction of apparent gains.
 - The real-world Reddit distribution remains materially harder.
+- A generator-disjoint modern branch trained on about 1.2k OpenFakeTiny images
+  improves held-out 2025-2026 generator AUROC to 0.9632 and TPR at 1% FPR to
+  0.6108 in a single fixed split; the gain is concentrated in families
+  represented in training (new-family AUROC 0.9034).
+- A supervised legacy-vs-modern router separates the two evaluated domains at
+  AUROC 0.9985 and enables explicit abstention (2.31% on the mixed test set).
 
 Not safe:
 
@@ -144,4 +205,7 @@ Not safe:
 - "All LORSO AUROCs exceed 0.96."
 - "The diffusion residual is a new primary mechanism."
 - "The detector generalises to arbitrary public AI-image datasets."
+- "The modern branch solves arbitrary new generators."
+- "The router is a universal OOD detector or can route arbitrary new domains."
+- "The routed system is already production-deployed or cross-domain calibrated."
 - "0.0992 is seed variance." It is cross-generator dispersion for seed-0 LOGO.

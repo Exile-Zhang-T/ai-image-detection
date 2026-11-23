@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-23T23:44:15.939194+00:00",
+  "purpose": "Fit a supervised legacy-vs-modern domain router for the routed detector kernel.",
+  "protocol": {
+    "wildfake_train": 20984,
+    "wildfake_validation": 4508,
+    "wildfake_test": 4508,
+    "openfake_train": 1250,
+    "openfake_validation": 1250,
+    "openfake_test": 1250,
+    "train": "WildFake train vs OpenFakeTiny core_train",
+    "validation": "WildFake validation vs OpenFakeTiny core_validation",
+    "test": "WildFake test vs OpenFakeTiny core_test",
+    "test_used_for_selection": false,
+    "thresholds": "absolute logit margin around 0.5; fixed before test",
+    "temperature": "NLL temperature scaling on validation",
+    "selected_c": 0.001,
+    "c_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "seed": 0
+  },
+  "cv": [
+    {
+      "C": 0.001,
+      "validation_domain_auroc": 0.9990983141082519
+    },
+    {
+      "C": 0.01,
+      "validation_domain_auroc": 0.9989962732919255
+    },
+    {
+      "C": 0.1,
+      "validation_domain_auroc": 0.9985176574977819
+    },
+    {
+      "C": 1.0,
+      "validation_domain_auroc": 0.9978097604259094
+    },
+    {
+      "C": 10.0,
+      "validation_domain_auroc": 0.9976713398402839
+    }
+  ],
+  "validation": {
+    "domain_auroc": 0.9990983141082519,
+    "temperature": 0.5437756538312386,
+    "low_threshold": 0.13717034972503173,
+    "high_threshold": 0.8628296502749683,
+    "low_logit": -1.0,
+    "high_logit": 1.0
+  },
+  "test": {
+    "auroc": 0.998514463176575,
+    "route_accuracy": 0.9746439736019451,
+    "route_abstain": 0.023098298020145885,
+    "wildfake_test": {
+      "n": 4508,
+      "p_modern_mean": 0.008227950850983165,
+      "p_modern_median": 0.00010005368951092355,
+      "p_modern_p01": 1.4861068634203887e-07,
+      "p_modern_p99": 0.1982804068473793,
+      "logit_mean": -4.919711853397682,
+      "logit_p01": -8.549215901702745,
+      "logit_p99": -0.7596976859143748,
+      "route_legacy": 0.9853593611357586,
+      "route_modern": 0.00022182786157941438,
+      "route_unknown": 0.014418811002661935
+    },
+    "openfake_core_test": {
+      "n": 1250,
+      "p_modern_mean": 0.9653604203621675,
+      "p_modern_median": 0.9995240593136121,
+      "p_modern_p01": 0.16769500262493625,
+      "p_modern_p99": 0.9999995173944857,
+      "logit_mean": 4.049433490008481,
+      "logit_p01": -0.8712137537959933,
+      "logit_p99": 7.91002860525413,
+      "route_legacy": 0.0096,
+      "route_modern": 0.936,
+      "route_unknown": 0.0544
+    }
+  },
+  "reddit": {
+    "n": 1250,
+    "p_modern_mean": 0.9799347136435548,
+    "p_modern_median": 0.9998173591184987,
+    "p_modern_p01": 0.3182652191506118,
+    "p_modern_p99": 0.9999997251782461,
+    "logit_mean": 4.6076668779500825,
+    "logit_p01": -0.41432769071322184,
+    "logit_p99": 8.215022526422977,
+    "route_legacy": 0.004,
+    "route_modern": 0.9656,
+    "route_unknown": 0.0304
+  },
+  "artifact": {
+    "path": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/domain_router_legacy_vs_modern_v1.npz",
+    "sha256": "09a21303fb90573e2e85a10b7aa1edc521ddc892f87a725bed7b1ae1dd65cf0d",
+    "model_version": "domain-router-legacy-vs-modern-v1"
+  },
+  "claim_boundary": [
+    "The router separates the two evaluated domains; it is a domain fingerprint, not a universal OOD detector.",
+    "Unknown domains must not be forced into either branch.",
+    "Router training uses the provided train/validation splits; test is untouched."
+  ]
+}

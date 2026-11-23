@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-23T23:44:27.067636+00:00",
+  "purpose": "Fit one temperature for the frozen legacy fusion score.",
+  "protocol": {
+    "train": 20984,
+    "validation": 4508,
+    "test": 4508,
+    "temperature_fit_on": "validation only, NLL",
+    "test_used_for_fitting": false,
+    "seed": 0
+  },
+  "temperature": 0.6708874555529794,
+  "validation": {
+    "n": 4508,
+    "auroc": 0.97847189229943,
+    "ece_raw": 0.0539672775175066,
+    "ece_calibrated": 0.030915015970286633,
+    "threshold_raw": 0.8605600703803945,
+    "threshold_calibrated": 0.9377747767771173,
+    "tpr_at_frozen_threshold": 0.6785714285714286,
+    "fpr_at_frozen_threshold": 0.010025062656641603
+  },
+  "test": {
+    "n": 4508,
+    "auroc": 0.976056857459583,
+    "ece_raw": 0.05326389336368486,
+    "ece_calibrated": 0.028053102187712557,
+    "threshold_raw": 0.8605600703803945,
+    "threshold_calibrated": 0.9377747767771173,
+    "tpr_at_frozen_threshold": 0.6830357142857143,
+    "fpr_at_frozen_threshold": 0.009398496240601503
+  },
+  "artifact": {
+    "path": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/legacy_calibration_v1.npz",
+    "sha256": "cbf0037933a23cff01e6410ec8e58e671b596ffe0bf75ec20f3cbfd5c740df9d",
+    "model_version": "legacy-calibration-v1"
+  }
+}
