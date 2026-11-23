@@ -97,7 +97,7 @@
 
 ### 幻灯 9｜Jinzhang｜4:50–5:35｜系统改动 4：现代生成器分支
 
-第二个分支是现代生成器分支。数据是 OpenFakeTiny 的 generator-disjoint `core_train + core_validation`，大约 1.2k 张；80/20 分 fit/calibration，5-fold 选 C，temperature scaling 在 calibration 上做；`core_test` 完全不参与拟合和选择。
+第二个分支是现代生成器分支。数据是 OpenFakeTiny 的 generator-disjoint `core_train + core_validation`，共 2,500 张（2,001 fit + 499 calibration）；80/20 分 fit/calibration，5-fold 选 C，temperature scaling 在 calibration 上做；`core_test` 完全不参与拟合和选择。
 
 结果：OpenFakeTiny 2025–2026 `core_test` 从 legacy CLIP 的 **0.847 / 0.391** 提到 **0.963 / 0.611**；Reddit 从 **0.638 / 0.090** 提到 **0.831 / 0.349**。
 
@@ -132,7 +132,7 @@
 
 1. **Benchmark construction 可以主导结论**。四类混杂因素让 AUROC 变动 0.07–0.51，比很多模型改进都大。
 2. **Domain shift 才是真问题**。分布内 0.976，CIFAKE 只有 0.579；一个 AUROC 不能代表可部署性。
-3. **Data coverage beats architecture**。1.2k 张现代生成器图片，把 modern AUROC 从 0.847 提到 0.963；这比继续调 probe 有效得多。
+3. **Data coverage beats architecture**。2.5k 张现代生成器图片（2,001 张 fit），把 modern AUROC 从 0.847 提到 0.963；这比继续调 probe 有效得多。
 4. **一个域里强的分支，在另一个域会崩**。现代分支在 WildFake 只有 0.655；所以 routing/abstention 是一等公民，不是补丁。
 5. **Calibration 是域内性质**。Reddit 上 ECE 0.259，core_test 是 0.076；不能把一个 score 当跨域概率卖。
 
@@ -164,7 +164,7 @@
 
 ## 4. 一分钟压缩版
 
-我们把 AI 图像检测当系统做，而不是当分类器做。先建立可审计评测，发现 0.99 很大一部分来自 benchmark；冻结的 CLIP+DINO 基线分布内有 0.976，但在 CIFAKE 只有 0.579、Synthbuster 只有 0.682、现代生成器 0.847。诊断后我们做了三个系统改动：32px 专用分支把 CIFAKE 从 0.584 提到 0.995；1.2k 现代生成器数据把 modern AUROC 从 0.847 提到 0.963；legacy-vs-modern 域路由达到 0.9985，带内拒判 2.31%。我们学到的是：benchmark 会骗人、domain shift 才是真问题、data coverage 比架构更有效、强分支会跨域崩、calibration 是域内性质。
+我们把 AI 图像检测当系统做，而不是当分类器做。先建立可审计评测，发现 0.99 很大一部分来自 benchmark；冻结的 CLIP+DINO 基线分布内有 0.976，但在 CIFAKE 只有 0.579、Synthbuster 只有 0.682、现代生成器 0.847。诊断后我们做了三个系统改动：32px 专用分支把 CIFAKE 从 0.584 提到 0.995；2.5k 现代生成器数据把 modern AUROC 从 0.847 提到 0.963；legacy-vs-modern 域路由达到 0.9985，带内拒判 2.31%。我们学到的是：benchmark 会骗人、domain shift 才是真问题、data coverage 比架构更有效、强分支会跨域崩、calibration 是域内性质。
 
 ---
 
@@ -211,7 +211,7 @@ A：validation real scores 的第 99 百分位，目标是在分布内把 FPR �
 A：原始 score 不是校准概率。我们单独拟合了 temperature calibration，`calibrated_probability` 只在有 calibration artifact 的分支返回；32px specialist 返回 null，并标注 `calibration: unavailable`。
 
 **Q13：现代分支怎么训练的？**  
-A：OpenFakeTiny generator-disjoint `core_train + core_validation`，约 1.2k 张；80/20 fit/calibration；5-fold 选 C；temperature 在 calibration 上拟合；`core_test` 完全不参与拟合、选 C、选阈值。单固定 split，bootstrap CI 已有，5-seed 还没做。
+A：OpenFakeTiny generator-disjoint `core_train + core_validation`，共 2,500 张（2,001 fit + 499 calibration）；80/20 fit/calibration；5-fold 选 C；temperature 在 calibration 上拟合；`core_test` 完全不参与拟合、选 C、选阈值。单固定 split，bootstrap CI 已有，5-seed 还没做。
 
 **Q14：路由是怎么训练的？**  
 A：legacy = WildFake train，modern = OpenFakeTiny core_train；validation 校准；test 不碰。输入是 CLIP L10，输出是 legacy-vs-modern 的 logit；logit 在 [-1, +1] 带内 abstain。域 AUROC 0.9985，路由准确率 97.46%。
@@ -260,7 +260,7 @@ A：这是混合 held-out 上的 router abstain，不是所有不确定性的上
 A：当前会落在 router 的 unknown 带或误路由。正确做法是目标域标注 + calibration + few-shot probe；没有目标域证据时，系统应该 abstain，而不是硬猜。
 
 **Q28：为什么不直接训练一个更大的模型？**  
-A：外部失败首先是数据覆盖和域问题，不是容量问题。1.2k 现代数据把 modern AUROC 提高 0.116；继续调 legacy probe 不会解决 FLUX/32px。更大模型是下一步，但不能替代路由和评测。
+A：外部失败首先是数据覆盖和域问题，不是容量问题。2.5k 现代数据（2,001 张 fit）把 modern AUROC 提高 0.116；继续调 legacy probe 不会解决 FLUX/32px。更大模型是下一步，但不能替代路由和评测。
 
 **Q29：隐私和版权？**  
 A：不重新分发原始图片；只发布代码、配置、聚合结果和受控 artifact。部分数据集 license 未声明，训练数据权利链没有完全闭合，所以系统定位是审核辅助，不单独裁决。
