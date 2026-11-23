@@ -6,6 +6,7 @@ paper-v1 projected-CLIP table. v0.3 (2026-11-06) corrected the shard-scope and
 preprocessing labels after PR #5.
 Owner: ZHANG, Bingkun [BK]. Plan: `docs/ablation-plan.md`.
 Machine-readable source: `results/ablation_summary.json`.
+11/22 final status: `docs/ablation-final.md` (Panel A final; WildFake S5/S6 five-seed complete). GenImage S5/S6 remain out of scope.
 
 This file is the human-readable table for the Nov 9 milestone. It is **not** the
 final paper table: the final table will use `research-handoff-wildfake-30k` and the
@@ -104,8 +105,9 @@ artifact (768/1152-d). Do not merge those two representations or tables.
 Protocol: `research-handoff-wildfake-30k`, `wildfake-70-15-15`, seed 0 for the
 freeze evaluation. Condition: CLIP canonical 128/Lanczos/q90; DINO native. Cache
 identity: `index == arange(30000)`; the exporter rejects non-covering or duplicate
-indices and reorders non-identity permutations (`abf33f8`). This identity
-statement does not cover `wildfake_dino_canon_mean.npz` (S6). This is W-SEEN
+indices and reorders non-identity permutations (`abf33f8`). The canonical cache was
+independently verified on 2026-11-21: 30,000 rows, `index == arange(30000)`, and
+aligned labels/groups/conditions. This is W-SEEN
 (in-distribution), not LOGO. Do not compare it with the GenImage table above.
 
 ## 5. Reproduction
@@ -145,6 +147,7 @@ the frozen bundle; the single-key harness above is not sufficient.
 - S4 row alignment: `UNVERIFIED`.
 - Three-shard acquisition path: `scripts/fetch_data.py` implements only `--pilot`
   (shard 0); not reproducible from tracked code.
-- `wildfake_dino_canon_mean.npz` index base: pending JT confirmation.
+- `wildfake_dino_canon_mean.npz` index base: confirmed identity on 2026-11-21;
+  five-seed S6 result is in `docs/ablation-final.md`.
 - `MODEL_FREEZE.md` is on main (merged via PR #4); `data-manifest.md` is still on
   PR #5. Update that link after #5 merges.
