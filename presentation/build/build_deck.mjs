@@ -191,95 +191,93 @@ function note(slide, value, y = 610) {
 // ---------------------------------------------------------------- slide 8
 {
   const s = slideBase(8, "Method");
-  title(s, "A frozen two-backbone detector");
+  title(s, "The frozen detector combines two representations with late fusion");
   const cols = [
-    { x: M, head: "CLIP ViT-B/32", body: "Layer 10 CLS\n512 dimensions" },
-    { x: M + 260, head: "DINOv2-small", body: "Patch-token std\n384 dimensions" },
-    { x: M + 520, head: "Concatenate", body: "896 dimensions\nno PCA" },
-    { x: M + 780, head: "Linear probe", body: "L2 logistic regression\nbalanced classes" },
+    { x: M, head: "CLIP L10", body: "Canonical 128×128\nJPEG-90\n768-d CLS" },
+    { x: M + 260, head: "DINOv2-small", body: "Native RGB\n384-d patch mean" },
+    { x: M + 520, head: "Two probes", body: "Independent scalers\nC = 0.01 / 1.0" },
+    { x: M + 780, head: "50:50 fusion", body: "Mean branch scores\nthreshold 0.86056" },
   ];
   for (const c of cols) {
     box(s, { x: c.x, y: 250, w: 220, h: 2, fill: BLUE });
     text(s, { x: c.x, y: 272, w: 220, h: 40, value: c.head, size: 19, bold: true, color: BLUE });
-    text(s, { x: c.x, y: 322, w: 220, h: 80, value: c.body, size: 16, color: MUTED, leading: 1.35 });
+    text(s, { x: c.x, y: 322, w: 220, h: 100, value: c.body, size: 16, color: MUTED, leading: 1.35 });
   }
-  text(s, { x: M, y: 475, w: CW, h: 120, value: "Both backbones stay frozen. Only the final linear probe is trained. This is deliberate: it isolates what the representation carries and avoids fine-tuning the benchmark.", size: 20, color: INK, leading: 1.4 });
+  text(s, { x: M, y: 470, w: CW, h: 110, value: "Both backbones remain frozen. The threshold is the 99th percentile of validation real-image scores. The CLI reports model_score and leaves calibrated_probability null.", size: 20, color: INK, leading: 1.4 });
+  note(s, "Frozen artifact: clipdino_mean_latefusion_v1. In-distribution test AUROC 0.9761 and TPR at 1% FPR 0.6837.");
 }
 
 // ---------------------------------------------------------------- slide 9
 {
   const s = slideBase(9, "Results");
-  title(s, "Fusion is the one component that replicates on both unseen generators");
+  title(s, "Native DINO preprocessing beats the canonical control on all five seeds");
   const rows = [
-    ["System", "Seen", "ADM", "GLIDE"],
-    ["CLIP layer 10", "0.999", "0.850", "0.851"],
-    ["DINOv2 patch std", "0.972", "0.767", "0.652"],
-    ["Concatenation", "0.999", "0.877", "0.866"],
+    ["System", "Val AUROC", "Test AUROC", "TPR @ 1% FPR"],
+    ["S5 · native DINO mean", "0.9768 ± 0.0011", "0.9768 ± 0.0025", "0.6760 ± 0.0364"],
+    ["S6 · canonical DINO mean", "0.9711 ± 0.0013", "0.9707 ± 0.0029", "0.5607 ± 0.0520"],
+    ["S6 minus S5", "—", "−0.0061 ± 0.0007", "−0.1152"],
   ];
-  table(s, { x: M, y: 215, w: CW, rows: 4, values: rows, rowH: 62, size: 18 });
-  text(s, { x: M, y: 500, w: CW, h: 90, value: "Paired bootstrap over 5 seeds: +0.026 on ADM (p < 0.001) and +0.013 on GLIDE (p = 0.002).", size: 21, bold: true, color: GREEN });
-  note(s, "Three data shards pooled: 9,000 real images, 12,000 BigGAN, 9,000 per unseen generator.");
+  table(s, { x: M, y: 215, w: CW, rows: 4, values: rows, rowH: 70, size: 16, colTracks: [ {mode:"fr",value:2.1}, {mode:"fr",value:1.2}, {mode:"fr",value:1.2}, {mode:"fr",value:1.2} ] });
+  text(s, { x: M, y: 500, w: CW, h: 90, value: "Canonicalising the DINO branch loses 0.0061 AUROC and 11.52 percentage points of TPR at 1% FPR.", size: 21, bold: true, color: GREEN, leading: 1.35 });
+  note(s, "WildFake 30k, group × condition 70/15/15, five seeds with refit per seed. This is an in-distribution comparison, not LOGO.");
 }
 
 // ---------------------------------------------------------------- slide 10
 {
-  const s = slideBase(10, "The methodological result");
-  title(s, "Shard variance is 7-10× larger than seed variance");
-  s.charts.add("bar", {
-    position: { left: M, top: 205, width: 720, height: 370 },
-    categories: ["ADM", "GLIDE", "Seen"],
-    series: [
-      { name: "Seed std", values: [0.014, 0.004, 0.0001], fill: "#B7C7D9" },
-      { name: "Shard std", values: [0.077, 0.068, 0.0004], fill: ACCENT },
-    ],
-    hasLegend: true,
-    dataLabels: { showValue: true, position: "outEnd", numberFormatCode: "0.000" },
-    yAxis: { min: 0.0, max: 0.10, numberFormatCode: "0.00", majorGridlines: { style: "solid", fill: RULE, width: 1 } },
-  });
-  text(s, { x: M + 750, y: 240, w: 380, h: 260, value: "Per-shard ADM AUROC: 0.857, 0.819, 0.678. Per-shard GLIDE: 0.939, 0.816, 0.781. Random seeds cannot reveal this. Data shards can.", size: 18, color: MUTED, leading: 1.4 });
-  note(s, "Report variance across data shards, not only across random seeds.");
+  const s = slideBase(10, "Generalisation");
+  title(s, "Cross-generator evidence is strong on average and uneven by domain");
+  const rows = [
+    ["Evaluation", "Protocol", "AUROC"],
+    ["WildFake 26-generator macro", "Strict LOGO, 5 seeds", "0.9346 ± 0.0992"],
+    ["WildFake GAN macro", "Strict LOGO, 5 seeds", "0.8421 ± 0.1712"],
+    ["WildFake diffusion macro", "Strict LOGO, 5 seeds", "0.9634 ± 0.0254"],
+    ["Independent StyleGAN3", "External transfer", "0.708"],
+    ["OpenFake Reddit", "External transfer", "0.599"],
+    ["Strict real-source holdout · LAION-5B", "Corrected LORSO", "0.5794 ± 0.0123"],
+  ];
+  table(s, { x: M, y: 205, w: CW, rows: 7, values: rows, rowH: 54, size: 16, colTracks: [ {mode:"fr",value:2.0}, {mode:"fr",value:1.35}, {mode:"fr",value:1.0} ] });
+  note(s, "Source: docs/FINAL_RESULTS.md. Protocols differ, so compare trends within each row family rather than across every number.");
 }
 
 // ---------------------------------------------------------------- slide 11
 {
-  const s = slideBase(11, "Robustness");
-  title(s, "The fused detector is stable under the four required degradations");
+  const s = slideBase(11, "Failure boundaries");
+  title(s, "Strong aggregate results do not remove domain-specific failure");
   const rows = [
-    ["Condition", "Seen", "ADM", "GLIDE"],
-    ["Clean", "0.995", "0.805", "0.909"],
-    ["JPEG q70", "0.995", "0.811", "0.916"],
-    ["2× downsampling", "0.994", "0.835", "0.903"],
-    ["Gaussian blur", "0.991", "0.832", "0.897"],
-    ["Gaussian noise", "0.994", "0.805", "0.921"],
+    ["Boundary", "Observed evidence"],
+    ["High-quality GAN faces", "StyleGAN LOGO 0.5315"],
+    ["Real-source shift", "LAION-5B LORSO 0.5794"],
+    ["Social-media distribution", "OpenFake Reddit 0.599"],
+    ["Historical provenance", "GenImage row identity and producer revisions remain UNVERIFIED"],
   ];
-  table(s, { x: M, y: 205, w: CW, rows: 6, values: rows, rowH: 50, size: 17 });
-  text(s, { x: M, y: 540, w: CW, h: 60, value: "Every change is within ±0.03 AUROC.", size: 24, bold: true, color: GREEN });
-  note(s, "Train on clean images; apply the degradation to the native image at test time. 800 images per source.");
+  table(s, { x: M, y: 210, w: CW, rows: 5, values: rows, rowH: 70, size: 17, colTracks: [ {mode:"fr",value:1.1}, {mode:"fr",value:2.5} ] });
+  text(s, { x: M, y: 585, w: CW, h: 60, value: "A frozen detector with 0.93 LOGO macro remains a bounded specialist, not a universal verifier.", size: 21, bold: true, color: ACCENT });
 }
 
 // ---------------------------------------------------------------- slide 12
 {
   const s = slideBase(12, "Calibration");
-  title(s, "Confidence does not transfer with the threshold");
+  title(s, "The frozen threshold defines an operating point, not a probability");
   const rows = [
-    ["", "Seen", "ADM", "GLIDE"],
-    ["Expected calibration error", "0.004", "0.510", "0.540"],
-    ["Accuracy at threshold 0.5", "0.991", "0.473", "0.440"],
-    ["Mean predicted confidence", "0.572", "0.230", "0.200"],
+    ["Quantity", "Frozen value"],
+    ["Threshold rule", "99th percentile of validation-real scores"],
+    ["Threshold", "0.8605600703803945"],
+    ["In-distribution FPR", "0.9398%"],
+    ["In-distribution TPR", "68.30%"],
+    ["CLI output", "model_score · calibrated_probability: null"],
   ];
-  table(s, { x: M, y: 215, w: CW, rows: 4, values: rows, rowH: 64, size: 17 });
-  text(s, { x: M, y: 480, w: CW, h: 100, value: "AUROC stays at 0.877 and 0.866, but the default threshold places unseen fakes below 0.5. Ranking survives; confidence does not.", size: 21, bold: true, color: ACCENT, leading: 1.35 });
-  text(s, { x: M, y: 548, w: CW, h: 50, value: "A 30% target calibration set with isotonic regression restores ECE to 0.02-0.03 and accuracy to 0.83-0.84.", size: 17, bold: true, color: GREEN });
+  table(s, { x: M, y: 205, w: CW, rows: 6, values: rows, rowH: 58, size: 17, colTracks: [ {mode:"fr",value:1.0}, {mode:"fr",value:2.3} ] });
+  text(s, { x: M, y: 570, w: CW, h: 65, value: "Across generator or domain shift, ranking may hold while the probability meaning does not. Recalibrate on the target population before deployment.", size: 20, bold: true, color: ACCENT, leading: 1.3 });
 }
 
 // ---------------------------------------------------------------- slide 13
 {
   const s = slideBase(13, "Takeaway");
-  title(s, "Ask what the benchmark measures, and on how many independent samples");
+  title(s, "Benchmark construction and evaluation scope determine the conclusion");
   const items = [
-    ["1", "Benchmark construction can dominate the result.", "Container, resolution, resampling and real-domain pairing each changed AUROC by more than a typical model gain."],
-    ["2", "On matched data, a frozen CLIP + DINOv2 fusion generalises.", "0.877 on ADM and 0.866 on GLIDE, pooled over three shards, with replicated paired-bootstrap gains."],
-    ["3", "Report shard-level uncertainty.", "Shard variation is 7-10× seed variation. Seed-only error bars understate the uncertainty by an order of magnitude."],
+    ["1", "Construction can dominate the apparent detector advantage.", "Container, resolution, resampling and real-domain pairing each changed AUROC by more than a typical model gain."],
+    ["2", "Native DINO features improve the final five-seed in-distribution result.", "S5 reaches 0.9768 AUROC and 0.6760 TPR at 1% FPR. The canonical control trails on every seed."],
+    ["3", "Cross-generator performance remains bounded and protocol-specific.", "Strict LOGO macro is 0.9346 ± 0.0992. StyleGAN, Reddit and real-source holdouts expose clear failure boundaries."],
   ];
   let y = 220;
   for (const [n, head, detail] of items) {
@@ -291,7 +289,7 @@ function note(slide, value, y = 610) {
 }
 
 // ---------------------------------------------------------------- export
-const buildRoot = "/Users/zhangjintong/HKUST/ai-image-detection/presentation/build";
+const buildRoot = path.resolve("presentation/build");
 const outDir = path.join(buildRoot, "renders");
 await fs.mkdir(outDir, { recursive: true });
 for (const [index, slide] of presentation.slides.items.entries()) {
