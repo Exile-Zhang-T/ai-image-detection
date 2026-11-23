@@ -99,9 +99,9 @@
 
 第二个分支是现代生成器分支。数据是 OpenFakeTiny 的 generator-disjoint `core_train + core_validation`，共 2,500 张（2,001 fit + 499 calibration）；80/20 分 fit/calibration，5-fold 选 C，temperature scaling 在 calibration 上做；`core_test` 完全不参与拟合和选择。
 
-结果：OpenFakeTiny 2025–2026 `core_test` 从 legacy CLIP 的 **0.847 / 0.391** 提到 **0.963 / 0.611**；Reddit 从 **0.638 / 0.090** 提到 **0.831 / 0.349**。
+结果：OpenFakeTiny 2025–2026 `core_test` 从 legacy CLIP 的 **0.847 / 0.391** 提到 **0.959 ± 0.004 / 0.584 ± 0.034**（5 seeds 均值 ± SD；production artifact 是 seed 0，0.963 / 0.611）；Reddit 从 **0.638 / 0.090** 提到 **0.823 ± 0.008 / 0.311 ± 0.033**。
 
-但边界也要讲清楚：在只有 66 张的全新 family 上，AUROC 只从 0.888 到 0.903，TPR@1% 从 0.364 到 0.409；而且这个分支在旧 WildFake 域上掉到 0.655。
+但边界也要讲清楚：在只有 66 张的全新 family 上，AUROC 只从 0.888 到 0.908 ± 0.007，TPR@1% 从 0.364 到 0.367 ± 0.035；而且这个分支在旧 WildFake 域上掉到 0.655。
 
 所以它是 **modern-family coverage** 的改进，不是通用检测器；必须路由，不能替换。
 
@@ -120,7 +120,7 @@
 把四个域放在一起看：
 
 - WildFake legacy：legacy 路由 98.5%，AUROC 0.976，TPR@1% 0.684，coverage 98.6%，固定阈值下 TPR 68.1%；
-- OpenFake 2025–26：modern 路由 93.6%，AUROC 0.963，TPR@1% 0.611，coverage 94.6%，固定阈值下 TPR 42.7%；
+- OpenFake 2025–26：modern 路由 93.6%，AUROC 0.963（seed-0 artifact；5-seed mean 0.959 ± 0.004），TPR@1% 0.611，coverage 94.6%，固定阈值下 TPR 42.7%；
 - OpenFake Reddit：modern 路由 96.6%，AUROC 0.831，TPR@1% 0.349，coverage 97.0%，固定阈值下 TPR 30.7%；
 - CIFAKE 32×32：specialist，AUROC 0.995，TPR@1% 0.902，coverage 100%，固定阈值下 TPR 89.8%。
 
@@ -132,7 +132,7 @@
 
 1. **Benchmark construction 可以主导结论**。四类混杂因素让 AUROC 变动 0.07–0.51，比很多模型改进都大。
 2. **Domain shift 才是真问题**。分布内 0.976，CIFAKE 只有 0.579；一个 AUROC 不能代表可部署性。
-3. **Data coverage beats architecture**。2.5k 张现代生成器图片（2,001 张 fit），把 modern AUROC 从 0.847 提到 0.963；这比继续调 probe 有效得多。
+3. **Data coverage beats architecture**。2.5k 张现代生成器图片（2,001 张 fit），5 seeds 把 modern AUROC 从 0.847 提到 0.959 ± 0.004；这比继续调 probe 有效得多。
 4. **一个域里强的分支，在另一个域会崩**。现代分支在 WildFake 只有 0.655；所以 routing/abstention 是一等公民，不是补丁。
 5. **Calibration 是域内性质**。Reddit 上 ECE 0.259，core_test 是 0.076；不能把一个 score 当跨域概率卖。
 
@@ -142,9 +142,9 @@
 
 我们的系统现在是一个 **functional kernel v1**：三个分支加一个 router；88 个测试通过；所有 artifact 有版本和 hash；决策契约里有 `ai / real / abstain`。
 
-证据是：分布内 0.976；现代 0.963；32px 0.995；混合测试 abstain 2.31%。
+证据是：分布内 0.976；现代 0.959 ± 0.004（5 seeds）；32px 0.995；混合测试 abstain 2.31%。
 
-下一步：现代分支的 5-seed 复现；Synthbuster+ 的二次验证；目标域 calibration；人工复核和监控；最后才是 HTTP service 和部署。
+下一步：Synthbuster+ 的二次验证；目标域 calibration；人工复核和监控；最后才是 HTTP service 和部署。
 
 一句话：**一个可信的检测器，不是分数最高的分类器，而是一个知道自己的域、并且敢说“我不知道”的系统。**
 
@@ -164,7 +164,7 @@
 
 ## 4. 一分钟压缩版
 
-我们把 AI 图像检测当系统做，而不是当分类器做。先建立可审计评测，发现 0.99 很大一部分来自 benchmark；冻结的 CLIP+DINO 基线分布内有 0.976，但在 CIFAKE 只有 0.579、Synthbuster 只有 0.682、现代生成器 0.847。诊断后我们做了三个系统改动：32px 专用分支把 CIFAKE 从 0.584 提到 0.995；2.5k 现代生成器数据把 modern AUROC 从 0.847 提到 0.963；legacy-vs-modern 域路由达到 0.9985，带内拒判 2.31%。我们学到的是：benchmark 会骗人、domain shift 才是真问题、data coverage 比架构更有效、强分支会跨域崩、calibration 是域内性质。
+我们把 AI 图像检测当系统做，而不是当分类器做。先建立可审计评测，发现 0.99 很大一部分来自 benchmark；冻结的 CLIP+DINO 基线分布内有 0.976，但在 CIFAKE 只有 0.579、Synthbuster 只有 0.682、现代生成器 0.847。诊断后我们做了三个系统改动：32px 专用分支把 CIFAKE 从 0.584 提到 0.995；2.5k 现代生成器数据把 modern AUROC 从 0.847 提到 0.959（5 seeds）；legacy-vs-modern 域路由达到 0.9985，带内拒判 2.31%。我们学到的是：benchmark 会骗人、domain shift 才是真问题、data coverage 比架构更有效、强分支会跨域崩、calibration 是域内性质。
 
 ---
 
@@ -211,7 +211,7 @@ A：validation real scores 的第 99 百分位，目标是在分布内把 FPR �
 A：原始 score 不是校准概率。我们单独拟合了 temperature calibration，`calibrated_probability` 只在有 calibration artifact 的分支返回；32px specialist 返回 null，并标注 `calibration: unavailable`。
 
 **Q13：现代分支怎么训练的？**  
-A：OpenFakeTiny generator-disjoint `core_train + core_validation`，共 2,500 张（2,001 fit + 499 calibration）；80/20 fit/calibration；5-fold 选 C；temperature 在 calibration 上拟合；`core_test` 完全不参与拟合、选 C、选阈值。单固定 split，bootstrap CI 已有，5-seed 还没做。
+A：OpenFakeTiny generator-disjoint `core_train + core_validation`，共 2,500 张（2,001 fit + 499 calibration）；80/20 fit/calibration；5-fold 选 C；temperature 在 calibration 上拟合；`core_test` 完全不参与拟合、选 C、选阈值。5 seeds 已完成：每 seed 重新 split/C/threshold/temperature；production artifact 用 seed 0（0.963 / 0.611）；5-seed mean 0.959 ± 0.004 / 0.584 ± 0.034。
 
 **Q14：路由是怎么训练的？**  
 A：legacy = WildFake train，modern = OpenFakeTiny core_train；validation 校准；test 不碰。输入是 CLIP L10，输出是 legacy-vs-modern 的 logit；logit 在 [-1, +1] 带内 abstain。域 AUROC 0.9985，路由准确率 97.46%。
@@ -222,7 +222,7 @@ A：是“域指纹”，不是通用 OOD。它在两个评测域上很强，但
 ### C. 数字与统计
 
 **Q16：最重要的数字是哪个？**  
-A：两条：分布内 0.9761/0.6837；外部 CIFAKE 0.579/0.0265。它们一起说明“高分不等于可部署”。系统改进后再加：现代 0.963/0.611，32px 0.995/0.902，路由 abstain 2.31%。
+A：两条：分布内 0.9761/0.6837；外部 CIFAKE 0.579/0.0265。它们一起说明“高分不等于可部署”。系统改进后再加：现代 0.959 ± 0.004 / 0.584 ± 0.034（5 seeds；seed-0 artifact 0.963/0.611），32px 0.995/0.902，路由 abstain 2.31%。
 
 **Q17：LOGO 0.9346 ± 0.0992 是五 seed 吗？**  
 A：不是。这是 1 个 LOGO fold seed；±0.0992 是 26 个 held-out generator AUROC 的总体标准差，不是 seed 方差。我们已经在 deck、FINAL_RESULTS 和问答稿里统一改口径。LORSO 才是 5 seeds。
@@ -233,8 +233,8 @@ A：WildFake 30k、group×condition 70/15/15、5 seeds、每 seed 独立 refit�
 **Q19：CIFAKE 到底是 0.579 还是 0.995？**  
 A：两个口径。冻结融合在**完整 20k test** 是 0.579；去重后的 clean test（10,000 real + 9,622 fake）上，冻结融合是 0.584，专用分支是 0.995。0.995 需要 CIFAKE train labels，不是 zero-shot。
 
-**Q20：现代分支 0.963 是不是说明现代生成器解决了？**  
-A：不是。0.963 是 OpenFakeTiny core_test 的 family-level 结果；只有 66 张全新 family 时 AUROC 0.903、TPR@1% 0.409，而且它在旧 WildFake 域掉到 0.655。它是 coverage 改进，不是通用解。
+**Q20：现代分支 0.959 是不是说明现代生成器解决了？**  
+A：不是。0.959 ± 0.004 是 OpenFakeTiny core_test 的 5-seed 结果（seed-0 artifact 0.963）；只有 66 张全新 family 时 AUROC 0.908 ± 0.007、TPR@1% 0.367 ± 0.035，而且它在旧 WildFake 域掉到 0.655。它是 coverage 改进，不是通用解。
 
 **Q21：为什么现代分支在 WildFake 上这么差？**  
 A：训练域是 OpenFakeTiny 的现代生成器和 laion/pexels 真实源；WildFake 的生成器 family、真实源和预处理都不同。分类器没有见过 legacy 域，AUROC 0.655 是 domain shift 的直接证据，也是必须路由的原因。
@@ -266,7 +266,7 @@ A：外部失败首先是数据覆盖和域问题，不是容量问题。2.5k �
 A：不重新分发原始图片；只发布代码、配置、聚合结果和受控 artifact。部分数据集 license 未声明，训练数据权利链没有完全闭合，所以系统定位是审核辅助，不单独裁决。
 
 **Q30：如果给更多时间/算力？**  
-A：第一，现代分支 5-seed + Synthbuster+ 二次验证；第二，目标域 calibration 和 selective prediction 的 coverage–risk 曲线；第三，开放集/OOD 路由；第四，fine-tune 现代 backbone；第五，服务化、监控和人工复核。
+A：第一，Synthbuster+ 二次验证（现代分支 5-seed 已完成）；第二，目标域 calibration 和 selective prediction 的 coverage–risk 曲线；第三，开放集/OOD 路由；第四，fine-tune 现代 backbone；第五，服务化、监控和人工复核。
 
 ### E. 工程与团队
 
@@ -302,9 +302,10 @@ A：表征侧是 frozen linear probing（CLIP、DINOv2），和 UniversalFakeDet
 | Synthbuster+ 2.8k | 0.6820 / 0.1135 | frozen fusion |
 | OpenFake 2025–26 legacy | 0.8467 / 0.3908 | frozen CLIP branch |
 | CIFAKE 32px specialist | 0.9945 / 0.9022 | clean test，去重 378 |
-| Modern branch core_test | 0.9632 / 0.6108 | OpenFakeTiny，generator-disjoint |
-| Modern branch Reddit | 0.8313 / 0.3490 | external |
-| Modern branch new families | 0.9034 / 0.4091 | 66 fakes |
+| Modern branch core_test（5 seeds） | 0.9592 ± 0.0036 / 0.5836 ± 0.0339 | OpenFakeTiny，generator-disjoint |
+| Modern branch Reddit（5 seeds） | 0.8234 ± 0.0077 / 0.3114 ± 0.0331 | external |
+| Modern branch new families（5 seeds） | 0.9084 ± 0.0068 / 0.3667 ± 0.0346 | 66 fakes |
+| Modern branch seed-0 artifact | 0.9632 / 0.6108 | production artifact used by system table |
 | Modern branch on WildFake | 0.6550 / 0.1840 | legacy domain collapse |
 | Router domain AUROC | 0.9985 | WildFake test vs OpenFake core_test |
 | Router route accuracy | 97.46% | mixed held-out |
@@ -319,7 +320,7 @@ A：表征侧是 frozen linear probing（CLIP、DINOv2），和 UniversalFakeDet
 - 不说“彻底解决 AI 图像检测”或“通用检测器”。
 - 不说 `model_score` 是校准概率；只有 `calibrated_probability` 是，且仅域内。
 - 不说 LOGO 是 5 seeds；是 **1 个 fold seed**，± 是跨 generator SD。
-- 不把 modern branch 的 0.963 和 legacy 的 0.976 当成同一协议直接比较。
+- 不把 modern branch 的 0.959（或 seed-0 0.963）和 legacy 的 0.976 当成同一协议直接比较。
 - 不说 router 是通用 OOD detector；它是 supervised domain fingerprint。
 - 不说系统已经生产部署；它是 functional kernel v1。
 - 不把 CIFAKE 0.995 说成 zero-shot；它用了官方 train labels。
@@ -348,6 +349,6 @@ A：表征侧是 frozen linear probing（CLIP、DINOv2），和 UniversalFakeDet
 - [ ] 确认 deck 是 v5（13 页），并导出 PDF 备份。
 - [ ] 检查第 9/11 页数字与 `docs/FINAL_RESULTS.md` 一致。
 - [ ] 确认没有“5 seeds LOGO”“universal”“production”这类口径。
-- [ ] 准备 3 个可能被追问的数字：CIFAKE 0.579 vs 0.995、modern 0.963 vs legacy 0.976、router 0.9985 的含义。
+- [ ] 准备 3 个可能被追问的数字：CIFAKE 0.579 vs 0.995、modern 0.959/0.963 vs legacy 0.976、router 0.9985 的含义。
 - [ ] 离线备份：PPTX + PDF + 关键结果截图；不依赖现场网络/模型。
 - [ ] 讲者顺序与翻页手势；每页只讲一个 decision。

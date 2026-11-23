@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-23T23:57:42.456242+00:00",
+  "purpose": "Five-seed replication of the modern-generator branch. Each seed re-fits the split, C, threshold, and temperature; core_test is untouched.",
+  "protocol": {
+    "seeds": 5,
+    "bootstrap_draws_per_seed": 1000,
+    "production_artifact": "seed 0",
+    "data_id": "openfake-tiny-core"
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "selected_c": 0.01,
+      "temperature": 1.0642055492197289,
+      "core_test/auroc": 0.9631553735055808,
+      "core_test/tpr_at_1pct_fpr": 0.6108374384236454,
+      "reddit/auroc": 0.8313213981244671,
+      "reddit/tpr_at_1pct_fpr": 0.34901960784313724,
+      "core_test_subsets/new/auroc": 0.9033943175908854,
+      "core_test_subsets/new/tpr_at_1pct_fpr": 0.4090909090909091,
+      "core_test_subsets/seen/auroc": 0.9704191482576431,
+      "core_test_subsets/seen/tpr_at_1pct_fpr": 0.6353591160220995
+    },
+    {
+      "seed": 1,
+      "selected_c": 0.01,
+      "temperature": 0.8549346531980045,
+      "core_test/auroc": 0.9604809808155872,
+      "core_test/tpr_at_1pct_fpr": 0.6223316912972086,
+      "reddit/auroc": 0.8264066496163682,
+      "reddit/tpr_at_1pct_fpr": 0.34215686274509804,
+      "core_test_subsets/new/auroc": 0.9139601947714273,
+      "core_test_subsets/new/tpr_at_1pct_fpr": 0.3939393939393939,
+      "core_test_subsets/seen/auroc": 0.9661354409977504,
+      "core_test_subsets/seen/tpr_at_1pct_fpr": 0.6500920810313076
+    },
+    {
+      "seed": 2,
+      "selected_c": 0.01,
+      "temperature": 1.137836138005131,
+      "core_test/auroc": 0.9613750067244069,
+      "core_test/tpr_at_1pct_fpr": 0.5730706075533661,
+      "reddit/auroc": 0.8109462915601022,
+      "reddit/tpr_at_1pct_fpr": 0.2784313725490196,
+      "core_test_subsets/new/auroc": 0.9129674277880205,
+      "core_test_subsets/new/tpr_at_1pct_fpr": 0.3333333333333333,
+      "core_test_subsets/seen/auroc": 0.9672588008492715,
+      "core_test_subsets/seen/tpr_at_1pct_fpr": 0.6022099447513812
+    },
+    {
+      "seed": 3,
+      "selected_c": 0.01,
+      "temperature": 0.939023829248812,
+      "core_test/auroc": 0.9544328571172402,
+      "core_test/tpr_at_1pct_fpr": 0.5369458128078818,
+      "reddit/auroc": 0.8219053708439898,
+      "reddit/tpr_at_1pct_fpr": 0.28137254901960784,
+      "core_test_subsets/new/auroc": 0.8988559542381696,
+      "core_test_subsets/new/tpr_at_1pct_fpr": 0.3333333333333333,
+      "core_test_subsets/seen/auroc": 0.9611880607820998,
+      "core_test_subsets/seen/tpr_at_1pct_fpr": 0.5616942909760589
+    },
+    {
+      "seed": 4,
+      "selected_c": 0.01,
+      "temperature": 0.9058321807271169,
+      "core_test/auroc": 0.9567255596627806,
+      "core_test/tpr_at_1pct_fpr": 0.5747126436781609,
+      "reddit/auroc": 0.8263128729752771,
+      "reddit/tpr_at_1pct_fpr": 0.3058823529411765,
+      "core_test_subsets/new/auroc": 0.9128256039332483,
+      "core_test_subsets/new/tpr_at_1pct_fpr": 0.36363636363636365,
+      "core_test_subsets/seen/auroc": 0.9620614658840496,
+      "core_test_subsets/seen/tpr_at_1pct_fpr": 0.6003683241252302
+    }
+  ],
+  "aggregate": {
+    "core_test/auroc": {
+      "mean": 0.9592339555651191,
+      "std": 0.0035657848720464292,
+      "min": 0.9544328571172402,
+      "max": 0.9631553735055808,
+      "values": [
+        0.9631553735055808,
+        0.9604809808155872,
+        0.9613750067244069,
+        0.9544328571172402,
+        0.9567255596627806
+      ]
+    },
+    "core_test/tpr_at_1pct_fpr": {
+      "mean": 0.5835796387520525,
+      "std": 0.03394291634482007,
+      "min": 0.5369458128078818,
+      "max": 0.6223316912972086,
+      "values": [
+        0.6108374384236454,
+        0.6223316912972086,
+        0.5730706075533661,
+        0.5369458128078818,
+        0.5747126436781609
+      ]
+    },
+    "reddit/auroc": {
+      "mean": 0.8233785166240409,
+      "std": 0.007707136006240941,
+      "min": 0.8109462915601022,
+      "max": 0.8313213981244671,
+      "values": [
+        0.8313213981244671,
+        0.8264066496163682,
+        0.8109462915601022,
+        0.8219053708439898,
+        0.8263128729752771
+      ]
+    },
+    "reddit/tpr_at_1pct_fpr": {
+      "mean": 0.31137254901960787,
+      "std": 0.03309168464228493,
+      "min": 0.2784313725490196,
+      "max": 0.34901960784313724,
+      "values": [
+        0.34901960784313724,
+        0.34215686274509804,
+        0.2784313725490196,
+        0.28137254901960784,
+        0.3058823529411765
+      ]
+    },
+    "core_test_subsets/new/auroc": {
+      "mean": 0.9084006996643502,
+      "std": 0.00684669256112312,
+      "min": 0.8988559542381696,
+      "max": 0.9139601947714273,
+      "values": [
+        0.9033943175908854,
+        0.9139601947714273,
+        0.9129674277880205,
+        0.8988559542381696,
+        0.9128256039332483
+      ]
+    },
+    "core_test_subsets/new/tpr_at_1pct_fpr": {
+      "mean": 0.36666666666666664,
+      "std": 0.034550770457549645,
+      "min": 0.3333333333333333,
+      "max": 0.4090909090909091,
+      "values": [
+        0.4090909090909091,
+        0.3939393939393939,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.36363636363636365
+      ]
+    },
+    "core_test_subsets/seen/auroc": {
+      "mean": 0.9654125833541629,
+      "std": 0.003810292429895187,
+      "min": 0.9611880607820998,
+      "max": 0.9704191482576431,
+      "values": [
+        0.9704191482576431,
+        0.9661354409977504,
+        0.9672588008492715,
+        0.9611880607820998,
+        0.9620614658840496
+      ]
+    },
+    "core_test_subsets/seen/tpr_at_1pct_fpr": {
+      "mean": 0.6099447513812155,
+      "std": 0.03441416906607169,
+      "min": 0.5616942909760589,
+      "max": 0.6500920810313076,
+      "values": [
+        0.6353591160220995,
+        0.6500920810313076,
+        0.6022099447513812,
+        0.5616942909760589,
+        0.6003683241252302
+      ]
+    }
+  },
+  "claim_boundary": [
+    "Seed 0 is the production artifact; the aggregate is the paper-level spread.",
+    "The test split is fixed; seeds estimate split/training variance, not a new benchmark.",
+    "Gains remain concentrated in families represented in training."
+  ]
+}

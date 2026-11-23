@@ -103,6 +103,11 @@ Held-out evaluation on cached features (`experiments/system/system_eval.json`):
 | OpenFakeTiny Reddit | modern 96.6% | 0.8313 | 0.3490 | 97.0% | 0.3065 | 0.92% | 0.2592 |
 | CIFAKE 32x32 (from specialist report) | specialist 100% | 0.9945 | 0.9022 | 100% | 0.8983 | 0.97% | n/a |
 
+The modern-branch row uses the seed-0 production artifact. Five-seed
+replication (each seed re-fits the split, C, threshold, and temperature) gives
+**0.9592 ± 0.0036 AUROC** and **0.5836 ± 0.0339 TPR@1% FPR** on core_test;
+evidence is `experiments/system/openfake_modern_branch_5seed.json`.
+
 Router held-out metrics:
 
 | Metric | Value |
@@ -134,8 +139,9 @@ transferred; this operating-point gap is reported rather than hidden.
 
 - The router is a two-domain fingerprint. A genuinely new domain can be
   misrouted; only the `+/-1` logit band abstains.
-- The modern branch is a single fixed split (bootstrap CIs reported). A
-  five-seed replication is still required before paper-level claims.
+- The modern branch is replicated over five seeds; the production artifact is
+  seed 0. The five-seed mean is 0.9592 ± 0.0036 AUROC and 0.5836 ± 0.0339 TPR
+  at 1% FPR on core_test.
 - The modern branch gains are concentrated in generator families represented
   in its training data: new-family AUROC is 0.9034 vs 0.9704 on seen families.
 - Reddit calibration does not transfer (ECE 0.2592); calibration is an
