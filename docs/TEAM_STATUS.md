@@ -16,8 +16,9 @@ As of 2026-11-23 HKT.
 
 - The frozen model and inference CLI are on `main`; `model_score` is not a
   calibrated probability.
-- The repository test suite passes **22/22**; two pretrained-weight integration
-  tests are skipped when weights are unavailable.
+- The repository test suite passes **42/42** in the project environment; two
+  pretrained-weight integration tests are skipped by default and both pass when
+  explicitly enabled with cached weights and offline mode.
 - `scripts/check_ablation_final.py` checks Panel A, the five-seed WildFake
   S5/S6 comparison, seed-0 reproduction, Panel C and Markdown/JSON consistency.
 - Stage A and Stage B remain explicitly **PARTIAL** where historical GenImage
