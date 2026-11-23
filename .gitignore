@@ -42,3 +42,6 @@ presentation/build/node_modules
 presentation/build/.codex-finalizer/
 presentation/build/presentation/
 .chart-data-*/
+presentation/build/deck_v5_candidate.pptx
+presentation/build/renders_v5/
+presentation/build/.codex-finalizer-v5/
