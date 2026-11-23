@@ -255,7 +255,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
 // ---------------------------------------------------------------- slide 9: modern branch
 {
   const s = slideBase(9, "08 / System change 4");
-  title(s, "1.2k modern images moved AUROC from 0.847 to 0.963");
+  title(s, "2.5k modern images moved AUROC from 0.847 to 0.963");
   const rows = [
     ["Evaluation", "Legacy CLIP", "Modern branch"],
     ["OpenFakeTiny core_test (2025-26)", "0.847  ·  0.391", "0.963  ·  0.611"],
@@ -323,7 +323,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
     ["Lesson", "Evidence"],
     ["Benchmark construction can dominate the result", "Four confounds each moved AUROC by 0.07–0.51"],
     ["Domain shift is the real problem", "0.976 in-domain → 0.579 on CIFAKE"],
-    ["Data coverage beats architecture", "1.2k modern images: 0.847 → 0.963"],
+    ["Data coverage beats architecture", "2.5k modern images: 0.847 → 0.963"],
     ["A strong branch can collapse elsewhere", "Modern branch: 0.655 on legacy WildFake"],
     ["Calibration is domain-specific", "Reddit ECE 0.259; in-domain 0.076"],
   ];

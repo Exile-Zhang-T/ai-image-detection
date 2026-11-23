@@ -190,7 +190,7 @@ Safe:
   be treated as solved.
 - Source/content controls explain a substantial fraction of apparent gains.
 - The real-world Reddit distribution remains materially harder.
-- A generator-disjoint modern branch trained on about 1.2k OpenFakeTiny images
+- A generator-disjoint modern branch trained on 2,500 OpenFakeTiny images (2,001 fit + 499 calibration)
   improves held-out 2025-2026 generator AUROC to 0.9632 and TPR at 1% FPR to
   0.6108 in a single fixed split; the gain is concentrated in families
   represented in training (new-family AUROC 0.9034).
