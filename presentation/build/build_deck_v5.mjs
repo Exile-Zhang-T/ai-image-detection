@@ -194,7 +194,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
     text(s, { x: x + 170, y: 544, w: 155, h: 34, value, size: 18, bold: true, color: BLUE, align: "right" });
     x += 360;
   }
-  note(s, "WildFake 30k, group × condition 70/15/15. This is an in-distribution number — not cross-generator evidence.", 610);
+  note(s, "WildFake 30k, group × condition 70/15/15. In-distribution, not cross-generator evidence. Method lineage: frozen linear probing (CLIP/DINO) · temperature scaling · selective prediction · domain fingerprint.", 610);
 }
 
 // ---------------------------------------------------------------- slide 6: external shock

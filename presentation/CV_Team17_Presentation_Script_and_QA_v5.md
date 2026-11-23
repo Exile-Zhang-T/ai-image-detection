@@ -282,6 +282,9 @@ A：CLI 是 frozen/served 契约；web lab 是团队本地评测工具（YR v0.1
 **Q34：团队怎么分工？**  
 A：JT：frozen model、system kernel、集成；YR：评测 harness、web lab、展示；LJ：CLI、method、modern branch 复核；BK：ablation、五 seed、统计；JC：provenance、evaluation protocol、claim boundary。具体以 `docs/CONTRIBUTION_LOG.md` 为准。
 
+**Q35：你们的方法和哪些论文/工作相关？**  
+A：表征侧是 frozen linear probing（CLIP、DINOv2），和 UniversalFakeDetect 的“冻结 CLIP + 线性探针”思路同源；校准用 temperature scaling（Guo et al. 2017）；拒判/coverage–risk 用 selective prediction（Geifman & El-Yaniv 2017）；域路由/OOD 参考 Mahalanobis 和 kNN 距离（Lee et al. 2018; Sun et al. 2022）；benchmark 侧是 GenImage、CNNDetection、Synthbuster、CIFAKE、OpenFake。我们的贡献不是提出新 backbone，而是把这些方法组织成一个可审计、会拒判的系统。
+
 ---
 
 ## 6. 数字速查
