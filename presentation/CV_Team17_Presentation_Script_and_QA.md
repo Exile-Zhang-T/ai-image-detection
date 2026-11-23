@@ -1,3 +1,5 @@
+> **Superseded by v5**：2026-11-24 起，展示主线改为“系统构建与优化”，请使用 `presentation/CV_Team17_Presentation_Script_and_QA_v5.md`。本文件保留为历史版本。
+
 # Team 17 展示文案与问答手册
 
 **课程项目：MAIE5421 / ARIN5201 Computer Vision，Topic 6**
