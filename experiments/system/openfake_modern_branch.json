@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-23T23:42:16.400473+00:00",
+  "purpose": "Train a modern-generator branch on OpenFakeTiny and evaluate it on the generator-disjoint core_test split and Reddit OOD.",
+  "protocol": {
+    "data_id": "openfake-tiny-core",
+    "source_cache": "/Users/zhangjintong/HKUST/HKUST-CV/Uncharted/kaggle_outputs/openfake_tiny_features.npz",
+    "source_cache_sha256": "d24fe99f678e49799c84749ec71d3fc6ed32e16163ffa2e7a251a7eadf35a994",
+    "feature_mode": "clip",
+    "fit_pool": "core_train + core_validation",
+    "fit_cal_split": "label x family stratified 80/20",
+    "cal_fraction": 0.2,
+    "c_selection": "5-fold stratified CV on fit only",
+    "c_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "threshold": "0.99 quantile of calibration real raw scores",
+    "temperature": "NLL temperature scaling on calibration split",
+    "test": "core_test, generator-disjoint",
+    "reddit": "reddit_test, external distribution",
+    "test_used_for_selection": false,
+    "seed": 0
+  },
+  "split_sizes": {
+    "fit": 2001,
+    "calibration": 499,
+    "core_test": 1250,
+    "reddit": 1250
+  },
+  "selected_c": 0.01,
+  "cv": [
+    {
+      "C": 0.001,
+      "cv_auroc_mean": 0.915505389097701,
+      "cv_auroc_std": 0.008840283104336929,
+      "folds": [
+        0.9252264357519657,
+        0.9122398959583833,
+        0.9230192076830733,
+        0.9004101640656264,
+        0.9166312420294566
+      ]
+    },
+    {
+      "C": 0.01,
+      "cv_auroc_mean": 0.9246596082858141,
+      "cv_auroc_std": 0.009368616206776818,
+      "folds": [
+        0.9292077236986165,
+        0.9212434973989595,
+        0.936624649859944,
+        0.9086884753901561,
+        0.9275336950813933
+      ]
+    },
+    {
+      "C": 0.1,
+      "cv_auroc_mean": 0.9082771398424591,
+      "cv_auroc_std": 0.011574324152222029,
+      "folds": [
+        0.9109684482930228,
+        0.908063225290116,
+        0.921593637454982,
+        0.886954781912765,
+        0.9138056062614087
+      ]
+    },
+    {
+      "C": 1.0,
+      "cv_auroc_mean": 0.8923318968756766,
+      "cv_auroc_std": 0.011366948026475063,
+      "folds": [
+        0.8907136458644372,
+        0.8975090036014406,
+        0.9022358943577432,
+        0.8709733893557423,
+        0.9002275511990198
+      ]
+    },
+    {
+      "C": 10.0,
+      "cv_auroc_mean": 0.8882857291349937,
+      "cv_auroc_std": 0.010133756279824156,
+      "folds": [
+        0.8855628545834577,
+        0.8941326530612246,
+        0.8974839935974389,
+        0.8696478591436574,
+        0.89460128528919
+      ]
+    }
+  ],
+  "temperature": 1.0642055492197289,
+  "threshold": {
+    "raw": 0.8991424286111647,
+    "calibrated": 0.8865265380062333
+  },
+  "core_test": {
+    "n": 1250,
+    "auroc": 0.9631553735055808,
+    "tpr_at_1pct_fpr": 0.6108374384236454,
+    "raw_threshold": 0.8991424286111647,
+    "calibrated_threshold": 0.8865265380062333,
+    "tpr_at_frozen_threshold": 0.4236453201970443,
+    "fpr_at_frozen_threshold": 0.0015600624024961,
+    "confusion": {
+      "tp": 258,
+      "fp": 1,
+      "tn": 640,
+      "fn": 351
+    },
+    "ece_calibrated": 0.07625158306658186,
+    "mean_real_score": 0.09786513908298919,
+    "mean_fake_score": 0.7409818902690771,
+    "bootstrap": {
+      "draws": 1000,
+      "auroc_ci95": [
+        0.954745381933504,
+        0.971397318946945
+      ],
+      "tpr_at_1pct_fpr_ci95": [
+        0.5090311986863711,
+        0.6798029556650246
+      ]
+    }
+  },
+  "core_test_per_family": [
+    {
+      "model": "aurora-20-1-25",
+      "family": "aurora",
+      "n_fake": 6,
+      "seen_family": false,
+      "auroc": 0.8177327093083724,
+      "tpr_at_1pct_fpr": 0.3333333333333333
+    },
+    {
+      "model": "flux.2-klein-9b",
+      "family": "flux",
+      "n_fake": 118,
+      "seen_family": true,
+      "auroc": 0.9563975779370157,
+      "tpr_at_1pct_fpr": 0.4322033898305085
+    },
+    {
+      "model": "frames-23-1-25",
+      "family": "frames",
+      "n_fake": 4,
+      "seen_family": false,
+      "auroc": 0.7683307332293292,
+      "tpr_at_1pct_fpr": 0.25
+    },
+    {
+      "model": "gpt-image-1.5",
+      "family": "gpt-image",
+      "n_fake": 65,
+      "seen_family": true,
+      "auroc": 0.9843753750150006,
+      "tpr_at_1pct_fpr": 0.8307692307692308
+    },
+    {
+      "model": "halfmoon-4-4-25",
+      "family": "halfmoon",
+      "n_fake": 5,
+      "seen_family": false,
+      "auroc": 0.9591263650546022,
+      "tpr_at_1pct_fpr": 0.2
+    },
+    {
+      "model": "ideogram-2.0",
+      "family": "ideogram",
+      "n_fake": 4,
+      "seen_family": true,
+      "auroc": 0.9715288611544461,
+      "tpr_at_1pct_fpr": 0.25
+    },
+    {
+      "model": "illustrious",
+      "family": "illustrious",
+      "n_fake": 100,
+      "seen_family": true,
+      "auroc": 0.9990483619344773,
+      "tpr_at_1pct_fpr": 0.98
+    },
+    {
+      "model": "lumina-17-2-25",
+      "family": "lumina",
+      "n_fake": 6,
+      "seen_family": false,
+      "auroc": 0.936817472698908,
+      "tpr_at_1pct_fpr": 0.3333333333333333
+    },
+    {
+      "model": "midjourney-7",
+      "family": "midjourney",
+      "n_fake": 44,
+      "seen_family": true,
+      "auroc": 0.9558927811657921,
+      "tpr_at_1pct_fpr": 0.4772727272727273
+    },
+    {
+      "model": "nano-banana-pro",
+      "family": "nano-banana",
+      "n_fake": 4,
+      "seen_family": true,
+      "auroc": 0.9992199687987519,
+      "tpr_at_1pct_fpr": 1.0
+    },
+    {
+      "model": "recraft-v2",
+      "family": "recraft",
+      "n_fake": 3,
+      "seen_family": false,
+      "auroc": 0.9459178367134685,
+      "tpr_at_1pct_fpr": 0.0
+    },
+    {
+      "model": "recraft-v3",
+      "family": "recraft",
+      "n_fake": 14,
+      "seen_family": false,
+      "auroc": 0.8275016714954312,
+      "tpr_at_1pct_fpr": 0.5
+    },
+    {
+      "model": "seedream-v5.0",
+      "family": "seedream",
+      "n_fake": 5,
+      "seen_family": true,
+      "auroc": 0.9856474258970359,
+      "tpr_at_1pct_fpr": 0.8
+    },
+    {
+      "model": "veo-3",
+      "family": "veo",
+      "n_fake": 28,
+      "seen_family": false,
+      "auroc": 0.9573211499888568,
+      "tpr_at_1pct_fpr": 0.5
+    },
+    {
+      "model": "wan-video-2.5",
+      "family": "wan",
+      "n_fake": 16,
+      "seen_family": true,
+      "auroc": 0.9713338533541341,
+      "tpr_at_1pct_fpr": 0.875
+    },
+    {
+      "model": "z-image-turbo",
+      "family": "z-image",
+      "n_fake": 187,
+      "seen_family": true,
+      "auroc": 0.9613988837628371,
+      "tpr_at_1pct_fpr": 0.5240641711229946
+    }
+  ],
+  "core_test_subsets": {
+    "new": {
+      "n_fake": 66,
+      "auroc": 0.9033943175908854,
+      "tpr_at_1pct_fpr": 0.4090909090909091
+    },
+    "seen": {
+      "n_fake": 543,
+      "auroc": 0.9704191482576431,
+      "tpr_at_1pct_fpr": 0.6353591160220995
+    }
+  },
+  "reddit": {
+    "n": 1250,
+    "auroc": 0.8313213981244671,
+    "tpr_at_1pct_fpr": 0.34901960784313724,
+    "raw_threshold": 0.8991424286111647,
+    "calibrated_threshold": 0.8865265380062333,
+    "tpr_at_frozen_threshold": 0.30098039215686273,
+    "fpr_at_frozen_threshold": 0.008695652173913044,
+    "confusion": {
+      "tp": 307,
+      "fp": 2,
+      "tn": 228,
+      "fn": 713
+    },
+    "ece_calibrated": 0.25785213125609935,
+    "mean_real_score": 0.23586142286597983,
+    "mean_fake_score": 0.6315577789121939,
+    "bootstrap": {
+      "draws": 1000,
+      "auroc_ci95": [
+        0.8057997655583973,
+        0.856970588235294
+      ],
+      "tpr_at_1pct_fpr_ci95": [
+        0.2342892156862745,
+        0.4294362745098039
+      ]
+    }
+  },
+  "reddit_per_family": [
+    {
+      "model": "reddit",
+      "family": "reddit",
+      "n_fake": 1250,
+      "seen_family": false,
+      "auroc": 0.8313213981244671,
+      "tpr_at_1pct_fpr": 0.34901960784313724
+    }
+  ],
+  "reddit_subsets": {
+    "new": {
+      "n_fake": 1020,
+      "auroc": 0.8313213981244671,
+      "tpr_at_1pct_fpr": 0.34901960784313724
+    },
+    "seen": {
+      "n_fake": 0,
+      "auroc": null,
+      "tpr_at_1pct_fpr": null
+    }
+  },
+  "artifact": {
+    "path": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/openfake_modern_clip_v1.npz",
+    "sha256": "95093a32e507d6cbf497bc8eeb8ebde5fbd8e2f6a9848bb987015da9be09d366",
+    "model_version": "openfake-modern-clip-v1"
+  },
+  "claim_boundary": [
+    "core_test is generator-disjoint from fit; Reddit is a separate real-world OOD set.",
+    "Gains are concentrated in generator families represented in fit; the new-family subset is reported separately.",
+    "This branch is not a universal detector and must be routed by a domain gate.",
+    "The source feature cache is derived from OpenFakeTiny; raw images are not redistributed."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "purpose": "Evaluate the routed detector kernel on cached held-out splits.",
+  "protocol": {
+    "wildfake": "test split (70/15/15, seed 0); legacy branch = CLIP+DINO mean fusion",
+    "openfake": "core_test (generator-disjoint); legacy fallback = frozen CLIP branch because DINO mean is not cached",
+    "reddit": "external distribution; legacy fallback = frozen CLIP branch",
+    "router": "trained on WildFake train vs OpenFake core_train; test untouched",
+    "abstain": "router logit outside [-1, 1] only; no per-image confidence abstain"
+  },
+  "domains": [
+    {
+      "name": "WildFake test (legacy)",
+      "n": 4508,
+      "expected_domain": "legacy",
+      "input_size": [
+        256,
+        256
+      ],
+      "route_legacy": 0.9853593611357586,
+      "route_modern": 0.00022182786157941438,
+      "route_unknown": 0.014418811002661935,
+      "route_matches_expected": 0.9853593611357586,
+      "legacy_auroc": 0.976056857459583,
+      "modern_auroc": 0.6550231175466137,
+      "coverage": 0.985581188997338,
+      "abstain_rate": 0.014418811002661958,
+      "accuracy_covered": 0.79180733738465,
+      "tpr_at_branch_threshold_covered": 0.6813417190775681,
+      "fpr_at_branch_threshold_covered": 0.008222643896268185,
+      "ece_calibrated_covered": 0.029476607317389516,
+      "decisions": {
+        "ai": 1963,
+        "real": 2480,
+        "abstain": 65
+      }
+    },
+    {
+      "name": "OpenFakeTiny core_test (modern)",
+      "n": 1250,
+      "expected_domain": "modern",
+      "input_size": [
+        1024,
+        1024
+      ],
+      "route_legacy": 0.0096,
+      "route_modern": 0.936,
+      "route_unknown": 0.0544,
+      "route_matches_expected": 0.936,
+      "legacy_auroc": 0.8467193860168201,
+      "modern_auroc": 0.9631553735055808,
+      "coverage": 0.9456,
+      "abstain_rate": 0.054400000000000004,
+      "accuracy_covered": 0.7030456852791879,
+      "tpr_at_branch_threshold_covered": 0.4269102990033223,
+      "fpr_at_branch_threshold_covered": 0.010344827586206896,
+      "ece_calibrated_covered": 0.07230381292819077,
+      "decisions": {
+        "ai": 263,
+        "real": 919,
+        "abstain": 68
+      }
+    },
+    {
+      "name": "OpenFakeTiny Reddit (external)",
+      "n": 1250,
+      "expected_domain": "modern",
+      "input_size": [
+        1024,
+        1024
+      ],
+      "route_legacy": 0.004,
+      "route_modern": 0.9656,
+      "route_unknown": 0.0304,
+      "route_matches_expected": 0.9656,
+      "legacy_auroc": 0.6376427962489344,
+      "modern_auroc": 0.8313213981244671,
+      "coverage": 0.9696,
+      "abstain_rate": 0.030399999999999983,
+      "accuracy_covered": 0.429042904290429,
+      "tpr_at_branch_threshold_covered": 0.3065326633165829,
+      "fpr_at_branch_threshold_covered": 0.009216589861751152,
+      "ece_calibrated_covered": 0.2592011748206036,
+      "decisions": {
+        "ai": 307,
+        "real": 905,
+        "abstain": 38
+      }
+    }
+  ],
+  "artifacts": {
+    "legacy": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/clipdino_mean_latefusion_v1.npz",
+    "modern": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/openfake_modern_clip_v1.npz",
+    "router": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/domain_router_legacy_vs_modern_v1.npz",
+    "calibration": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/legacy_calibration_v1.npz"
+  },
+  "claim_boundary": [
+    "The router is a supervised domain fingerprint; unknown domains must abstain.",
+    "OpenFake/Reddit legacy fallback uses CLIP only because DINO mean is not cached; deployment uses fusion.",
+    "This evaluation does not include CIFAKE 32x32; see experiments/external/cifake_specialist.json."
+  ]
+}

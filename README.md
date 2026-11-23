@@ -24,6 +24,8 @@ unstable unless shard-level uncertainty is reported.
 | Literature survey (114 papers) | [`docs/literature-survey.md`](docs/literature-survey.md) |
 | Final results and claim boundary | [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) |
 | Independent external tests | [`docs/EXTERNAL_TESTS.md`](docs/EXTERNAL_TESTS.md) |
+| Routed system kernel | [`docs/SYSTEM_KERNEL.md`](docs/SYSTEM_KERNEL.md) |
+| Modern-generator branch | [`docs/MODERN_BRANCH.md`](docs/MODERN_BRANCH.md) |
 | Team branch and merge status | [`docs/TEAM_STATUS.md`](docs/TEAM_STATUS.md) |
 
 ## Key results
@@ -95,6 +97,35 @@ fit-set images per class, AUROC reaches 0.950 while using separate fixed
 development and calibration sets. This is a domain-specific branch, not a
 claim that the general detector became universal.
 
+### Routed detector system kernel (2026-11-24)
+
+The single frozen detector is now wrapped in a routed kernel with explicit
+domain selection and abstention. This turns the measured failure boundaries into
+system behaviour instead of hiding them:
+
+- **low resolution (max side <= 32 px) -> 32x32 specialist**;
+- **legacy domain -> frozen CLIP+DINO late fusion**;
+- **modern domain -> OpenFakeTiny CLIP branch**;
+- **router uncertainty -> `abstain`**.
+
+The router is a supervised legacy-vs-modern fingerprint trained on WildFake
+train and OpenFakeTiny core_train, calibrated on the corresponding validation
+splits, and evaluated once on held-out test splits. On cached held-out features:
+
+| Domain | Route | Branch AUROC | Branch TPR@1% | Coverage | TPR at threshold | FPR at threshold |
+|---|---|---|---:|---:|---:|---:|
+| WildFake test (legacy) | legacy 98.5% | 0.9761 | 0.6837 | 98.6% | 0.6813 | 0.82% |
+| OpenFakeTiny core_test (2025-26) | modern 93.6% | **0.9632** | **0.6108** | 94.6% | 0.4269 | 1.03% |
+| OpenFakeTiny Reddit | modern 96.6% | 0.8313 | 0.3490 | 97.0% | 0.3065 | 0.92% |
+| CIFAKE 32x32 | specialist | 0.9945 | 0.9022 | 100% | 0.8983 | 0.97% |
+
+The router separates the two evaluated domains at AUROC 0.9985 and abstains on
+2.31% of the mixed test set. This is a **domain fingerprint**, not a universal
+OOD detector; a genuinely new domain can still be misrouted. The modern branch
+is a single-split result with bootstrap CIs; five-seed replication is still
+pending. See [`docs/SYSTEM_KERNEL.md`](docs/SYSTEM_KERNEL.md) and
+[`docs/MODERN_BRANCH.md`](docs/MODERN_BRANCH.md).
+
 ### What did not survive replication
 
 - The single-shard claim that GLIDE is much easier than ADM.
@@ -111,9 +142,10 @@ These are documented rather than hidden. See Section 17 of the experiment log.
 paper/                  CVPR 2026 LaTeX source and compiled PDF
 presentation/           13-slide deck and its build scripts
 docs/                   results, verification, theory, literature, figures
-src/aidetect/           data adapters, feature extractors, metrics
-scripts/                runnable experiments and verification
+src/aidetect/           data adapters, feature extractors, metrics, system kernel
+scripts/                runnable experiments, system training/evaluation, CLI
 experiments/            cached features and result JSON (features are git-ignored)
+experiments/system/     modern branch, router, calibration, and system evaluation JSON
 data/                   downloaded shards (git-ignored)
 artifacts/               frozen model bundle, manifest, and evaluation record
 research/wildfake/       versioned research scripts, notebooks, docs, and JSON results
@@ -158,6 +190,19 @@ python scripts/make_figures.py
 cd paper && tectonic -X compile main.tex
 ```
 
+### Routed system kernel
+
+```bash
+# requires the OpenFakeTiny and WildFake feature caches locally
+python scripts/train_modern_branch.py
+python scripts/train_domain_router.py
+python scripts/fit_legacy_calibration.py
+python scripts/evaluate_system.py
+
+# single-image routed decision (legacy/modern/low-res/unknown)
+python scripts/predict_system.py path/to/image.png
+```
+
 ## Verification
 
 `scripts/verify_pipeline.py` runs 19 checks; all pass. The decisive negative
@@ -192,6 +237,14 @@ and cached to disk; downstream comparisons reuse identical arrays.
 For the frozen detector CLI, model assets, offline operation and tests, see
 [the inference guide](docs/inference-cli.md). This CLI requires the frozen model
 handoff in PR #4.
+
+## Routed detector CLI
+
+`scripts/predict_system.py` runs the routed kernel on one JPEG/PNG image. It
+returns `route`, `decision` (`ai` / `real` / `abstain`), `model_score`,
+`calibrated_probability`, thresholds, branch versions, and the input metadata.
+See [`docs/SYSTEM_KERNEL.md`](docs/SYSTEM_KERNEL.md) for the contract and the
+held-out evidence.
 
 ## Interactive evaluation system (YR)
 
