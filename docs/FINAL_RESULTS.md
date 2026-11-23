@@ -61,9 +61,10 @@ Evidence: `results/ablation_s5_s6_final.json`; checker:
 | Real-only source control | same matched split | 0.734 | same |
 
 The source JSON records `protocol.seeds: 1`. The reported uncertainty is the
-population standard deviation across generator AUROCs, not seed-to-seed
-uncertainty. The matched-source protocol uses unlabeled held-out fake features
-to choose the nearest real source. It is a diagnostic control, not strict LOGO.
+population standard deviation across generator AUROCs (26 all, 6 GAN, 16
+diffusion), not seed-to-seed uncertainty. The matched-source protocol uses
+unlabeled held-out fake features to choose the nearest real source. It is a
+diagnostic control, not strict LOGO.
 
 ## External transfer
 

@@ -105,7 +105,7 @@ S5 test AUROC 是 0.9768 加正负 0.0025，1% FPR 下 TPR 是 0.6760；S6 分�
 
 **幻灯 10：跨生成器结果**
 
-跨生成器部分不能只看一个平均数。WildFake 26-generator macro 的 strict LOGO AUROC 是 0.9346 加正负 0.0992；GAN macro 是 0.8421，diffusion macro 是 0.9634。
+跨生成器部分不能只看一个平均数。WildFake 26-generator macro 的 strict LOGO 是在一个 fold seed（seed 0）上跑的：平均 AUROC 是 0.9346，而 0.0992 是 26 个 generator AUROC 的跨 generator 标准差，不是 seed 标准差。GAN macro 是 0.8421，diffusion macro 是 0.9634，它们的正负号同样表示组内 generator 间的波动。
 
 但边界同样明显：独立 StyleGAN3 只有 0.708，OpenFake Reddit 是 0.599，严格 real-source holdout 中 LAION-5B 只有 0.5794。这些协议和冻结 S5/S6 的分布内数字不能直接逐项比较，但它们共同说明：扩散模型上较强，不代表任意 GAN 或真实域都能检测。
 
@@ -373,9 +373,9 @@ A：协议覆盖不均匀。我们有强的分布内和若干 LOGO/迁移证据�
 | S6-S5 AUROC | -0.0061 +/- 0.0007 | 五个 per-seed delta 全为负 |
 | S5 TPR@1% FPR | 0.6760 +/- 0.0364 | 五 seed |
 | S6 TPR@1% FPR | 0.5607 +/- 0.0520 | 五 seed |
-| strict LOGO macro | 0.9346 +/- 0.0992 | WildFake 26-generator，五 seed |
-| GAN macro | 0.8421 +/- 0.1712 | strict LOGO |
-| diffusion macro | 0.9634 +/- 0.0254 | strict LOGO |
+| strict LOGO macro | 0.9346 +/- 0.0992 | LOGO seed0；26-generator 间 SD |
+| GAN macro | 0.8421 +/- 0.1712 | LOGO seed0；GAN 间 SD |
+| diffusion macro | 0.9634 +/- 0.0254 | LOGO seed0；diffusion 间 SD |
 | StyleGAN LOGO | 0.5315 | strict LOGO |
 | Independent StyleGAN3 | 0.708 | external transfer |
 | OpenFake Reddit | 0.599 | external transfer |
