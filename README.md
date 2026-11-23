@@ -17,7 +17,7 @@ unstable unless shard-level uncertainty is reported.
 | Item | File |
 |---|---|
 | 6-page CVPR-style report | [`paper/main.pdf`](paper/main.pdf) |
-| 13-slide presentation | [`presentation/out/CV_AI_Image_Detection_Talk_v3.pptx`](presentation/out/CV_AI_Image_Detection_Talk_v3.pptx) |
+| 13-slide presentation | [`presentation/out/CV_AI_Image_Detection_Talk_v4.pptx`](presentation/out/CV_AI_Image_Detection_Talk_v4.pptx) |
 | Experiment log | [`docs/results-2026-10-18.md`](docs/results-2026-10-18.md) |
 | Verification record | [`docs/verification.md`](docs/verification.md) |
 | Theory notes | [`docs/theory.md`](docs/theory.md) |
@@ -109,7 +109,7 @@ These are documented rather than hidden. See Section 17 of the experiment log.
 
 ```
 paper/                  CVPR 2026 LaTeX source and compiled PDF
-presentation/           12-slide deck and its build scripts
+presentation/           13-slide deck and its build scripts
 docs/                   results, verification, theory, literature, figures
 src/aidetect/           data adapters, feature extractors, metrics
 scripts/                runnable experiments and verification
@@ -186,3 +186,9 @@ target Python 3.10+ and the latest NumPy/PyTorch dependency ranges.
 
 Apple M4 Max, 48 GB unified memory, PyTorch MPS backend. All features are frozen
 and cached to disk; downstream comparisons reuse identical arrays.
+
+## Single-image inference
+
+For the frozen detector CLI, model assets, offline operation and tests, see
+[the inference guide](docs/inference-cli.md). This CLI requires the frozen model
+handoff in PR #4.

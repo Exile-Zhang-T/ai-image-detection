@@ -28,22 +28,42 @@ Deployment model on its in-distribution 70/15/15 held-out split:
 This is not a cross-generator result. Every generator appears in training and
 test.
 
+## Final S5/S6 ablation
+
+WildFake 30k, group x condition 70/15/15, five seeds with an independent
+train/validation/test split and refit per seed:
+
+| System | Test AUROC | Test TPR at 1% FPR |
+|---|---:|---:|
+| S5: CLIP L10 + native DINO mean | 0.9768 +/- 0.0025 | 0.6760 +/- 0.0364 |
+| S6: CLIP L10 + canonical DINO mean | 0.9707 +/- 0.0029 | 0.5607 +/- 0.0520 |
+| S6 minus S5 | -0.0061 +/- 0.0007 | -0.1152 |
+
+All five per-seed AUROC deltas are negative. Canonicalising the DINO branch
+therefore decreases both ranking quality and the 1%-FPR operating point in this
+in-distribution comparison. This is not a LOGO or cross-dataset result.
+
+Evidence: `results/ablation_s5_s6_final.json`; checker:
+`scripts/check_ablation_final.py`; figure: `paper/figures/fig_s5_s6_final.pdf`.
+
 ## Main cross-generator results
 
 | Evaluation | Protocol | Result | Evidence |
 |---|---|---:|---|
-| WildFake 26-generator macro | strict LOGO, 5 seeds | 0.9346 +/- 0.0992 | `research/wildfake/results/wildfake_logo.json` |
-| WildFake GAN macro | strict LOGO, 5 seeds | 0.8421 +/- 0.1712 | same |
-| WildFake diffusion macro | strict LOGO, 5 seeds | 0.9634 +/- 0.0254 | same |
-| StyleGAN LOGO | strict LOGO, 5 seeds | 0.5315 | same |
-| StarGAN LOGO | strict LOGO, 5 seeds | 0.6853 | same |
+| WildFake 26-generator macro | strict LOGO, seed 0; mean +/- std across generators | 0.9346 +/- 0.0992 | `research/wildfake/results/wildfake_logo.json` |
+| WildFake GAN macro | strict LOGO, seed 0; mean +/- std across GAN generators | 0.8421 +/- 0.1712 | same |
+| WildFake diffusion macro | strict LOGO, seed 0; mean +/- std across diffusion generators | 0.9634 +/- 0.0254 | same |
+| StyleGAN LOGO | strict LOGO, seed 0 | 0.5315 | same |
+| StarGAN LOGO | strict LOGO, seed 0 | 0.6853 | same |
 | WildFake CLIP+DINO mean fusion | all real | 0.951 | `research/wildfake/results/wildfake_native_vs_canon_mean.json` |
 | WildFake CLIP+DINO mean fusion | matched real | 0.926 | same |
 | Matched-source fusion | 5 seeds | 0.941 | `research/wildfake/results/wildfake_full_matched_controls_corrected.json` |
 | Real-only source control | same matched split | 0.734 | same |
 
-The matched-source protocol uses unlabeled held-out fake features to choose the
-nearest real source. It is a diagnostic control, not strict LOGO.
+The source JSON records `protocol.seeds: 1`. The reported uncertainty is the
+population standard deviation across generator AUROCs, not seed-to-seed
+uncertainty. The matched-source protocol uses unlabeled held-out fake features
+to choose the nearest real source. It is a diagnostic control, not strict LOGO.
 
 ## External transfer
 
@@ -123,3 +143,4 @@ Not safe:
 - "All LORSO AUROCs exceed 0.96."
 - "The diffusion residual is a new primary mechanism."
 - "The detector generalises to arbitrary public AI-image datasets."
+- "0.0992 is seed variance." It is cross-generator dispersion for seed-0 LOGO.

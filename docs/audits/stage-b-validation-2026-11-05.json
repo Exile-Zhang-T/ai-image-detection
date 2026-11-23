@@ -1,0 +1,565 @@
+{
+  "audit": "JC Stage B bounded validation",
+  "github_review_snapshot": {
+    "checked_at_utc": "2026-11-05 09:05:45 UTC",
+    "observations": [
+      {
+        "pr": 5,
+        "url": "https://github.com/Exile-Zhang-T/ai-image-detection/pull/5",
+        "head": "2c47814b571cf40ddaeeb94075aec8d6514d5c18",
+        "base": "35774bdf002a4e4a98d7392841548debefd35862",
+        "draft": false,
+        "merged": false,
+        "state": "open",
+        "requested_reviewers": [
+          {
+            "login": "lijz0128",
+            "name": "lijz0128",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/323923035?v=4",
+            "id": 323923035
+          },
+          {
+            "login": "hpyunq",
+            "name": "hpyunq",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/349332447?v=4",
+            "id": 349332447
+          }
+        ],
+        "commits": 4,
+        "updated_at": "2026-11-05T08:43:34Z"
+      },
+      {
+        "pr": 5,
+        "reviews": []
+      },
+      {
+        "pr": 4,
+        "url": "https://github.com/Exile-Zhang-T/ai-image-detection/pull/4",
+        "head": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+        "base": "35774bdf002a4e4a98d7392841548debefd35862",
+        "draft": false,
+        "merged": false,
+        "state": "open",
+        "requested_reviewers": [
+          {
+            "login": "lijz0128",
+            "name": "lijz0128",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/323923035?v=4",
+            "id": 323923035
+          }
+        ],
+        "commits": 5,
+        "updated_at": "2026-11-05T08:15:48Z"
+      }
+    ]
+  },
+  "baseline_main": "35774bdf002a4e4a98d7392841548debefd35862",
+  "inspected_unmerged_JT_revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+  "branch": "member/jc/evaluation-protocol",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "scope_note": "Synthetic sidecar tests and config/bundle/result metadata checks are not real-image leakage tests, cache alignment reproduction, model inference or accuracy recomputation. No global Python mutation, data cache or backbone download.",
+  "model_metadata": [
+    {
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "checked_at_utc": "2026-11-05T08:57:56.335913+00:00",
+      "api": "https://huggingface.co/api/models/openai/clip-vit-base-patch32",
+      "files": {
+        "config.json": {
+          "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/config.json",
+          "sha256": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+          "content": {
+            "_name_or_path": "openai/clip-vit-base-patch32",
+            "architectures": [
+              "CLIPModel"
+            ],
+            "initializer_factor": 1.0,
+            "logit_scale_init_value": 2.6592,
+            "model_type": "clip",
+            "projection_dim": 512,
+            "text_config": {
+              "_name_or_path": "",
+              "add_cross_attention": false,
+              "architectures": null,
+              "attention_dropout": 0.0,
+              "bad_words_ids": null,
+              "bos_token_id": 0,
+              "chunk_size_feed_forward": 0,
+              "cross_attention_hidden_size": null,
+              "decoder_start_token_id": null,
+              "diversity_penalty": 0.0,
+              "do_sample": false,
+              "dropout": 0.0,
+              "early_stopping": false,
+              "encoder_no_repeat_ngram_size": 0,
+              "eos_token_id": 2,
+              "finetuning_task": null,
+              "forced_bos_token_id": null,
+              "forced_eos_token_id": null,
+              "hidden_act": "quick_gelu",
+              "hidden_size": 512,
+              "id2label": {
+                "0": "LABEL_0",
+                "1": "LABEL_1"
+              },
+              "initializer_factor": 1.0,
+              "initializer_range": 0.02,
+              "intermediate_size": 2048,
+              "is_decoder": false,
+              "is_encoder_decoder": false,
+              "label2id": {
+                "LABEL_0": 0,
+                "LABEL_1": 1
+              },
+              "layer_norm_eps": 1e-05,
+              "length_penalty": 1.0,
+              "max_length": 20,
+              "max_position_embeddings": 77,
+              "min_length": 0,
+              "model_type": "clip_text_model",
+              "no_repeat_ngram_size": 0,
+              "num_attention_heads": 8,
+              "num_beam_groups": 1,
+              "num_beams": 1,
+              "num_hidden_layers": 12,
+              "num_return_sequences": 1,
+              "output_attentions": false,
+              "output_hidden_states": false,
+              "output_scores": false,
+              "pad_token_id": 1,
+              "prefix": null,
+              "projection_dim": 512,
+              "problem_type": null,
+              "pruned_heads": {},
+              "remove_invalid_values": false,
+              "repetition_penalty": 1.0,
+              "return_dict": true,
+              "return_dict_in_generate": false,
+              "sep_token_id": null,
+              "task_specific_params": null,
+              "temperature": 1.0,
+              "tie_encoder_decoder": false,
+              "tie_word_embeddings": true,
+              "tokenizer_class": null,
+              "top_k": 50,
+              "top_p": 1.0,
+              "torch_dtype": null,
+              "torchscript": false,
+              "transformers_version": "4.16.0.dev0",
+              "use_bfloat16": false,
+              "vocab_size": 49408
+            },
+            "text_config_dict": null,
+            "transformers_version": null,
+            "vision_config": {
+              "_name_or_path": "",
+              "add_cross_attention": false,
+              "architectures": null,
+              "attention_dropout": 0.0,
+              "bad_words_ids": null,
+              "bos_token_id": null,
+              "chunk_size_feed_forward": 0,
+              "cross_attention_hidden_size": null,
+              "decoder_start_token_id": null,
+              "diversity_penalty": 0.0,
+              "do_sample": false,
+              "dropout": 0.0,
+              "early_stopping": false,
+              "encoder_no_repeat_ngram_size": 0,
+              "eos_token_id": null,
+              "finetuning_task": null,
+              "forced_bos_token_id": null,
+              "forced_eos_token_id": null,
+              "hidden_act": "quick_gelu",
+              "hidden_size": 768,
+              "id2label": {
+                "0": "LABEL_0",
+                "1": "LABEL_1"
+              },
+              "image_size": 224,
+              "initializer_factor": 1.0,
+              "initializer_range": 0.02,
+              "intermediate_size": 3072,
+              "is_decoder": false,
+              "is_encoder_decoder": false,
+              "label2id": {
+                "LABEL_0": 0,
+                "LABEL_1": 1
+              },
+              "layer_norm_eps": 1e-05,
+              "length_penalty": 1.0,
+              "max_length": 20,
+              "min_length": 0,
+              "model_type": "clip_vision_model",
+              "no_repeat_ngram_size": 0,
+              "num_attention_heads": 12,
+              "num_beam_groups": 1,
+              "num_beams": 1,
+              "num_hidden_layers": 12,
+              "num_return_sequences": 1,
+              "output_attentions": false,
+              "output_hidden_states": false,
+              "output_scores": false,
+              "pad_token_id": null,
+              "patch_size": 32,
+              "prefix": null,
+              "projection_dim": 512,
+              "problem_type": null,
+              "pruned_heads": {},
+              "remove_invalid_values": false,
+              "repetition_penalty": 1.0,
+              "return_dict": true,
+              "return_dict_in_generate": false,
+              "sep_token_id": null,
+              "task_specific_params": null,
+              "temperature": 1.0,
+              "tie_encoder_decoder": false,
+              "tie_word_embeddings": true,
+              "tokenizer_class": null,
+              "top_k": 50,
+              "top_p": 1.0,
+              "torch_dtype": null,
+              "torchscript": false,
+              "transformers_version": "4.16.0.dev0",
+              "use_bfloat16": false
+            },
+            "vision_config_dict": null
+          }
+        },
+        "preprocessor_config.json": {
+          "url": "https://huggingface.co/openai/clip-vit-base-patch32/resolve/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/preprocessor_config.json",
+          "sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+          "content": {
+            "crop_size": 224,
+            "do_center_crop": true,
+            "do_normalize": true,
+            "do_resize": true,
+            "feature_extractor_type": "CLIPFeatureExtractor",
+            "image_mean": [
+              0.48145466,
+              0.4578275,
+              0.40821073
+            ],
+            "image_std": [
+              0.26862954,
+              0.26130258,
+              0.27577711
+            ],
+            "resample": 3,
+            "size": 224
+          }
+        }
+      }
+    },
+    {
+      "model_id": "facebook/dinov2-small",
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "checked_at_utc": "2026-11-05T08:58:01.542521+00:00",
+      "api": "https://huggingface.co/api/models/facebook/dinov2-small",
+      "files": {
+        "config.json": {
+          "url": "https://huggingface.co/facebook/dinov2-small/resolve/ed25f3a31f01632728cabb09d1542f84ab7b0056/config.json",
+          "sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+          "content": {
+            "architectures": [
+              "Dinov2Model"
+            ],
+            "attention_probs_dropout_prob": 0.0,
+            "drop_path_rate": 0.0,
+            "hidden_act": "gelu",
+            "hidden_dropout_prob": 0.0,
+            "hidden_size": 384,
+            "image_size": 518,
+            "initializer_range": 0.02,
+            "layer_norm_eps": 1e-06,
+            "layerscale_value": 1.0,
+            "mlp_ratio": 4,
+            "model_type": "dinov2",
+            "num_attention_heads": 6,
+            "num_channels": 3,
+            "num_hidden_layers": 12,
+            "patch_size": 14,
+            "qkv_bias": true,
+            "torch_dtype": "float32",
+            "transformers_version": "4.32.0.dev0",
+            "use_swiglu_ffn": false
+          }
+        },
+        "preprocessor_config.json": {
+          "url": "https://huggingface.co/facebook/dinov2-small/resolve/ed25f3a31f01632728cabb09d1542f84ab7b0056/preprocessor_config.json",
+          "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+          "content": {
+            "crop_size": {
+              "height": 224,
+              "width": 224
+            },
+            "do_center_crop": true,
+            "do_convert_rgb": true,
+            "do_normalize": true,
+            "do_rescale": true,
+            "do_resize": true,
+            "image_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "image_processor_type": "BitImageProcessor",
+            "image_std": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "resample": 3,
+            "rescale_factor": 0.00392156862745098,
+            "size": {
+              "shortest_edge": 256
+            }
+          }
+        }
+      }
+    }
+  ],
+  "inspected_JT_sources": [
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "src/aidetect/data/parquet_source.py",
+      "bytes": 2731,
+      "sha256": "da687f1cc330ea12b30363a471fde9d224d69b964bb70073b37d15e79e57c919"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "src/aidetect/freeze.py",
+      "bytes": 13886,
+      "sha256": "246c5512f5e910e7a36634299b236ab922894ee2a9da7a6d08eb4cc51af4caec"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "src/aidetect/model_runner.py",
+      "bytes": 5121,
+      "sha256": "1a200fa76e36ba59df4d4e7cd7482be1c0be1353a03cc153951911e7ade3fb36"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "docs/MODEL_FREEZE.md",
+      "bytes": 4764,
+      "sha256": "e936043d3e06d3bc1eb1a6303fb049d5b6b67413fb8c953809851dc7598a585c"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "artifacts/manifests/wildfake-30k.json",
+      "bytes": 2660,
+      "sha256": "190d6e3ab4f090f53b5130e0cc34b76949245307056c9e5f23758bdc1516f1b2"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "research/wildfake/scripts/eval_wildfake.py",
+      "bytes": 7544,
+      "sha256": "a1045540202f6a9754cc839cda6bb8f8c73e452a7aae103d52097e6ecf52af9d"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "research/wildfake/scripts/eval_wildfake_patch_full_multiseed.py",
+      "bytes": 8404,
+      "sha256": "5f99f047f4ecd277bc2c55d90505ffb1381679df4e3bdb621486d60ec268d291"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "research/wildfake/scripts/eval_wildfake_full_logo_condition.py",
+      "bytes": 5163,
+      "sha256": "aed98e7e97a019ac213b9f9e1a5379f87fab253fabc5009c904ffdbaef6c76e3"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "research/wildfake/scripts/eval_wildfake_to_genimage_full.py",
+      "bytes": 6364,
+      "sha256": "a1fba0526d3e26471164847b95fc318dd18cb78de2a4d12c2206f99ee57c17a7"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "research/wildfake/results/wildfake_logo.json",
+      "bytes": 7647,
+      "sha256": "887af63e6ab13b4f8ac4aa31154751637f1cfdaffaf4ca3b62d207197190cfb1"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "research/wildfake/results/wildfake_native_vs_canon_mean.json",
+      "bytes": 81705,
+      "sha256": "6250d173611bb717bc8482005c8e28beeb50a164ae1c76c77b715c84fe6d20ac"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "research/wildfake/results/wildfake_to_genimage_full.json",
+      "bytes": 6257,
+      "sha256": "007b6cd6861a4ae373e20e7c45d853a854f97d824cb8207bd54cd092196eafad"
+    },
+    {
+      "revision": "c252df621956f0d226cc96714d8b0de2aaf06b67",
+      "path": "research/wildfake/results/wildfake_patch_full_multiseed_corrected.json",
+      "bytes": 92378,
+      "sha256": "2418c3c825f37a3265e1762403ec8d94696c2a58c16e0f7ae8d0ff9fe6918b9d"
+    }
+  ],
+  "results": [
+    {
+      "name": "synthetic_suite",
+      "scope": "synthetic CLI contract only",
+      "started_at_utc": "2026-11-05T09:02:40.934182+00:00",
+      "command": [
+        "E:\\Dev\\SDKs\\Miniforge3\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_aligned_declared_rows_allow_distinct_branch_preprocessing (test_cache_identity.CacheIdentityTests.test_aligned_declared_rows_allow_distinct_branch_preprocessing) ... ok\ntest_declared_feature_count_must_match_sidecar (test_cache_identity.CacheIdentityTests.test_declared_feature_count_must_match_sidecar) ... ok\ntest_duplicate_identity_rejected_even_with_unique_row_indices (test_cache_identity.CacheIdentityTests.test_duplicate_identity_rejected_even_with_unique_row_indices) ... ok\ntest_equal_length_permutation_is_not_row_alignment (test_cache_identity.CacheIdentityTests.test_equal_length_permutation_is_not_row_alignment) ... ok\ntest_feature_indices_must_be_contiguous_and_match_file_order (test_cache_identity.CacheIdentityTests.test_feature_indices_must_be_contiguous_and_match_file_order) ... ok\ntest_immutable_revision_and_variant_condition_bind_identity (test_cache_identity.CacheIdentityTests.test_immutable_revision_and_variant_condition_bind_identity) ... ok\ntest_invalid_top_and_row_types_reject_cleanly (test_cache_identity.CacheIdentityTests.test_invalid_top_and_row_types_reject_cleanly) ... ok\ntest_joined_rows_require_identical_semantics (test_cache_identity.CacheIdentityTests.test_joined_rows_require_identical_semantics) ... ok\ntest_malformed_json_reports_input_error (test_cache_identity.CacheIdentityTests.test_malformed_json_reports_input_error) ... ok\ntest_missing_file_reports_input_error (test_cache_identity.CacheIdentityTests.test_missing_file_reports_input_error) ... ok\ntest_missing_middle_row_is_not_silently_trimmed (test_cache_identity.CacheIdentityTests.test_missing_middle_row_is_not_silently_trimmed) ... ok\ntest_missing_row_fields_reject_instead_of_vacuous_pass (test_cache_identity.CacheIdentityTests.test_missing_row_fields_reject_instead_of_vacuous_pass) ... ok\ntest_missing_tail_row_is_not_silently_truncated (test_cache_identity.CacheIdentityTests.test_missing_tail_row_is_not_silently_truncated) ... ok\ntest_missing_top_fields_reject (test_cache_identity.CacheIdentityTests.test_missing_top_fields_reject) ... ok\ntest_nonobject_row_rejected (test_cache_identity.CacheIdentityTests.test_nonobject_row_rejected) ... ok\ntest_one_sidecar_cannot_mix_seed_or_fold_assignments (test_cache_identity.CacheIdentityTests.test_one_sidecar_cannot_mix_seed_or_fold_assignments) ... ok\ntest_parent_variants_cannot_cross_partitions (test_cache_identity.CacheIdentityTests.test_parent_variants_cannot_cross_partitions) ... ok\ntest_parent_variants_cannot_disagree_on_label_or_source (test_cache_identity.CacheIdentityTests.test_parent_variants_cannot_disagree_on_label_or_source) ... ok\ntest_protocols_cannot_be_cross_joined (test_cache_identity.CacheIdentityTests.test_protocols_cannot_be_cross_joined) ... ok\ntest_same_parent_variants_in_one_partition_are_allowed (test_cache_identity.CacheIdentityTests.test_same_parent_variants_in_one_partition_are_allowed) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 4.576s\n\nOK\n"
+    },
+    {
+      "name": "probe_bundle_structure",
+      "scope": "tracked Git blob; no inference/fitting",
+      "started_at_utc": "2026-11-05T09:02:45.610525+00:00",
+      "command": [
+        "E:\\Dev\\SDKs\\Miniforge3\\python.exe",
+        "-c",
+        "import subprocess,json,hashlib,io; import numpy as np\nJ=\"c252df621956f0d226cc96714d8b0de2aaf06b67\"\ndef blob(p): return subprocess.check_output([\"git\",\"show\",J+\":\"+p])\nraw=blob(\"artifacts/models/clipdino_mean_latefusion_v1.npz\"); report=json.loads(blob(\"artifacts/models/clipdino_mean_latefusion_v1.json\"))\nwith np.load(io.BytesIO(raw),allow_pickle=False) as b:\n for prefix,n in [(\"clip\",768),(\"dino\",384)]:\n  for suffix in [\"mean\",\"scale\",\"coef\"]: assert b[prefix+\"_\"+suffix].shape==(n,)\n assert float(b[\"threshold\"])==report[\"preprocessing\"][\"threshold\"][\"value\"]\n shapes={k:list(b[k].shape) for k in b.files}\nassert hashlib.sha256(raw).hexdigest()==report[\"model\"][\"bundle_sha256\"]\nassert sum(report[\"data\"][\"split\"].values())==report[\"data\"][\"rows\"]==30000\nprint(json.dumps({\"scope\":\"tracked probe bundle structure, not inference or accuracy\",\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"shapes\":shapes,\"report_split_sum\":30000},indent=2))"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"scope\": \"tracked probe bundle structure, not inference or accuracy\",\n  \"bytes\": 29748,\n  \"sha256\": \"2cfa3e8d43973894c98db27b1361f2d4292b626b33f4ab4cd5164a4b40272a86\",\n  \"shapes\": {\n    \"clip_mean\": [\n      768\n    ],\n    \"clip_scale\": [\n      768\n    ],\n    \"clip_coef\": [\n      768\n    ],\n    \"clip_intercept\": [],\n    \"dino_mean\": [\n      384\n    ],\n    \"dino_scale\": [\n      384\n    ],\n    \"dino_coef\": [\n      384\n    ],\n    \"dino_intercept\": [],\n    \"threshold\": [],\n    \"model_version\": [],\n    \"label_map\": [\n      2\n    ],\n    \"clip_selected_c\": [],\n    \"dino_selected_c\": [],\n    \"clip_validation_auroc\": [],\n    \"dino_validation_auroc\": [],\n    \"fusion_validation_auroc\": []\n  },\n  \"report_split_sum\": 30000\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "metadata_consistency",
+      "scope": "metadata/config/result statements only",
+      "started_at_utc": "2026-11-05T09:05:05.439039+00:00",
+      "command": [
+        "E:\\Dev\\SDKs\\Miniforge3\\python.exe",
+        "-c",
+        "import json,subprocess\nfrom pathlib import Path\nm=json.loads(Path(\"docs/audits/stage-b-validation-2026-11-05.json\").read_text())[\"model_metadata\"]\nc=m[0][\"files\"][\"config.json\"][\"content\"]; d=m[1][\"files\"][\"config.json\"][\"content\"]\nassert c[\"vision_config\"][\"hidden_size\"]==768 and c[\"projection_dim\"]==512 and d[\"hidden_size\"]==384\nJ=\"c252df621956f0d226cc96714d8b0de2aaf06b67\"\ndef load(p): return json.loads(subprocess.check_output([\"git\",\"show\",J+\":\"+p]))\nr=load(\"research/wildfake/results/wildfake_logo.json\"); assert r[\"protocol\"][\"seeds\"]==1\np=load(\"research/wildfake/results/wildfake_patch_full_multiseed_corrected.json\"); assert p[\"protocol\"][\"seeds\"]==5\nx=load(\"research/wildfake/results/wildfake_to_genimage_full.json\"); assert x[\"protocol\"][\"seeds\"]==3 and x[\"protocol\"][\"genimage_rows\"]==6000\nfiles=subprocess.check_output([\"git\",\"ls-tree\",\"-r\",\"--name-only\",J,\"research/wildfake/results\"],text=True).splitlines(); count=sum(f.endswith(\".json\") for f in files); assert count==115\nprint(json.dumps({\"scope\":\"config and recorded metadata only\",\"widths\":{\"clip_l10\":768,\"clip_projected\":512,\"dino_small\":384},\"logo_reported_seed_count\":1,\"corrected_reported_seeds\":5,\"transfer_reported_seeds\":3,\"transfer_reported_rows_per_source\":6000,\"tracked_result_json_count\":count},indent=2))"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"scope\": \"config and recorded metadata only\",\n  \"widths\": {\n    \"clip_l10\": 768,\n    \"clip_projected\": 512,\n    \"dino_small\": 384\n  },\n  \"logo_reported_seed_count\": 1,\n  \"corrected_reported_seeds\": 5,\n  \"transfer_reported_seeds\": 3,\n  \"transfer_reported_rows_per_source\": 6000,\n  \"tracked_result_json_count\": 115\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "dependency_inventory",
+      "scope": "diagnostic",
+      "started_at_utc": "2026-11-05T09:02:46.105257+00:00",
+      "command": [
+        "E:\\Dev\\SDKs\\Miniforge3\\python.exe",
+        "-c",
+        "import importlib.util,json,platform; print(json.dumps({'python':platform.python_version(),'modules':{m:importlib.util.find_spec(m) is not None for m in ['numpy','PIL','sklearn','torch','transformers','pyarrow','pandas']}},indent=2))"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"python\": \"3.13.13\",\n  \"modules\": {\n    \"numpy\": true,\n    \"PIL\": true,\n    \"sklearn\": false,\n    \"torch\": false,\n    \"transformers\": false,\n    \"pyarrow\": false,\n    \"pandas\": false\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "baseline_adapter_import",
+      "scope": "current main-based branch, expected missing adapter",
+      "started_at_utc": "2026-11-05T09:02:46.158803+00:00",
+      "command": [
+        "E:\\Dev\\SDKs\\Miniforge3\\python.exe",
+        "-c",
+        "import sys;sys.path.insert(0,'src');from aidetect.data import iter_parquet"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys;sys.path.insert(0,'src');from aidetect.data import iter_parquet\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'aidetect.data'\n"
+    },
+    {
+      "name": "baseline_pipeline_attempt",
+      "scope": "existing full pipeline, no successful 19 checks expected",
+      "started_at_utc": "2026-11-05T09:02:46.211631+00:00",
+      "command": [
+        "E:\\Dev\\SDKs\\Miniforge3\\python.exe",
+        "scripts/verify_pipeline.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"E:\\HKUST\\COMPUTER VISION\\jc-ai-image-detection\\scripts\\verify_pipeline.py\", line 15, in <module>\n    from sklearn.linear_model import LogisticRegression\nModuleNotFoundError: No module named 'sklearn'\n"
+    },
+    {
+      "name": "tracked_python_syntax",
+      "scope": "syntax, not import/runtime",
+      "started_at_utc": "2026-11-05T09:02:46.378245+00:00",
+      "command": [
+        "E:\\Dev\\SDKs\\Miniforge3\\python.exe",
+        "-c",
+        "import ast,subprocess;from pathlib import Path; ps=subprocess.check_output(['git','ls-files','*.py'],text=True).splitlines();[ast.parse(Path(p).read_text(encoding='utf-8'),filename=p) for p in ps];print('PASS: parsed',len(ps),'tracked Python files; syntax only')"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: parsed 45 tracked Python files; syntax only\n",
+      "stderr": ""
+    },
+    {
+      "name": "main_merge_base",
+      "scope": "branch ancestry",
+      "started_at_utc": "2026-11-05T09:02:46.544055+00:00",
+      "command": [
+        "git",
+        "merge-base",
+        "origin/main",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "35774bdf002a4e4a98d7392841548debefd35862\n",
+      "stderr": ""
+    },
+    {
+      "name": "protected_paths",
+      "scope": "original production/result paths unchanged",
+      "started_at_utc": "2026-11-05T09:02:46.587705+00:00",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "35774bdf002a4e4a98d7392841548debefd35862",
+        "--",
+        "src",
+        "scripts",
+        ":(exclude)scripts/audit_cache_identity.py",
+        "paper",
+        "presentation",
+        "experiments",
+        "README.md",
+        "docs/verification.md",
+        "docs/results-2026-10-18.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "tdd_history": {
+    "initial_host_TEMP": "PermissionError; scratch relocated to explicit workspace experiments directory; no global TEMP setting changed",
+    "initial_behavior_RED": "one test failed because auditor CLI was missing",
+    "rejection_RED": "17 tests, 61 failed subcase assertions against minimal accepting implementation",
+    "review_RED": "20 tests, 4 failed assertions for mixed assignments and same-parent semantics",
+    "final_GREEN": "20 tests pass; fixture refinement separates per-sidecar schema from pairwise seed/fold mismatch"
+  },
+  "red_log_sha256": {
+    "experiments/jc-stage-b-red.log": "d6f6d863ab92e54c050535aadaae633a3a43c117d9de8ae7d6312ded01f510ab",
+    "experiments/jc-stage-b-review-red.log": "72c26280469a134f99c445174b53853dcfef0e5022d835671b27a1f04adea1fc"
+  },
+  "replay_note": "Stored Python/Git commands replay from this repository; metadata_consistency uses this tracked JSON. Probe/source checks require the pinned JT Git object (fetch its branch, not its caches). HTTP configs are retained as parsed snapshots with original-response SHA-256 and immutable source URLs. No experiments/jc temporary file is needed to replay stored checks.",
+  "final_artifact_gate": {
+    "checked_at_utc": "2026-11-05T09:06:27.005729+00:00",
+    "local_links": 16,
+    "immutable_stage_a_blob_links": 2,
+    "result": "PASS at documentation/evidence scope only",
+    "checks": [
+      "local links exist",
+      "immutable Git blob links resolve",
+      "JSON parses and expected pipeline failures retained",
+      "configuration revision/hash format",
+      "Stage A ancestry excluded",
+      "new auditor/test syntax"
+    ]
+  }
+}

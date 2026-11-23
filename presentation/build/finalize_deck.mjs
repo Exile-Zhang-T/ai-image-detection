@@ -3,11 +3,11 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { PresentationFile } from "@oai/artifact-tool";
 
-const SKILL_DIR = "/Users/zhangjintong/.codex/plugins/cache/openai-primary-runtime/presentations/26.1015.12040/skills/presentations";
-const workspaceDir = "/Users/zhangjintong/HKUST/ai-image-detection";
+const SKILL_DIR = "/Users/zhangjintong/.codex/plugins/cache/openai-primary-runtime/presentations/26.1119.11507/skills/presentations";
+const workspaceDir = path.resolve(".");
 const buildDir = path.join(workspaceDir, "presentation/build");
 const candidatePath = path.join(buildDir, "deck_candidate.pptx");
-const FINAL_PPTX = path.join(workspaceDir, "presentation/out/CV_AI_Image_Detection_Talk_v3.pptx");
+const FINAL_PPTX = path.join(workspaceDir, "presentation/out/CV_AI_Image_Detection_Talk_v4.pptx");
 
 const { finalizePresentation } = await import(pathToFileURL(
   path.join(SKILL_DIR, "container_tools/artifact_tool_utils.mjs"),
@@ -19,8 +19,8 @@ await fs.mkdir(path.dirname(FINAL_PPTX), { recursive: true });
 
 const requirements = {
   explicitTotalSlideCount: 13,
-  requiredNativeTableOwnerSlides: [3, 4, 9, 11, 12],
-  requiredNativeChartOwnerSlides: [5, 7, 10],
+  requiredNativeTableOwnerSlides: [3, 4, 9, 10, 11, 12],
+  requiredNativeChartOwnerSlides: [5, 7],
   materializeLiteralChartWorkbooks: true,
 };
 
@@ -36,11 +36,11 @@ const result = await finalizePresentation({
     "--expected-slide-size-emu", "12192000,6858000",
     "--validate-bullet-geometry",
     "--validate-heading-fit",
-    ...[3, 4, 9, 11, 12].flatMap((n) => ["--require-native-table-slide", String(n)]),
+    ...[3, 4, 9, 10, 11, 12].flatMap((n) => ["--require-native-table-slide", String(n)]),
   ],
   fontPolicy: { basis: "design", families: ["Arial", "Aptos"] },
   verifyArtifactToolImport: true,
-  receiptPath: path.join(stagingDir, "CV_AI_Image_Detection_Talk_v3.validation.json"),
+  receiptPath: path.join(stagingDir, "CV_AI_Image_Detection_Talk_v4.validation.json"),
 });
 
 console.log(JSON.stringify(result, null, 2));
