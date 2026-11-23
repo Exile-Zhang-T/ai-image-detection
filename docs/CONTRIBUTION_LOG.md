@@ -11,6 +11,7 @@ Every member should add a concrete record after each substantive merged pull req
 | 2026-11-18 | ZHANG, Bingkun [BK] | member/bk/ablation / PR #3 | Ablation matrix/harness, pooled and shard-0 tables, figures, LaTeX insert, representation/provenance audit and checker | BAO, Jiacheng |
 | 2026-11-23 | BAO, Jiacheng [JC] | member/jc/data-manifest / PR #5 | Stage A provenance manifest, source metadata, code-to-claim audit, bounded validation and report | Exile-Zhang-T |
 | 2026-11-23 | BAO, Jiacheng [JC] | member/jc/evaluation-protocol / PR #6 | Stage B protocol matrix, cache identity contract/auditor, 20 synthetic tests and result-provenance matrix | Exile-Zhang-T |
+| 2026-11-23 | lijz0128 [LJZ] | member/ljz/method-implementation-draft / PR #8 | Attributed method and single-image implementation draft for final paper integration | Exile-Zhang-T |
 
 ## Audit rules
 
@@ -39,5 +40,5 @@ Status: **PARTIAL** by design. The checker verifies declared sidecar metadata on
 - B2: 5ba4e0251cc689dac06b8a9d86ea3cf959630701 — strict cache-identity contract, read-only auditor and 20 synthetic CLI tests.
 - B3: cd9823ae00662ab8692bd593da77b5dd872773f3 — representation/result provenance, validation evidence and handoff.
 - Merged PR #6 as 02f9a15 on 2026-11-23.
-- Validation: 20/20 synthetic cache-identity tests, CLI import/help, Python parsing and diff checks.
+- Validation at merge: 20/20 synthetic cache-identity tests, CLI import/help, Python parsing and diff checks. The current main snapshot later passes 42 tests; both optional offline model-integration tests also pass when explicitly enabled.
 - Real-cache bytes, full-population identity/leakage, historical provenance and Stage C experiments remain outside this contribution and are not claimed.
