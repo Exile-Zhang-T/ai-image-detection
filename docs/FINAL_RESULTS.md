@@ -1,6 +1,6 @@
 # Final Results Handoff
 
-Date: 2026-11-05
+Date: 2026-11-23
 
 This document is the source-of-truth summary for the final paper and slides.
 Do not copy numbers from historical drafts unless that number is repeated here
@@ -27,6 +27,24 @@ Deployment model on its in-distribution 70/15/15 held-out split:
 
 This is not a cross-generator result. Every generator appears in training and
 test.
+
+## Final S5/S6 ablation
+
+WildFake 30k, group x condition 70/15/15, five seeds with an independent
+train/validation/test split and refit per seed:
+
+| System | Test AUROC | Test TPR at 1% FPR |
+|---|---:|---:|
+| S5: CLIP L10 + native DINO mean | 0.9768 +/- 0.0025 | 0.6760 +/- 0.0364 |
+| S6: CLIP L10 + canonical DINO mean | 0.9707 +/- 0.0029 | 0.5607 +/- 0.0520 |
+| S6 minus S5 | -0.0061 +/- 0.0007 | -0.1152 |
+
+All five per-seed AUROC deltas are negative. Canonicalising the DINO branch
+therefore decreases both ranking quality and the 1%-FPR operating point in this
+in-distribution comparison. This is not a LOGO or cross-dataset result.
+
+Evidence: `results/ablation_s5_s6_final.json`; checker:
+`scripts/check_ablation_final.py`; figure: `paper/figures/fig_s5_s6_final.pdf`.
 
 ## Main cross-generator results
 
