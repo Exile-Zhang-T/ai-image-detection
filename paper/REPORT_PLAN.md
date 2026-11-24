@@ -207,6 +207,20 @@ Move to supplementary or omit from the 6-page version:
 | Dec 10–11 | Page-limit trimming; claim audit vs FINAL_RESULTS; proofread |
 | Dec 12 | Submit |
 
+## LaTeX assets (ready)
+
+- `paper/tables_v2.tex` — Table 1 audit, Table 2 routed system, Table 3a modern
+  5-seed, Table 3b target adaptation.
+- `paper/figures_v2.tex` — Figure blocks for architecture, external failure, and
+  target adaptation curves.
+- `paper/references.bib` — appended Platt, Guo, Ovadia, Geifman–El-Yaniv, Lee,
+  Sun, Synthbuster, CIFAKE, and OpenFakeTiny entries; existing keys unchanged.
+- Figure PDFs: `fig_system_architecture.pdf`, `fig2_external_failure.pdf`,
+  `fig3_target_adaptation.pdf`.
+- Remaining: assemble `main_v2.tex` after the title/contribution decision, then
+  compile on a TeX machine (no TeX toolchain in this environment) and trim to
+  6 pages.
+
 ## Risks / decisions
 
 - **6-page limit:** the audit must be compressed; target adaptation may become a
