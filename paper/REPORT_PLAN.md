@@ -182,7 +182,8 @@ Add:
 - Sun et al. 2022 (kNN OOD).
 - Bammey 2024 (Synthbuster).
 - Bird & Lotfi 2024 (CIFAKE).
-- OpenFake dataset/paper (2025; verify exact citation).
+- Livernoche et al. (2025), OpenFake (arXiv:2509.09495) and Complex Data Lab
+  OpenFakeTiny dataset card.
 - Keep GenImage, CNNDetection, UniversalFakeDetect, CLIP, DINOv2.
 
 ## What to cut from the current paper

@@ -162,5 +162,6 @@ same evidence that makes it credible defines what it still cannot do.
   AI-generated images. NeurIPS Datasets & Benchmarks.
 - Wang, S.-Y., et al. (2020). CNN-generated images are surprisingly easy to spot…
   for now. CVPR.
-- OpenFakeTiny dataset card (Hugging Face, 2025); verify exact citation before
-  submission.
+- Livernoche, V., et al. (2025). OpenFake: An Open Dataset and Platform Toward
+  Real-World Deepfake Detection. arXiv:2509.09495; Complex Data Lab,
+  OpenFakeTiny (Hugging Face dataset).

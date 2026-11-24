@@ -24,7 +24,7 @@
 - [x] Shard ratio corrected: 7–10× → 3–8× seed variance.
 - [x] OpenFakeTiny bibliography entry no longer invents a subtitle.
 - [ ] Final title + contribution order.
-- [ ] Exact OpenFakeTiny dataset-card citation (replace the placeholder note).
+- [x] Exact OpenFakeTiny citation: Livernoche et al., arXiv:2509.09495 (2025) + Complex Data Lab dataset card.
 - [ ] Confirm author names/order and course code.
 - [ ] Confirm `paper/main.tex` (old audit draft) is not the submitted file;
       it still contains the 7–10× claim.

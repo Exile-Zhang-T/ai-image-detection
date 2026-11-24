@@ -38,6 +38,6 @@ The v2 source is `main_v2.tex` plus:
 - Static checks: braces balanced, no non-ASCII characters, float environments
   paired, no undefined references.
 - The title and contribution order are still open decisions for the team.
-- `openfake2025dataset` needs the exact dataset-card citation before submission.
+- `openfake2025dataset`/`livernoche2025openfake` now cite the OpenFake paper (arXiv:2509.09495) and the Complex Data Lab dataset card.
 - Table 3 (target adaptation) was moved into the text + Figure 3 to meet the
   6-page limit; it can return to a supplementary table.
