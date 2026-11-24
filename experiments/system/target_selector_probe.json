@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-24T00:42:05.749266+00:00",
+  "purpose": "Probe whether a three-class CLIP-L10 selector can auto-detect a registered target domain. This is not a production selector.",
+  "protocol": {
+    "classes": [
+      "legacy",
+      "modern",
+      "target"
+    ],
+    "train": "WildFake train + OpenFakeTiny core_train + Synthbuster adaptation content half",
+    "test": "Synthbuster test content half; WildFake test; OpenFake core_test; Reddit",
+    "C": 0.01,
+    "c_selection": "fixed for probe; not promoted",
+    "seed": 0
+  },
+  "target_probability_summary": {
+    "synthbuster_test": {
+      "mean": 0.8038772827240697,
+      "median": 0.9687173458834509,
+      "p90": 0.9992800201125758,
+      "p99": 0.9999474433955152
+    },
+    "wildfake_test": {
+      "mean": 0.06133402175362379,
+      "median": 0.0008859931620501002,
+      "p90": 0.1706502451993295,
+      "p99": 0.9383687016860828
+    },
+    "openfake_core_test": {
+      "mean": 0.006036422445680283,
+      "median": 2.912512168847921e-05,
+      "p90": 0.004047208155886636,
+      "p99": 0.1680201438727213
+    },
+    "openfake_reddit": {
+      "mean": 0.008667615162934727,
+      "median": 7.280762387568798e-06,
+      "p90": 0.0015933457995978791,
+      "p99": 0.25433721848919905
+    }
+  },
+  "operating_points": [
+    {
+      "threshold": 0.5,
+      "target_match_rate": 0.8328571428571429,
+      "wildfake_false_target": 0.04480922803904171,
+      "openfake_false_target": 0.0016,
+      "reddit_false_target": 0.004
+    },
+    {
+      "threshold": 0.7,
+      "target_match_rate": 0.7635714285714286,
+      "wildfake_false_target": 0.027284826974267967,
+      "openfake_false_target": 0.0016,
+      "reddit_false_target": 0.0024
+    },
+    {
+      "threshold": 0.9,
+      "target_match_rate": 0.6371428571428571,
+      "wildfake_false_target": 0.013087843833185448,
+      "openfake_false_target": 0.0008,
+      "reddit_false_target": 0.0016
+    },
+    {
+      "threshold": 0.99,
+      "target_match_rate": 0.34714285714285714,
+      "wildfake_false_target": 0.0024401064773735583,
+      "openfake_false_target": 0.0,
+      "reddit_false_target": 0.0008
+    }
+  ],
+  "target_vs_other_auroc": {
+    "wildfake_test": 0.968223158828749,
+    "openfake_core_test": 0.9948514285714286,
+    "openfake_reddit": 0.9944234285714285
+  },
+  "claim_boundary": [
+    "Probe only; C is fixed and no selector artifact is promoted.",
+    "Synthbuster+ was already inspected during diagnosis.",
+    "A false target match on WildFake is 4.5% at threshold 0.5; a production selector needs a high threshold plus an abstain band.",
+    "This is supervised registered-domain detection, not open-set OOD."
+  ]
+}

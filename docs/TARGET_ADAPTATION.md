@@ -113,9 +113,38 @@ AUROC 0.8128, test AUROC 0.7992).
 - **The oracle is still far away:** at 1% FPR the modern branch can reach
   28.6-31.5% TPR; adaptation captures only part of it because the calibration
   sample is small and the target distribution differs.
-- **Automatic domain detection is still open:** the profile applies only when
-  the caller declares the target domain; the current router is a two-domain
-  fingerprint.
+- **Automatic profile selection is a promising probe, not production:** a
+  three-class registered-domain selector reaches 83.3% target match at 0.5
+  with 4.5% false target on WildFake, or 63.7% match with 1.3% false at 0.9.
+  Open-set OOD remains open; the current profile path requires the caller to
+  declare the target domain.
+
+## Automatic profile selection (probe)
+
+A declared profile is safe, but can the system detect that an input belongs to
+the registered target domain? A probe trains a three-class CLIP-L10 selector
+(legacy / modern / target) on WildFake train, OpenFakeTiny core_train, and the
+Synthbuster+ adaptation content half. It is evaluated once on the Synthbuster+
+test half and on the other held-out domains.
+
+Target-class probability operating points:
+
+| Threshold | Synthbuster target match | WildFake false target | OpenFake false target | Reddit false target |
+|---:|---:|---:|---:|---:|
+| 0.50 | 83.3% | 4.5% | 0.2% | 0.4% |
+| 0.70 | 76.4% | 2.7% | 0.2% | 0.2% |
+| 0.90 | 63.7% | 1.3% | 0.1% | 0.2% |
+| 0.99 | 34.7% | 0.2% | 0.0% | 0.1% |
+
+Target-vs-other AUROC: WildFake 0.968, OpenFake core_test 0.995, Reddit 0.994.
+This is a **supervised registered-domain selector**, not open-set OOD. It is
+promising for auto-applying a known target profile with a high threshold and an
+abstain band, but the 4.5% WildFake false-target rate at 0.5 is too high for
+blind automation. The probe is not integrated into the production system and no
+selector coefficients are promoted.
+
+Evidence: `experiments/system/target_selector_probe.json`; script
+`scripts/probe_target_selector.py`.
 
 ## Claim boundary
 
