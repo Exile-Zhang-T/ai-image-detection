@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-24T00:38:55.712668+00:00",
+  "purpose": "Few-shot target-domain adaptation prototype on Synthbuster+. Adaptation selects branch, Platt calibration, and 1% FPR threshold; test is disjoint by content and, for the second split, by generator.",
+  "data": {
+    "features": "/Users/zhangjintong/deepseek/cv-work/data/external/synthbuster_features.npz",
+    "rows": 2800,
+    "real": 200,
+    "fake": 2600,
+    "content_ids": 200
+  },
+  "candidates": [
+    "legacy_fusion",
+    "legacy_clip",
+    "modern_clip"
+  ],
+  "target_fpr": 0.01,
+  "splits": [
+    {
+      "split": "seen-generator_heldout-content",
+      "adaptation": {
+        "n": 1400,
+        "real": 100,
+        "fake": 1300,
+        "generators": [
+          "FLUX.1-dev",
+          "FLUX.1-schnell",
+          "SD3-medium",
+          "dalle2",
+          "dalle3",
+          "firefly",
+          "glide",
+          "imagen3",
+          "midjourney-v5",
+          "stable-diffusion-1-3",
+          "stable-diffusion-1-4",
+          "stable-diffusion-2",
+          "stable-diffusion-xl"
+        ]
+      },
+      "test": {
+        "n": 1400,
+        "real": 100,
+        "fake": 1300,
+        "generators": [
+          "FLUX.1-dev",
+          "FLUX.1-schnell",
+          "SD3-medium",
+          "dalle2",
+          "dalle3",
+          "firefly",
+          "glide",
+          "imagen3",
+          "midjourney-v5",
+          "stable-diffusion-1-3",
+          "stable-diffusion-1-4",
+          "stable-diffusion-2",
+          "stable-diffusion-xl"
+        ]
+      },
+      "profile": {
+        "schema_version": 2,
+        "domain": "synthbuster-seen-generator_heldout-content",
+        "branch": "modern_clip",
+        "calibration": "platt",
+        "platt_slope": 0.7114281541370013,
+        "platt_intercept": 6.197551210553534,
+        "threshold_raw": 0.17035443377598547,
+        "threshold_calibrated": 0.9937647195131852,
+        "target_fpr": 0.01,
+        "adaptation_auroc": 0.7996076923076924,
+        "n_real": 100,
+        "n_fake": 1300,
+        "candidate_aurocs": {
+          "legacy_fusion": 0.6829076923076922,
+          "legacy_clip": 0.6930615384615384,
+          "modern_clip": 0.7996076923076924
+        }
+      },
+      "profile_path": "/Users/zhangjintong/deepseek/cv-work/experiments/system/target_profiles/synthbuster_seen-generator_heldout-content.json",
+      "profile_test": {
+        "n": 1400,
+        "auroc": 0.8178692307692308,
+        "tpr_at_adapted_threshold": 0.15,
+        "fpr_at_adapted_threshold": 0.0,
+        "tpr_at_1pct_fpr_oracle": 0.3153846153846154,
+        "ece_calibrated": 0.012367433203382208,
+        "confusion": {
+          "tp": 195,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1105
+        },
+        "test_per_generator": [
+          {
+            "source": "FLUX.1-dev",
+            "n_fake": 100,
+            "auroc": 0.886,
+            "tpr_at_adapted_threshold": 0.14,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "FLUX.1-schnell",
+            "n_fake": 100,
+            "auroc": 0.8734999999999999,
+            "tpr_at_adapted_threshold": 0.12,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "SD3-medium",
+            "n_fake": 100,
+            "auroc": 0.7913,
+            "tpr_at_adapted_threshold": 0.08,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "dalle2",
+            "n_fake": 100,
+            "auroc": 0.7252000000000001,
+            "tpr_at_adapted_threshold": 0.03,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "dalle3",
+            "n_fake": 100,
+            "auroc": 0.9747,
+            "tpr_at_adapted_threshold": 0.62,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "firefly",
+            "n_fake": 100,
+            "auroc": 0.6584,
+            "tpr_at_adapted_threshold": 0.05,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "glide",
+            "n_fake": 100,
+            "auroc": 0.7772,
+            "tpr_at_adapted_threshold": 0.07,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "imagen3",
+            "n_fake": 100,
+            "auroc": 0.8424,
+            "tpr_at_adapted_threshold": 0.1,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "midjourney-v5",
+            "n_fake": 100,
+            "auroc": 0.8075,
+            "tpr_at_adapted_threshold": 0.04,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "stable-diffusion-1-3",
+            "n_fake": 100,
+            "auroc": 0.7979,
+            "tpr_at_adapted_threshold": 0.1,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "stable-diffusion-1-4",
+            "n_fake": 100,
+            "auroc": 0.8013999999999999,
+            "tpr_at_adapted_threshold": 0.09,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "stable-diffusion-2",
+            "n_fake": 100,
+            "auroc": 0.7945999999999999,
+            "tpr_at_adapted_threshold": 0.2,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "stable-diffusion-xl",
+            "n_fake": 100,
+            "auroc": 0.9022,
+            "tpr_at_adapted_threshold": 0.31,
+            "fpr_on_test_reals": 0.0
+          }
+        ]
+      },
+      "operating_curve": [
+        {
+          "target_fpr": 0.01,
+          "branch": "modern_clip",
+          "threshold_raw": 0.17035443377598547,
+          "test_auroc": 0.8178692307692308,
+          "test_tpr": 0.15,
+          "test_fpr": 0.0,
+          "test_ece_calibrated": 0.012367433203382208,
+          "platt_slope": 0.7114281541370013,
+          "platt_intercept": 6.197551210553534
+        },
+        {
+          "target_fpr": 0.05,
+          "branch": "modern_clip",
+          "threshold_raw": 0.026120384979666074,
+          "test_auroc": 0.8178692307692308,
+          "test_tpr": 0.45384615384615384,
+          "test_fpr": 0.04,
+          "test_ece_calibrated": 0.012367433203382208,
+          "platt_slope": 0.7114281541370013,
+          "platt_intercept": 6.197551210553534
+        },
+        {
+          "target_fpr": 0.1,
+          "branch": "modern_clip",
+          "threshold_raw": 0.019176324207142333,
+          "test_auroc": 0.8178692307692308,
+          "test_tpr": 0.5076923076923077,
+          "test_fpr": 0.05,
+          "test_ece_calibrated": 0.012367433203382208,
+          "platt_slope": 0.7114281541370013,
+          "platt_intercept": 6.197551210553534
+        }
+      ],
+      "default_system_test": {
+        "coverage": 0.9757142857142858,
+        "abstain_rate": 0.024285714285714244,
+        "route_legacy": 0.9735714285714285,
+        "route_modern": 0.002142857142857143,
+        "route_unknown": 0.024285714285714285,
+        "tpr_at_threshold_covered": 0.3570300157977883,
+        "fpr_at_threshold_covered": 0.1,
+        "decisions": {
+          "ai": 462,
+          "real": 904,
+          "abstain": 34
+        }
+      },
+      "zero_shot_modern_test": {
+        "auroc": 0.8178692307692308,
+        "threshold": 0.8991424286111647,
+        "tpr_at_threshold": 0.013846153846153847,
+        "fpr_at_threshold": 0.0,
+        "tpr_at_1pct_fpr_oracle": 0.3153846153846154
+      },
+      "oracle_test": {
+        "branch": "modern_clip",
+        "tpr_at_1pct_fpr": 0.3153846153846154
+      }
+    },
+    {
+      "split": "heldout-generator_heldout-content",
+      "adaptation": {
+        "n": 700,
+        "real": 100,
+        "fake": 600,
+        "generators": [
+          "FLUX.1-dev",
+          "SD3-medium",
+          "dalle3",
+          "glide",
+          "midjourney-v5",
+          "stable-diffusion-1-4"
+        ]
+      },
+      "test": {
+        "n": 800,
+        "real": 100,
+        "fake": 700,
+        "generators": [
+          "FLUX.1-schnell",
+          "dalle2",
+          "firefly",
+          "imagen3",
+          "stable-diffusion-1-3",
+          "stable-diffusion-2",
+          "stable-diffusion-xl"
+        ]
+      },
+      "profile": {
+        "schema_version": 2,
+        "domain": "synthbuster-heldout-generator_heldout-content",
+        "branch": "modern_clip",
+        "calibration": "platt",
+        "platt_slope": 0.7172962727598771,
+        "platt_intercept": 5.3919564404057905,
+        "threshold_raw": 0.17035443377598547,
+        "threshold_calibrated": 0.986024731746117,
+        "target_fpr": 0.01,
+        "adaptation_auroc": 0.8127833333333332,
+        "n_real": 100,
+        "n_fake": 600,
+        "candidate_aurocs": {
+          "legacy_fusion": 0.68815,
+          "legacy_clip": 0.7162833333333334,
+          "modern_clip": 0.8127833333333332
+        }
+      },
+      "profile_path": "/Users/zhangjintong/deepseek/cv-work/experiments/system/target_profiles/synthbuster_heldout-generator_heldout-content.json",
+      "profile_test": {
+        "n": 800,
+        "auroc": 0.7991714285714284,
+        "tpr_at_adapted_threshold": 0.13,
+        "fpr_at_adapted_threshold": 0.0,
+        "tpr_at_1pct_fpr_oracle": 0.2857142857142857,
+        "ece_calibrated": 0.03211969311827475,
+        "confusion": {
+          "tp": 91,
+          "fp": 0,
+          "tn": 100,
+          "fn": 609
+        },
+        "test_per_generator": [
+          {
+            "source": "FLUX.1-schnell",
+            "n_fake": 100,
+            "auroc": 0.8734999999999999,
+            "tpr_at_adapted_threshold": 0.12,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "dalle2",
+            "n_fake": 100,
+            "auroc": 0.7252000000000001,
+            "tpr_at_adapted_threshold": 0.03,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "firefly",
+            "n_fake": 100,
+            "auroc": 0.6584,
+            "tpr_at_adapted_threshold": 0.05,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "imagen3",
+            "n_fake": 100,
+            "auroc": 0.8424,
+            "tpr_at_adapted_threshold": 0.1,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "stable-diffusion-1-3",
+            "n_fake": 100,
+            "auroc": 0.7979,
+            "tpr_at_adapted_threshold": 0.1,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "stable-diffusion-2",
+            "n_fake": 100,
+            "auroc": 0.7945999999999999,
+            "tpr_at_adapted_threshold": 0.2,
+            "fpr_on_test_reals": 0.0
+          },
+          {
+            "source": "stable-diffusion-xl",
+            "n_fake": 100,
+            "auroc": 0.9022,
+            "tpr_at_adapted_threshold": 0.31,
+            "fpr_on_test_reals": 0.0
+          }
+        ]
+      },
+      "operating_curve": [
+        {
+          "target_fpr": 0.01,
+          "branch": "modern_clip",
+          "threshold_raw": 0.17035443377598547,
+          "test_auroc": 0.7991714285714284,
+          "test_tpr": 0.13,
+          "test_fpr": 0.0,
+          "test_ece_calibrated": 0.03211969311827475,
+          "platt_slope": 0.7172962727598771,
+          "platt_intercept": 5.3919564404057905
+        },
+        {
+          "target_fpr": 0.05,
+          "branch": "modern_clip",
+          "threshold_raw": 0.026120384979666074,
+          "test_auroc": 0.7991714285714284,
+          "test_tpr": 0.4114285714285714,
+          "test_fpr": 0.04,
+          "test_ece_calibrated": 0.03211969311827475,
+          "platt_slope": 0.7172962727598771,
+          "platt_intercept": 5.3919564404057905
+        },
+        {
+          "target_fpr": 0.1,
+          "branch": "modern_clip",
+          "threshold_raw": 0.019176324207142333,
+          "test_auroc": 0.7991714285714284,
+          "test_tpr": 0.47,
+          "test_fpr": 0.05,
+          "test_ece_calibrated": 0.03211969311827475,
+          "platt_slope": 0.7172962727598771,
+          "platt_intercept": 5.3919564404057905
+        }
+      ],
+      "default_system_test": {
+        "coverage": 0.97125,
+        "abstain_rate": 0.028750000000000053,
+        "route_legacy": 0.9675,
+        "route_modern": 0.00375,
+        "route_unknown": 0.02875,
+        "tpr_at_threshold_covered": 0.3412112259970458,
+        "fpr_at_threshold_covered": 0.1,
+        "decisions": {
+          "ai": 241,
+          "real": 536,
+          "abstain": 23
+        }
+      },
+      "zero_shot_modern_test": {
+        "auroc": 0.7991714285714284,
+        "threshold": 0.8991424286111647,
+        "tpr_at_threshold": 0.008571428571428572,
+        "fpr_at_threshold": 0.0,
+        "tpr_at_1pct_fpr_oracle": 0.2857142857142857
+      },
+      "oracle_test": {
+        "branch": "modern_clip",
+        "tpr_at_1pct_fpr": 0.2857142857142857
+      }
+    }
+  ],
+  "claim_boundary": [
+    "Synthbuster+ was already inspected during diagnosis; this is a prototype, not an untouched benchmark.",
+    "Adaptation uses labelled target rows; it is not zero-shot.",
+    "The held-out-generator split is the stricter estimate; the seen-generator split is the realistic same-domain calibration case.",
+    "A profile should only be applied when the caller declares the matching target domain."
+  ]
+}

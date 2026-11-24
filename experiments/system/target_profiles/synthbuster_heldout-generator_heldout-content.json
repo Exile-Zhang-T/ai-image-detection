@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "domain": "synthbuster-heldout-generator_heldout-content",
+  "branch": "modern_clip",
+  "calibration": "platt",
+  "platt_slope": 0.7172962727598771,
+  "platt_intercept": 5.3919564404057905,
+  "threshold_raw": 0.17035443377598547,
+  "threshold_calibrated": 0.986024731746117,
+  "target_fpr": 0.01,
+  "adaptation_auroc": 0.8127833333333332,
+  "n_real": 100,
+  "n_fake": 600,
+  "candidate_aurocs": {
+    "legacy_fusion": 0.68815,
+    "legacy_clip": 0.7162833333333334,
+    "modern_clip": 0.8127833333333332
+  }
+}
