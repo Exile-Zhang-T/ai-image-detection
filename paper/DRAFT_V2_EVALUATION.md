@@ -115,7 +115,7 @@ content; the stricter split also holds out 7 of 13 generators.
 *Table 3b: Target adaptation on Synthbuster+; selected branch is modern CLIP on
 both splits.*
 
-The comparison to the default system is the point. On the held-out-generator
+Figure 3 plots the operating curve. The comparison to the default system is the point. On the held-out-generator
 split, the default router system reaches 34.1% TPR at 10.0% FPR; the adapted
 modern branch reaches 41.1% TPR at 4.0% FPR for a 5% target. At a 1% target the
 adapted threshold is too conservative with 100 target reals (13.0% TPR at 0.0%

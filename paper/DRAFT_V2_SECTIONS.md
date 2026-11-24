@@ -128,7 +128,8 @@ The baseline is not universal. Without refitting or threshold selection:
 | Synthbuster+ official test, 2.8k / 13 generators | 0.6820 | 0.1135 |
 | OpenFakeTiny core_test, 2025–2026 generators | 0.8467 | 0.3908 |
 
-The failure is heterogeneous. On Synthbuster+, FLUX.1-dev has a same-content
+Figure 2 visualises the ranking, the low-FPR operating point, and the
+per-generator paired wins. The failure is heterogeneous. On Synthbuster+, FLUX.1-dev has a same-content
 paired win of 50.0%, Imagen 3 54.5%, and SD3-medium 58.5%, while DALL·E 3 reaches
 93.5% and GLIDE 90.0%. Scores are saturated: on CIFAKE the median fusion score
 is 0.9908 for real images and 0.9956 for fake images, so the fixed threshold
