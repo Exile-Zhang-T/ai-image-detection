@@ -66,8 +66,8 @@ part of the contribution.
 ### 6.1 Five lessons
 
 1. **Benchmark construction can dominate the result.** Container/resolution,
-   resampling, real-domain pairing, and shard variance each move AUROC by
-   0.07–0.51, more than a typical model gain. A score without a protocol is not
+   resampling, real-domain pairing, and shard variance move AUROC by 0.07–0.51
+   across the four confounds, more than a typical model gain. A score without a protocol is not
    a deployment estimate.
 2. **Domain shift is the real problem.** The same frozen detector reaches 0.976
    in-distribution and 0.579 on CIFAKE. Cross-generator claims must be

@@ -14,8 +14,8 @@ AI-generated image detectors are usually reported as a single AUROC. We argue
 that a deployable detector is a decision system: it must know which domain it is
 in, calibrate its score, and abstain outside its evidence. We first audit two
 public benchmarks and show that container and native resolution, resampling
-kernel, real-domain pairing, and data-shard variance each move AUROC by
-0.07–0.51, more than typical model gains. A reproducible frozen CLIP+DINO
+kernel, real-domain pairing, and data-shard variance move AUROC by 0.07–0.51
+across the four confounds, more than typical model gains. A reproducible frozen CLIP+DINO
 baseline reaches 0.976 in-distribution AUROC, but only 0.579 on CIFAKE, 0.682 on
 Synthbuster+, and 0.847 on 2025–2026 generators. We therefore build a routed
 system: a 32×32 specialist (0.995 AUROC), a modern-generator branch trained on
@@ -74,8 +74,8 @@ available.
 Our contributions are:
 
 1. **A quantified benchmark audit.** Container/resolution, resampling,
-   real-domain pairing, and shard variance can each change AUROC by 0.07–0.51;
-   shard variance is 3–8× seed variance. We keep the negative controls.
+   real-domain pairing, and shard variance can change AUROC by 0.07–0.51 across
+   the four confounds; shard variance is 3–8× seed variance. We keep the negative controls.
 2. **A reproducible frozen baseline and an external failure map.** The baseline
    reaches 0.9761 in-distribution AUROC and 0.6837 TPR at 1% FPR; external
    tests expose 0.579/0.682/0.847 failure boundaries and a 32×32 collapse.

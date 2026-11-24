@@ -28,8 +28,8 @@ AI-generated image detectors are usually reported as a single AUROC. We argue
 that a deployable detector is a decision system: it must know which domain it is
 in, calibrate its score, and abstain outside its evidence. We first audit two
 public benchmarks and show that container and native resolution, resampling
-kernel, real-domain pairing, and data-shard variance each move AUROC by
-0.07--0.51, more than typical model gains. A reproducible frozen CLIP+DINO
+kernel, real-domain pairing, and data-shard variance move AUROC by 0.07--0.51
+across the four confounds, more than typical model gains. A reproducible frozen CLIP+DINO
 baseline reaches 0.976 in-distribution AUROC, but only 0.579 on CIFAKE, 0.682 on
 Synthbuster+, and 0.847 on 2025--2026 generators. We therefore build a routed
 system: a 32$\times$32 specialist (0.995 AUROC), a modern-generator branch trained
@@ -86,8 +86,8 @@ available.
 Our contributions are:
 \begin{enumerate}
 \item \textbf{A quantified benchmark audit.} Container/resolution, resampling,
-real-domain pairing, and shard variance can each change AUROC by 0.07--0.51;
-shard variance is 3--8$\times$ seed variance. We keep the negative controls.
+real-domain pairing, and shard variance can change AUROC by 0.07--0.51 across
+the four confounds; shard variance is 3--8$\times$ seed variance. We keep the negative controls.
 \item \textbf{A reproducible frozen baseline and an external failure map.} The
 baseline reaches 0.9761 in-distribution AUROC and 0.6837 TPR at 1\% FPR; external
 tests expose 0.579/0.682/0.847 failure boundaries and a 32$\times$32 collapse.
@@ -334,8 +334,9 @@ leakage; historical GenImage row identity and producer revisions remain UNVERIFI
 \section{What We Learned and What Remains}
 
 \textbf{Five lessons.} (1) Benchmark construction can dominate the result:
-container/resolution, resampling, real-domain pairing, and shard variance each
-move AUROC by 0.07--0.51, more than a typical model gain. (2) Domain shift is the
+container/resolution, resampling, real-domain pairing, and shard variance
+move AUROC by 0.07--0.51 across the four confounds, more than a typical model
+gain. (2) Domain shift is the
 real problem: the same frozen detector reaches 0.976 in-distribution and 0.579 on
 CIFAKE. (3) Data coverage beats architecture: a 2,500-image generator-disjoint
 modern branch moves 2025--2026 AUROC from 0.847 to 0.959 $\pm$ 0.004. (4) A strong
