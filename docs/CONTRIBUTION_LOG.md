@@ -12,10 +12,11 @@ Every member should add a concrete record after each substantive merged pull req
 | 2026-11-23 | BAO, Jiacheng [JC] | member/jc/data-manifest / PR #5 | Stage A provenance manifest, source metadata, code-to-claim audit, bounded validation and report | Exile-Zhang-T |
 | 2026-11-23 | BAO, Jiacheng [JC] | member/jc/evaluation-protocol / PR #6 | Stage B protocol matrix, cache identity contract/auditor, 20 synthetic tests and result-provenance matrix | Exile-Zhang-T |
 | 2026-11-23 | lijz0128 [LJZ] | member/ljz/method-implementation-draft / PR #8 | Attributed method and single-image implementation draft for final paper integration | Exile-Zhang-T |
+| 2026-11-24 | ZHANG, Jintong [JT] | main / PR #12–#21 | Routed system kernel (modern branch, domain router, temperature calibration, abstain), v5 deck/script/PDF/cue cards, five-seed modern replication, secondary Synthbuster+ check, lightweight test runner | Team review pending |
 
 ## Pending branch work (not merged)
 
-2026-11-18 | ZONG, Yiran [YR] | `member/yr/interactive-test-system` | Implementation commit `134b178`; PR pending | Initial v0.1 interactive frozen-model evaluation system: image/batch inference, corruption previews and runs, ROC/calibration/threshold diagnostics, failure analysis, reproducible exports, 16 passing new tests and user guide (`docs/yr-test-system.md`); testing and updates will continue, including the reference-score discrepancy documented in `docs/yr-test-system-verification.md`; not a final acceptance release | Independent review pending (JT: protocol; LJ: inference)
+2026-11-24 | ZONG, Yiran [YR] | `member/yr/interactive-test-system` | Merged into `main` (`2ba6cb9`) by JT | Interactive frozen-model evaluation system: image/batch inference, corruption previews and runs, ROC/calibration/threshold diagnostics, failure analysis, reproducible exports, 16 passing new tests and user guide (`docs/yr-test-system.md`); the reference-score discrepancy is documented in `docs/yr-test-system-verification.md` | Integrated; team review pending
 
 ## Audit rules
 
