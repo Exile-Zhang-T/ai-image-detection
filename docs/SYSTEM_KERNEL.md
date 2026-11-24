@@ -146,6 +146,10 @@ transferred; this operating-point gap is reported rather than hidden.
   in its training data: new-family AUROC is 0.9034 vs 0.9704 on seen families.
 - Reddit calibration does not transfer (ECE 0.2592); calibration is an
   in-domain statement, not a cross-domain guarantee.
+- On a secondary Synthbuster+ check, the router sends 97.7% to legacy even
+  though the modern branch ranks better (0.6820→0.8085 AUROC); the domain
+  fingerprint and fixed threshold do not transfer to a third domain. See
+  `docs/SYNTHBUSTER_SECONDARY.md`.
 - The 32x32 specialist has no temperature calibration and is evaluated on one
   fixed split.
 - No HTTP service, authentication, rate limiting, persistence, drift monitor, or

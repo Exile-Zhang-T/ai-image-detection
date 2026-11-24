@@ -56,6 +56,20 @@ Calibration (seed 0): temperature `1.0642`, calibrated threshold `0.8865`,
 calibrated ECE on core_test `0.0763`; Reddit ECE `0.2579` shows calibration does
 not transfer to the external distribution.
 
+## Secondary Synthbuster+ check
+
+Synthbuster+ was already inspected during diagnosis, so this is a secondary
+check, not an untouched benchmark. The modern branch improves the ranking from
+0.6820 to **0.8085 AUROC**, with large per-generator gains on FLUX.1-dev
+(0.491→0.868), Imagen 3 (0.508→0.815), SD3-medium (0.567→0.779), and SDXL
+(0.832→0.903); it is mixed on DALL-E 2 and GLIDE. TPR at 1% FPR only moves
+0.1135→0.1412, and the fixed threshold transfers badly (TPR 1.31%, FPR 0.00%).
+
+The routed system sends 97.7% of Synthbuster+ to legacy, so it inherits the
+legacy result rather than the better modern ranking. This is the key boundary:
+a branch can improve a third domain's ranking while the router and threshold do
+not transfer. See `docs/SYNTHBUSTER_SECONDARY.md`.
+
 ## Claim boundary
 
 Safe:
@@ -66,12 +80,15 @@ Safe:
   families are weaker (AUROC 0.9084, TPR@1% 0.3667).
 - The branch must be routed by a domain gate; it is not a drop-in replacement
   for the legacy detector.
+- On Synthbuster+, ranking improves (0.6820→0.8085), but routing and the fixed
+  threshold do not transfer; the system still needs target-domain adaptation.
 
 Not safe:
 
 - "The modern branch solves arbitrary new generators."
 - "The branch is universal or calibrated across domains."
 - "The five-seed spread is a new benchmark estimate."
+- "The modern branch solves Synthbuster+ or any third domain."
 
 ## Reproduce
 

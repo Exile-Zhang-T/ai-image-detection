@@ -77,6 +77,7 @@
 - Router 是 supervised domain fingerprint，不是通用 OOD。
 - 2.31% 是 router abstain，不是全部不确定性上界。
 - OpenFake/Reddit coverage 不是 100%；不要四舍五入成“全中”。
+- Synthbuster 二次检查：modern ranking 0.682→0.809，但 97.7% 仍路由 legacy，fixed-threshold TPR 1.3%。
 
 ---
 
@@ -87,13 +88,13 @@
 2. Domain shift 才是真问题（0.976→0.579）。
 3. Data coverage beats architecture（2.5k：0.847→0.959，5 seeds）。
 4. 强分支会跨域崩（modern 0.655 on WildFake）→ routing/abstain 是一等公民。
-5. Calibration 是域内性质（Reddit ECE 0.259 vs in-domain 0.076）。
+5. Calibration/routing 是域内性质（Reddit ECE 0.259 vs in-domain 0.076；Synthbuster 97.7% legacy）。
 
 **收尾**  
 “一个可信的检测器，不是分数最高的分类器，而是知道自己的域、并且敢说‘我不知道’的系统。谢谢。”
 
 **下一步**  
-Synthbuster+ 二次验证；目标域 calibration；人工复核/监控；然后才是 HTTP service。
+Target-domain routing/calibration；人工复核/监控；然后才是 HTTP service。
 
 ---
 
