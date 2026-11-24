@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-24T00:42:05.749266+00:00",
+  "generated_at_utc": "2026-11-24T00:43:52.192797+00:00",
   "purpose": "Probe whether a three-class CLIP-L10 selector can auto-detect a registered target domain. This is not a production selector.",
+  "selector": {
+    "schema_version": 1,
+    "classes": [
+      "legacy",
+      "modern",
+      "target"
+    ],
+    "target_class": "target",
+    "high_threshold": 0.9,
+    "low_threshold": 0.5,
+    "feature_dim": 768,
+    "n_classes": 3
+  },
+  "selector_artifact": "/Users/zhangjintong/deepseek/cv-work/experiments/system/target_profiles/selector_synthbuster_v1.npz",
   "protocol": {
     "classes": [
       "legacy",

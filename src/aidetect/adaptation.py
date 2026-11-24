@@ -270,3 +270,156 @@ def save_profile(path: str | Path, profile: TargetProfile) -> None:
 
 def load_profile(path: str | Path) -> TargetProfile:
     return TargetProfile.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+@dataclass(frozen=True)
+class TargetSelector:
+    """Three-class registered-domain selector (legacy / modern / target).
+
+    The selector is trained on labelled domain blocks and outputs a target-class
+    probability. It is a *registered-domain* selector, not open-set OOD.
+    """
+
+    classes: tuple[str, ...]
+    target_class: str
+    mean: np.ndarray
+    scale: np.ndarray
+    coef: np.ndarray
+    intercept: np.ndarray
+    high_threshold: float = 0.9
+    low_threshold: float = 0.5
+
+    def __post_init__(self):
+        if self.target_class not in self.classes:
+            raise ValueError("target_class must be one of classes")
+        if not 0 < self.low_threshold < self.high_threshold < 1:
+            raise ValueError("selector thresholds must satisfy 0 < low < high < 1")
+        if self.coef.shape[0] != len(self.classes):
+            raise ValueError("selector coefficient rows must match classes")
+        if self.intercept.shape != (len(self.classes),):
+            raise ValueError("selector intercept dimension mismatch")
+
+    @property
+    def target_index(self) -> int:
+        return self.classes.index(self.target_class)
+
+    def probabilities(self, clip_features: np.ndarray) -> np.ndarray:
+        features = np.asarray(clip_features, dtype=np.float64)
+        if features.ndim == 1:
+            features = features[None, :]
+        if features.shape[1] != self.mean.size:
+            raise ValueError(
+                f"selector feature dimension mismatch: expected {self.mean.size}, got {features.shape}"
+            )
+        logits = ((features - self.mean) / self.scale) @ self.coef.T + self.intercept
+        logits = np.clip(logits, -60.0, 60.0)
+        exp = np.exp(logits - logits.max(axis=1, keepdims=True))
+        return exp / exp.sum(axis=1, keepdims=True)
+
+    def target_probability(self, clip_features: np.ndarray) -> float:
+        return float(self.probabilities(clip_features)[0, self.target_index])
+
+    def choose(self, clip_features: np.ndarray) -> str:
+        probability = self.target_probability(clip_features)
+        if probability >= self.high_threshold:
+            return "target"
+        if probability >= self.low_threshold:
+            return "uncertain"
+        return "other"
+
+    def to_dict(self) -> dict:
+        return {
+            "schema_version": 1,
+            "classes": list(self.classes),
+            "target_class": self.target_class,
+            "high_threshold": self.high_threshold,
+            "low_threshold": self.low_threshold,
+            "feature_dim": int(self.mean.size),
+            "n_classes": len(self.classes),
+        }
+
+    def save(self, path: str | Path) -> None:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(
+            path,
+            classes=np.asarray(self.classes),
+            target_class=np.asarray(self.target_class),
+            mean=self.mean,
+            scale=self.scale,
+            coef=self.coef,
+            intercept=self.intercept,
+            high_threshold=np.asarray(self.high_threshold, dtype=np.float64),
+            low_threshold=np.asarray(self.low_threshold, dtype=np.float64),
+        )
+
+    @classmethod
+    def load(cls, path: str | Path) -> "TargetSelector":
+        with np.load(Path(path), allow_pickle=False) as archive:
+            missing = {
+                "classes",
+                "target_class",
+                "mean",
+                "scale",
+                "coef",
+                "intercept",
+                "high_threshold",
+                "low_threshold",
+            }.difference(archive.files)
+            if missing:
+                raise ValueError(f"selector artifact missing fields: {sorted(missing)}")
+            return cls(
+                classes=tuple(np.asarray(archive["classes"]).astype(str)),
+                target_class=str(np.asarray(archive["target_class"]).reshape(())),
+                mean=np.asarray(archive["mean"], dtype=np.float64),
+                scale=np.asarray(archive["scale"], dtype=np.float64),
+                coef=np.asarray(archive["coef"], dtype=np.float64),
+                intercept=np.asarray(archive["intercept"], dtype=np.float64),
+                high_threshold=float(np.asarray(archive["high_threshold"]).reshape(())),
+                low_threshold=float(np.asarray(archive["low_threshold"]).reshape(())),
+            )
+
+
+def fit_target_selector(
+    feature_blocks: Mapping[str, np.ndarray],
+    *,
+    target_class: str = "target",
+    c_value: float = 0.01,
+    high_threshold: float = 0.9,
+    low_threshold: float = 0.5,
+    random_state: int = 0,
+) -> TargetSelector:
+    """Fit a multinomial registered-domain selector on labelled blocks."""
+    from sklearn.preprocessing import StandardScaler
+
+    if target_class not in feature_blocks:
+        raise ValueError("feature_blocks must contain the target_class block")
+    if len(feature_blocks) < 2:
+        raise ValueError("at least two domain blocks are required")
+    classes = tuple(sorted(feature_blocks))
+    blocks = [np.asarray(feature_blocks[name], dtype=np.float64) for name in classes]
+    if any(block.ndim != 2 for block in blocks):
+        raise ValueError("feature blocks must be two-dimensional")
+    if len({block.shape[1] for block in blocks}) != 1:
+        raise ValueError("feature blocks must share the same dimension")
+    features = np.concatenate(blocks, axis=0)
+    labels = np.concatenate(
+        [np.full(len(block), index, dtype=np.int64) for index, block in enumerate(blocks)]
+    )
+    scaler = StandardScaler().fit(features)
+    model = LogisticRegression(
+        C=float(c_value),
+        max_iter=4000,
+        class_weight="balanced",
+        random_state=random_state,
+    ).fit(scaler.transform(features), labels)
+    return TargetSelector(
+        classes=classes,
+        target_class=target_class,
+        mean=scaler.mean_.astype(np.float64),
+        scale=scaler.scale_.astype(np.float64),
+        coef=np.asarray(model.coef_, dtype=np.float64),
+        intercept=np.asarray(model.intercept_, dtype=np.float64),
+        high_threshold=float(high_threshold),
+        low_threshold=float(low_threshold),
+    )

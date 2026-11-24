@@ -9,7 +9,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from aidetect.adaptation import TargetProfile  # noqa: E402
+from aidetect.adaptation import TargetProfile, TargetSelector  # noqa: E402
 from aidetect.system import SystemDetector  # noqa: E402
 
 
@@ -200,6 +200,78 @@ class SystemDetectorTests(unittest.TestCase):
         )
         self.assertEqual(result["route"], "target_profile")
         self.assertEqual(result["decision"], "ai")
+
+    def _selector(self) -> TargetSelector:
+        return TargetSelector(
+            classes=("legacy", "modern", "target"),
+            target_class="target",
+            mean=np.zeros(2),
+            scale=np.ones(2),
+            coef=np.array([[0.0, 0.0], [0.0, 0.0], [1.0, 0.0]]),
+            intercept=np.zeros(3),
+            high_threshold=0.9,
+            low_threshold=0.5,
+        )
+
+    def _auto_detector(self) -> SystemDetector:
+        return SystemDetector(
+            _legacy_bundle("legacy-test"),
+            _modern_bundle(),
+            _legacy_bundle("specialist-test"),
+            _router_bundle(),
+            _calibration(),
+            target_selector=self._selector(),
+            registered_target_profile=self._profile("modern_clip"),
+        )
+
+    def test_auto_selector_target_route(self):
+        detector = self._auto_detector()
+        result = detector.predict_features(
+            np.array([[3.0, 0.0]]),
+            np.array([[0.0, 0.0]]),
+            width=1024,
+            height=1024,
+        )
+        self.assertEqual(result["route"], "target_profile")
+        self.assertEqual(result["route_reason"], "selector_target")
+        self.assertGreater(result["selector_probability"], 0.9)
+        self.assertEqual(result["decision"], "ai")
+
+    def test_auto_selector_uncertain_band_abstains(self):
+        detector = self._auto_detector()
+        result = detector.predict_features(
+            np.array([[1.0, 0.0]]),
+            np.array([[0.0, 0.0]]),
+            width=1024,
+            height=1024,
+        )
+        self.assertEqual(result["route"], "target_uncertain")
+        self.assertEqual(result["decision"], "abstain")
+        self.assertEqual(result["abstain_reason"], "target_domain_uncertain")
+        self.assertGreaterEqual(result["selector_probability"], 0.5)
+        self.assertLess(result["selector_probability"], 0.9)
+
+    def test_auto_selector_other_domain_uses_router(self):
+        detector = self._auto_detector()
+        result = detector.predict_features(
+            np.array([[-3.0, 0.0]]),
+            np.array([[0.0, 0.0]]),
+            width=1024,
+            height=1024,
+        )
+        self.assertEqual(result["route"], "legacy")
+        self.assertLess(result["selector_probability"], 0.5)
+
+    def test_requires_selector_and_profile_together(self):
+        with self.assertRaises(ValueError):
+            SystemDetector(
+                _legacy_bundle("legacy-test"),
+                _modern_bundle(),
+                _legacy_bundle("specialist-test"),
+                _router_bundle(),
+                _calibration(),
+                target_selector=self._selector(),
+            )
 
     def test_target_profile_rejects_unknown_branch(self):
         with self.assertRaises(ValueError):

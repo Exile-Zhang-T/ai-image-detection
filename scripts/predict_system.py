@@ -12,7 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from aidetect.adaptation import load_profile  # noqa: E402
+from aidetect.adaptation import TargetSelector, load_profile  # noqa: E402
 from aidetect.system import SystemDetector  # noqa: E402
 
 
@@ -44,12 +44,34 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Optional TargetProfile JSON; bypasses the router for a declared domain.",
     )
+    parser.add_argument(
+        "--target-selector",
+        type=Path,
+        default=None,
+        help="Optional TargetSelector artifact for registered-domain auto-selection.",
+    )
+    parser.add_argument(
+        "--registered-target-profile",
+        type=Path,
+        default=None,
+        help="TargetProfile paired with --target-selector.",
+    )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
     try:
+        selector = (
+            TargetSelector.load(args.target_selector)
+            if args.target_selector is not None
+            else None
+        )
+        registered_profile = (
+            load_profile(args.registered_target_profile)
+            if args.registered_target_profile is not None
+            else None
+        )
         detector = SystemDetector(
             args.legacy_bundle,
             args.modern_bundle,
@@ -59,6 +81,8 @@ def main() -> int:
             device=args.device,
             allow_download=args.allow_download,
             abstain_margin=args.abstain_margin,
+            target_selector=selector,
+            registered_target_profile=registered_profile,
         )
         profile = (
             load_profile(args.target_profile)

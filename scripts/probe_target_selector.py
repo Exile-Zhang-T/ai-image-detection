@@ -21,15 +21,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
 
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
+from aidetect.adaptation import fit_target_selector  # noqa: E402
 from aidetect.freeze import stratified_group_condition_split  # noqa: E402
 
 
@@ -43,6 +41,7 @@ DEFAULT_OPENFAKE = Path(
 )
 DEFAULT_SYNTHBUSTER = REPO / "data" / "external" / "synthbuster_features.npz"
 DEFAULT_OUTPUT = REPO / "experiments" / "system" / "target_selector_probe.json"
+DEFAULT_SELECTOR = REPO / "experiments" / "system" / "target_profiles" / "selector_synthbuster_v1.npz"
 
 
 def content_split(image_ids: np.ndarray, seed: int = 0) -> tuple[set[str], set[str]]:
@@ -60,6 +59,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--synthbuster", type=Path, default=DEFAULT_SYNTHBUSTER)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--c", type=float, default=0.01)
+    parser.add_argument("--selector-out", type=Path, default=DEFAULT_SELECTOR)
     parser.add_argument("--seed", type=int, default=0)
     return parser.parse_args()
 
@@ -84,30 +84,21 @@ def main() -> int:
     adapt = np.isin(image_ids, sorted(first_half))
     test = np.isin(image_ids, sorted(second_half))
 
-    x_train = np.concatenate([wildfake[wf_train], of_train, synth[adapt]], axis=0)
-    y_train = np.concatenate(
-        [
-            np.zeros(len(wf_train), dtype=np.int64),
-            np.ones(len(of_train), dtype=np.int64),
-            np.full(len(synth[adapt]), 2, dtype=np.int64),
-        ]
+    selector = fit_target_selector(
+        {
+            "legacy": wildfake[wf_train],
+            "modern": of_train,
+            "target": synth[adapt],
+        },
+        target_class="target",
+        c_value=args.c,
+        high_threshold=0.9,
+        low_threshold=0.5,
     )
-    selector = Pipeline(
-        [
-            ("scale", StandardScaler()),
-            (
-                "probe",
-                LogisticRegression(
-                    C=args.c,
-                    max_iter=4000,
-                    class_weight="balanced",
-                ),
-            ),
-        ]
-    ).fit(x_train, y_train)
+    selector.save(args.selector_out)
 
     def target_probability(features: np.ndarray) -> np.ndarray:
-        return selector.predict_proba(features)[:, 2]
+        return selector.probabilities(features)[:, selector.target_index]
 
     domains = {
         "synthbuster_test": target_probability(synth[test]),
@@ -142,6 +133,8 @@ def main() -> int:
             "Probe whether a three-class CLIP-L10 selector can auto-detect a "
             "registered target domain. This is not a production selector."
         ),
+        "selector": selector.to_dict(),
+        "selector_artifact": str(args.selector_out),
         "protocol": {
             "classes": ["legacy", "modern", "target"],
             "train": "WildFake train + OpenFakeTiny core_train + Synthbuster adaptation content half",
@@ -162,7 +155,7 @@ def main() -> int:
         "operating_points": operating,
         "target_vs_other_auroc": gates,
         "claim_boundary": [
-            "Probe only; C is fixed and no selector artifact is promoted.",
+            "Prototype selector artifact is saved for the draft branch; C is fixed and it is not promoted to main.",
             "Synthbuster+ was already inspected during diagnosis.",
             "A false target match on WildFake is 4.5% at threshold 0.5; a production selector needs a high threshold plus an abstain band.",
             "This is supervised registered-domain detection, not open-set OOD.",

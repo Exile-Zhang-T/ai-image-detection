@@ -10,8 +10,10 @@ sys.path.insert(0, str(REPO / "src"))
 
 from aidetect.adaptation import (  # noqa: E402
     TargetProfile,
+    TargetSelector,
     evaluate_profile,
     fit_target_profile,
+    fit_target_selector,
     load_profile,
     save_profile,
 )
@@ -71,6 +73,59 @@ class TargetAdaptationTests(unittest.TestCase):
         self.assertIn("tpr_at_adapted_threshold", metrics)
         self.assertIn("fpr_at_adapted_threshold", metrics)
         self.assertIn("ece_calibrated", metrics)
+
+    def test_target_selector_fit_and_round_trip(self):
+        rng = np.random.RandomState(1)
+        blocks = {
+            "legacy": rng.normal([-3, 0], 0.3, (100, 2)),
+            "modern": rng.normal([0, 3], 0.3, (100, 2)),
+            "target": rng.normal([3, 0], 0.3, (100, 2)),
+        }
+        selector = fit_target_selector(blocks, c_value=0.1)
+        self.assertEqual(selector.classes, ("legacy", "modern", "target"))
+        self.assertEqual(selector.choose(np.array([[3.0, 0.0]])), "target")
+        self.assertEqual(selector.choose(np.array([[-3.0, 0.0]])), "other")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "selector.npz"
+            selector.save(path)
+            restored = TargetSelector.load(path)
+        self.assertEqual(restored.classes, selector.classes)
+        self.assertEqual(restored.target_class, selector.target_class)
+        self.assertEqual(restored.high_threshold, selector.high_threshold)
+        np.testing.assert_array_equal(restored.mean, selector.mean)
+        np.testing.assert_array_equal(restored.coef, selector.coef)
+
+    def test_target_selector_uncertain_band(self):
+        selector = TargetSelector(
+            classes=("legacy", "modern", "target"),
+            target_class="target",
+            mean=np.zeros(2),
+            scale=np.ones(2),
+            coef=np.array([[0.0, 0.0], [0.0, 0.0], [1.0, 0.0]]),
+            intercept=np.zeros(3),
+            high_threshold=0.9,
+            low_threshold=0.5,
+        )
+        self.assertEqual(selector.choose(np.array([[3.0, 0.0]])), "target")
+        self.assertEqual(selector.choose(np.array([[0.0, 0.0]])), "other")
+        self.assertEqual(selector.choose(np.array([[1.0, 0.0]])), "uncertain")
+
+    def test_target_selector_rejects_missing_target_block(self):
+        with self.assertRaises(ValueError):
+            fit_target_selector({"legacy": np.zeros((5, 2)), "modern": np.ones((5, 2))})
+
+    def test_target_selector_rejects_bad_thresholds(self):
+        with self.assertRaises(ValueError):
+            TargetSelector(
+                classes=("legacy", "target"),
+                target_class="target",
+                mean=np.zeros(2),
+                scale=np.ones(2),
+                coef=np.zeros((2, 2)),
+                intercept=np.zeros(2),
+                high_threshold=0.5,
+                low_threshold=0.9,
+            )
 
     def test_rejects_inverted_or_zero_slope_on_load(self):
         profile = fit_target_profile("synthetic", self.scores, self.labels)

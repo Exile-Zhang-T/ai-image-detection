@@ -116,8 +116,38 @@ AUROC 0.8128, test AUROC 0.7992).
 - **Automatic profile selection is a promising probe, not production:** a
   three-class registered-domain selector reaches 83.3% target match at 0.5
   with 4.5% false target on WildFake, or 63.7% match with 1.3% false at 0.9.
-  Open-set OOD remains open; the current profile path requires the caller to
-  declare the target domain.
+  Auto mode is implemented, but the selector artifact is a probe and open-set
+  OOD remains open.
+
+## Auto mode (registered-domain selector)
+
+The probe artifact can be used in the serving path when a target profile is
+registered:
+
+```python
+selector = TargetSelector.load(".../selector_synthbuster_v1.npz")
+profile = load_profile(".../synthbuster_seen-generator_heldout-content.json")
+detector = SystemDetector(..., target_selector=selector, registered_target_profile=profile)
+```
+
+CLI:
+
+```bash
+python scripts/predict_system.py image.png \
+  --target-selector experiments/system/target_profiles/selector_synthbuster_v1.npz \
+  --registered-target-profile experiments/system/target_profiles/synthbuster_seen-generator_heldout-content.json
+```
+
+Policy in auto mode:
+
+- target probability >= 0.9 -> apply the registered profile;
+- 0.5 <= probability < 0.9 -> `target_uncertain` / `abstain`;
+- probability < 0.5 -> normal router.
+
+The selector artifact is a probe (C fixed at 0.01), not a production model.
+At threshold 0.9 it matches 63.7% of the target test and false-matches 1.3% of
+WildFake; at 0.5 it matches 83.3% and false-matches 4.5%. The 0.9/0.5 band is
+deliberately conservative.
 
 ## Automatic profile selection (probe)
 
