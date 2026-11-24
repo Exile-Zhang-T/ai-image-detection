@@ -1,36 +1,31 @@
-# Target-domain adaptation and external transfer pilot
+# External adaptation and generalization evidence
 
-Owner: `lijz0128`. Evaluated code: `263588f33227357c4a035dce72548333b7f08465`.
+Owner: `lijz0128`. Base system: `263588f33227357c4a035dce72548333b7f08465`. PR #26 compatibility snapshot: `b6ffd1ed92c4beb48be46be8ad103ec680a1963d`.
 
-The existing router selected the legacy branch on almost every sampled external image. A fixed modern-branch policy, aspect-preserving RGB resize to a maximum side of 2048, and a Mirage-development threshold improved held-out detection.
+The larger frozen evaluation does **not** support replacing the default router with a modern-only profile. Low-FPR adaptation reduces false alarms but loses substantial AI recall. Branch rankings reverse across datasets. This PR contains research code and evidence; production sources, model bundles, and the presentation tag are unchanged. Merge and presentation use remain decisions for @Exile-Zhang-T.
 
-The frozen candidate threshold is **0.01372787427365626**. It maximizes balanced accuracy on 80 labeled Mirage development images. This policy is intended for experimental target-domain use. The production router and artifacts retain their existing configuration.
+## Latest independent-source test
 
-| Evaluation | Original routing with same resize | Candidate | Candidate real FPR |
-|---|---:|---:|---:|
-| Mirage held-out, 80 images | 52.5% accuracy | 80% | 20% |
-| Second dataset, 200 images | 57.5% accuracy | 78.5% | 35% |
+CommunityForensics, 12 predeclared systematically spaced shards: 1,506 rows, 1,494 unique images (788 real / 706 AI), 12 exact duplicates removed, zero inference failures. Zero exact-byte overlap with 1,160 previous external/adaptation images. No CommunityForensics fitting or threshold selection.
 
-Accuracy includes all sampled inputs and counts abstentions as unresolved. The second test reused the Mirage threshold without fitting. Its AI recall was 92%, compared with 60% for the original system. The high false-positive rates require further work before a low-false-alarm deployment.
+| Frozen policy | Accuracy | AI TPR | Real FPR | Abstentions |
+|---|---:|---:|---:|---:|
+| Original router, same 2048px input policy | 72.49% | 56.23% | 7.11% | 74 |
+| Other-source empirical 5% profile | 65.53% | 30.88% | 3.43% | 0 |
+| Other-source conservative profile | 63.32% | 25.35% | 2.66% | 0 |
 
-## Evidence
+The conservative profile's FPR Wilson interval is 1.75–4.04%, but clustered systematic sampling does not establish a universal population FPR guarantee. LAION alone has 21/491 false positives (4.28%). No FFHQ coverage was obtained. Labels are publisher-provided; training/perceptual overlap is unverified. Legacy AUROC is 0.8689 versus modern 0.7707 on this sample. See the report for fixed-branch ablations and sparse subgroup limitations.
 
-- [Mirage report](mirage/REPORT.md), [frozen candidate](mirage/frozen_candidate.json), [manifest](mirage/protocol.json), [held-out outputs](mirage/test.json).
-- [Second-dataset report](transfer/REPORT.md), [manifest](transfer/protocol.json), [outputs](transfer/predictions.json), [paired comparison](transfer/comparison.json).
-- [Initial diagnostic report](initial/REPORT.md) and [environment](initial/environment.txt).
+## Evidence and reproduction
 
-Dataset labels come from their publishers. Exact image-byte overlap checks passed between sampled development and test sets. Perceptual overlap, training overlap and unknown source clustering remain limitations. Full dataset performance is unmeasured.
+- [Reproduction commands and presentation scope](REPRODUCE.md): offline score audit, isolated runtime preparation, full fresh inference, dependencies, downloads, and expected thresholds.
+- [Generalization report](generalization/REPORT.md): frozen cross-source evaluation, per-source/model groups, confidence intervals, and interpretation. [Predictions](generalization/predictions.json), [protocol](generalization/protocol.json), [provenance](generalization/provenance.json), [verification](generalization/package_verification.json).
+- [TargetProfile validation](profile_validation/REPORT.md): 400 adaptation + 400 fresh same-dataset holdout images; actual target-profile serving integration and one CLI check. Primary FPR 3%, TPR 42.5% on the 400-image holdout. This is target-domain adaptation, not zero-shot transfer.
+- [Response to six review issues](review/REPORT.md): corrected baseline CI labels, 1%/5%/10% development-FPR profiles, threshold curves, fixed-branch ablations, coverage/risk, Wilson intervals and >16 MP preprocessing regression tests.
+- Historical pilot: [Mirage](mirage/REPORT.md), [second dataset](transfer/REPORT.md), [initial diagnostic](initial/REPORT.md). The original BA-selected threshold `0.01372787427365626` gave accuracy gains on those small tests but FPR 20% and 35%; it is not the recommended low-FPR configuration.
 
-## Reproduction
+## Validation status
 
-Use a disposable checkout of the evaluated commit plus this evidence directory, Python 3.12 and the versions in `initial/environment.txt`. Install the dependencies into an isolated environment. Scripts use the repository model artifacts and `.cache/huggingface`. They write output JSON and temporary input images inside this directory. Downloads require network access.
+The packaged offline analysis and 2,988 frozen-profile decision checks pass. The isolated compatibility runtime passes 12 adaptation + 14 system unit tests, and preprocessing passes 2 regression tests. The packaged generalization runner completed an offline cached-output resume; full original inference was performed before relocation, so this resume is not a second independent inference run. Python syntax checks pass. Pinned compatibility snapshots preserve their original trailing blank lines; other whitespace checks pass.
 
-1. Run `python research/ljz-transfer/local_external_eval.py` to reproduce the initial diagnostic and populate official backbone caches.
-2. In the disposable checkout, move `mirage/dev.json` and `mirage/test.json` aside, preserving `mirage/protocol.json`, then run `python research/ljz-transfer/local_optimize.py`. It resumes existing per-image records, so moving those two files is required for fresh inference. It freezes the development threshold before evaluating test images.
-3. Download the pinned second test parquet into the same HF cache using `transfer/source.json` (dataset, revision and parquet filename) and `huggingface_hub.hf_hub_download`. Move `transfer/predictions.json` aside, then run `python research/ljz-transfer/local_second_eval.py`. This stage runs offline and loads the frozen Mirage threshold.
-
-The second dataset is `julienlucas/midjourney-dalle-sd-dataset`. Its source labels are 0=fake and 1=real; evaluation converts these to 1=AI and 0=real. The reports include image-level exploratory paired statistics; no generator-cluster significance is claimed.
-
-## Review requested
-
-Confirm evaluation protocol, label mapping, threshold selection, input policy and the appropriate target-domain scope. Compare against routing alternatives on separate development data before deciding whether to integrate any candidate into the production system.
+Images, parquet downloads, backbone weights, temporary runtime files and caches remain outside Git. The resize policy is experimental and not production-approved. Windows discrepancy testing is deferred at the user's request. No merge is performed; the larger test should be treated as observed diagnostic evidence for future optimization, not reused as untouched validation after further tuning.

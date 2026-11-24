@@ -13,6 +13,7 @@ import sys
 import numpy as np
 import torch
 from PIL import Image
+from input_policy import normalize_image
 from huggingface_hub import HfApi, hf_hub_download
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score, confusion_matrix
 
@@ -66,11 +67,8 @@ def evaluate(samples, split):
                     row['original'] = detector.predict(path)
                 except ValueError as exc:
                     row['original_error'] = str(exc)
-            with Image.open(path) as source:
-                image = source.convert('RGB')
-                image.thumbnail((2048,2048),Image.Resampling.LANCZOS)
-                normalized = OUT/'input.png'
-                image.save(normalized)
+            normalized = OUT/'input.png'
+            normalize_image(path, normalized)
             row['normalized'] = detector.predict(normalized)
         except Exception as exc:
             row['error'] = repr(exc)
@@ -100,6 +98,6 @@ deltas=[]
 for _ in range(5000):
     idx=np.r_[rng.choice(np.flatnonzero(y==0),40),rng.choice(np.flatnonzero(y==1),40)]
     deltas.append(float(np.mean(candidate_correct[idx])-np.mean(baseline_correct[idx])))
-summary=dict(threshold=threshold,auroc=roc_auc_score(y,scores),balanced_accuracy=balanced_accuracy_score(y,pred),confusion_matrix=confusion_matrix(y,pred).tolist(),original_correct=int(baseline_correct.sum()),candidate_correct=int(candidate_correct.sum()),test_count=len(y),paired_bootstrap_accuracy_delta_ci95=np.quantile(deltas,[.025,.975]).tolist(),note='Original errors and abstentions count as unresolved/incorrect for end-to-end accuracy. Domain adaptation uses 80 labeled development images. CI is image-level within sampled strata.')
+summary=dict(threshold=threshold,auroc=roc_auc_score(y,scores),balanced_accuracy=balanced_accuracy_score(y,pred),confusion_matrix=confusion_matrix(y,pred).tolist(),original_correct=int(baseline_correct.sum()),candidate_correct=int(candidate_correct.sum()),test_count=len(y),paired_bootstrap_accuracy_delta_vs_original_raw_ci95=np.quantile(deltas,[.025,.975]).tolist(),note='Original errors and abstentions count as unresolved/incorrect for end-to-end accuracy. Domain adaptation uses 80 labeled development images. CI is image-level within sampled strata.')
 (OUT/'summary.json').write_text(json.dumps(summary,indent=2))
 print(json.dumps(summary,indent=2),flush=True)

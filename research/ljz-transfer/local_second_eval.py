@@ -8,6 +8,7 @@ import json, io, hashlib, sys
 import numpy as np
 import pyarrow.parquet as pq
 from PIL import Image
+from input_policy import normalize_image
 import torch
 from sklearn.metrics import roc_auc_score, confusion_matrix, balanced_accuracy_score
 sys.path.insert(0,str(ROOT/'src'))
@@ -42,10 +43,8 @@ for index in indices:
             suffix='.jpg' if image.format=='JPEG' else '.png'
             original=out/('original'+suffix)
             original.write_bytes(data)
-            rgb=image.convert('RGB')
-            rgb.thumbnail((2048,2048),Image.Resampling.LANCZOS)
-            normalized=out/'normalized.png'
-            rgb.save(normalized)
+        normalized=out/'normalized.png'
+        normalize_image(original, normalized)
         try: row['original']=detector.predict(original)
         except Exception as exc: row['original_error']=repr(exc)
         row['normalized']=detector.predict(normalized)

@@ -1,0 +1,7 @@
+{
+  "n_real": 200,
+  "order_statistic": 196,
+  "threshold": 0.2906119996108207,
+  "confidence": 0.9735531999908801,
+  "assumption": "IID real scores from the same target population; no cross-domain guarantee"
+}

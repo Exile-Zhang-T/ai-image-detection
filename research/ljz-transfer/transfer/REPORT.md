@@ -25,3 +25,6 @@ Paired comparison gives 64 improvements and 22 regressions. Accuracy gain is 21 
 The frozen adaptation improves the sampled second dataset, while the 35% real-image false-positive rate remains high. The prior Mirage result was 80% accuracy and 20% false positives. This transfer check supports improved detection, with continuing threshold sensitivity across datasets. A low-false-alarm deployment claim is unsupported.
 
 Artifacts: protocol.json, predictions.json, summary.json, comparison.json, source.json. Reproduction script: ../local_second_eval.py. Outputs accompany this research PR.
+
+
+Local review revision: see [review response](../review/REPORT.md) for labeled baseline intervals, ablations, Wilson intervals and development-FPR profiles.

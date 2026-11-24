@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "domain": "mirage-pilot",
+  "branch": "modern_clip",
+  "calibration": "platt",
+  "platt_slope": 0.7883676953566167,
+  "platt_intercept": 3.4497059269744064,
+  "threshold_raw": 0.03518360172852839,
+  "threshold_calibrated": 0.6982837393313013,
+  "target_fpr": 0.05,
+  "adaptation_auroc": 0.8325,
+  "n_real": 40,
+  "n_fake": 40,
+  "candidate_aurocs": {
+    "legacy_fusion": 0.43749999999999994,
+    "modern_clip": 0.8325
+  }
+}

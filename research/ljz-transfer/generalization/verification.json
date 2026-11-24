@@ -1,0 +1,10 @@
+{
+  "source_rows": 1506,
+  "unique_predictions": 1494,
+  "exact_duplicates": 12,
+  "verified_parquets": 12,
+  "prior_exact_overlaps": 0,
+  "inference_errors": 0,
+  "verified_profile_decisions": 2988,
+  "status": "passed"
+}

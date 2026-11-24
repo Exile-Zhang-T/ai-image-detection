@@ -38,3 +38,6 @@ The next validation should include larger independent real-image samples, new so
 - ../initial/environment.txt records the isolated Python dependencies.
 
 Experimental adaptation. Production model bundles were not modified.
+
+
+Local review revision: see [review response](../review/REPORT.md) for labeled baseline intervals, ablations, Wilson intervals and development-FPR profiles.
