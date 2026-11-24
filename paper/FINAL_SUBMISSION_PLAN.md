@@ -1,6 +1,7 @@
 # Post-pre execution plan (2026-11-27 → 2026-12-12)
 
-Pre package is frozen at `main = cc7ebb5`. Do not modify
+Pre package is frozen at `main = 263588f` (deck wording fix; `cc7ebb5` is the
+previous pre commit). Do not modify
 `presentation/out/*` during this plan.
 
 ## 2026-11-27 — pre

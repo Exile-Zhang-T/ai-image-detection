@@ -1,9 +1,9 @@
 # Final checklist — pre (2026-11-27) and report (2026-12-12)
 
-## Pre package (frozen; `main` = `cc7ebb5`)
+## Pre package (frozen; `main` = `263588f`; original pre commit `cc7ebb5`)
 
 - [x] Deck: `presentation/out/CV_AI_Image_Detection_Talk_v5.pptx`
-      (13 slides; 72 KB) + PDF backup (13 pages, 812 KB).
+      (13 slides; 73 KB) + PDF backup (13 pages, 2.3 MB).
 - [x] Printable script: `presentation/out/CV_Team17_Presentation_Script_and_QA_v5.pdf`
       (12 pages; Markdown source 13 pages of sections).
 - [x] Cue cards: `presentation/CV_Team17_Cue_Cards_v5.md`.
