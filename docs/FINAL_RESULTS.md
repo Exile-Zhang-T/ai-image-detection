@@ -81,6 +81,7 @@ diagnostic control, not strict LOGO.
 | Synthbuster+ full official test, 13 generators | CLIP only | 0.688 | `experiments/external/synthbuster_test.json` |
 | Synthbuster+ full official test, 13 generators | deployment fusion | 0.682 | same |
 | CIFAKE 32x32, labels used | routed specialist fusion | 0.995 | `experiments/external/cifake_specialist.json` |
+| Synthbuster+ secondary check | modern CLIP branch | 0.809 | `experiments/system/synthbuster_modern_eval.json` |
 
 The CLIP backbone transfers more consistently than the fused local-token
 detector. The independent StyleGAN3 result is the strongest warning against
@@ -89,6 +90,31 @@ external failure boundaries: extreme low resolution and several recent
 generators. A routed CIFAKE-trained specialist is a validated fix for the
 32x32 regime after removing 378 exact train/test duplicates; it is not a
 zero-shot or universal improvement.
+
+### Secondary Synthbuster+ check (2026-11-24)
+
+Synthbuster+ was already inspected during the earlier diagnosis, so this is a
+secondary check, not an untouched benchmark. No model, threshold, or
+calibration was fitted on it.
+
+| System | AUROC | TPR@1% FPR |
+|---|---:|---:|
+| Frozen legacy fusion | 0.6820 | 0.1135 |
+| Modern CLIP branch | **0.8085** | 0.1412 |
+
+The modern branch improves the ranking (+0.1265 AUROC) and fixes the families it
+was built for: FLUX.1-dev 0.491→0.868, Imagen 3 0.508→0.815, SD3-medium
+0.567→0.779, SDXL 0.832→0.903. It is mixed or worse on DALL-E 2 (0.742→0.714)
+and GLIDE (0.839→0.772).
+
+The system does **not** capture this gain: the router sends 97.7% of
+Synthbuster+ to the legacy branch, 0.2% to modern, and 2.1% to abstain;
+coverage is 97.9%, fixed-threshold TPR 34.4%, FPR 10.6%, calibrated ECE 0.2265.
+The modern branch's own fixed threshold also transfers badly (TPR 1.31%, FPR
+0.00%). The finding is that ranking can improve on a third domain while routing
+and calibration do not; target-domain routing/calibration is still required.
+Evidence: `experiments/system/synthbuster_modern_eval.json`; documented in
+`docs/SYNTHBUSTER_SECONDARY.md`.
 
 ## Modern-generator branch (2026-11-24)
 
@@ -204,6 +230,10 @@ Safe:
   0.9084 ± 0.0068).
 - A supervised legacy-vs-modern router separates the two evaluated domains at
   AUROC 0.9985 and enables explicit abstention (2.31% on the mixed test set).
+- On a secondary Synthbuster+ check, the modern branch improves ranking from
+  0.682 to 0.809 and fixes FLUX/Imagen 3/SD3 families, but the router still
+  sends 97.7% to legacy and the modern fixed-threshold TPR is 1.31%; routing
+  and calibration remain domain-specific.
 
 Not safe:
 
@@ -216,4 +246,6 @@ Not safe:
 - "The modern branch solves arbitrary new generators."
 - "The router is a universal OOD detector or can route arbitrary new domains."
 - "The routed system is already production-deployed or cross-domain calibrated."
+- "The modern branch solves Synthbuster+."
+- "The router generalises to a third external domain."
 - "0.0992 is seed variance." It is cross-generator dispersion for seed-0 LOGO.

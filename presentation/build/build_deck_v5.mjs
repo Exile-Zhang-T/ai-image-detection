@@ -295,7 +295,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
     ["OpenFake → modern", "93.6%"],
   ];
   table(s, { x: M, y: 365, w: 560, rows: 6, values: rows, rowH: 38, size: 15, colTracks: [ {mode:"fr",value:1.2}, {mode:"fr",value:1.0} ] });
-  text(s, { x: M + 600, y: 380, w: 520, h: 180, value: "The router is a supervised domain fingerprint, not a universal OOD detector. The ±1 logit band is fixed before test. Unknown inputs get `decision: abstain` — a valid system output.", size: 18, color: MUTED, leading: 1.4 });
+  text(s, { x: M + 600, y: 380, w: 520, h: 190, value: "The router is a supervised domain fingerprint, not a universal OOD detector. The ±1 logit band is fixed before test. Unknown inputs get `decision: abstain` — a valid system output. On a secondary Synthbuster+ check, 97.7% still routes legacy although the modern branch ranks better (0.682→0.809).", size: 16, color: MUTED, leading: 1.35 });
   note(s, "Router trained on WildFake train vs OpenFakeTiny core_train; calibrated on validation; test untouched. Route accuracy and abstain are on the mixed held-out set.", 628);
 }
 
@@ -325,7 +325,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
     ["Domain shift is the real problem", "0.976 in-domain → 0.579 on CIFAKE"],
     ["Data coverage beats architecture", "2.5k modern images: 0.847 → 0.959"],
     ["A strong branch can collapse elsewhere", "Modern branch: 0.655 on legacy WildFake"],
-    ["Calibration is domain-specific", "Reddit ECE 0.259; in-domain 0.076"],
+    ["Calibration and routing are domain-specific", "Reddit ECE 0.259; Synthbuster 97.7% legacy"],
   ];
   table(s, { x: M, y: 210, w: CW, rows: 6, values: rows, rowH: 62, size: 16, colTracks: [ {mode:"fr",value:1.5}, {mode:"fr",value:1.7} ] });
   text(s, { x: M, y: 590, w: CW, h: 40, value: "We kept the negative results — they are the design inputs.", size: 21, bold: true, color: ACCENT });
@@ -338,7 +338,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
   const cols = [
     { x: M, head: "Built", body: "Routed kernel\n3 branches + router\n88 tests passing · versioned artifacts" },
     { x: M + 360, head: "Evidence", body: "In-domain 0.976\nModern 0.959\n32px 0.995\nAbstain 2.31%" },
-    { x: M + 720, head: "Next", body: "Synthbuster+ validation\nTarget calibration\nHuman review + monitoring\nService layer" },
+    { x: M + 720, head: "Next", body: "Target-domain routing/calibration\nHuman review + monitoring\nService layer" },
   ];
   for (const c of cols) {
     box(s, { x: c.x, y: 230, w: 330, h: 260, fill: LIGHT, line: RULE, radius: 8 });

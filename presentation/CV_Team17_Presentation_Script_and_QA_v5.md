@@ -113,7 +113,7 @@
 
 路由 logit 在 `[-1, +1]` 之外才做决定，带内直接 **abstain**。这个 ±1 的 band 是 test 之前固定的，不是在 test 上调的。
 
-要说清楚：这是一个 **supervised domain fingerprint**，不是通用 OOD detector。真正新的域仍可能被误路由；所以系统保留拒判，而不是强行二选一。
+要说清楚：这是一个 **supervised domain fingerprint**，不是通用 OOD detector。真正新的域仍可能被误路由；所以系统保留拒判，而不是强行二选一。一个二次检查很说明问题：Synthbuster+ 上 modern branch 的 ranking 从 0.682 提到 0.809，但 router 仍然把 97.7% 判成 legacy——ranking 变好，不等于系统会用它。
 
 ### 幻灯 11｜Bingkun｜6:35–7:35｜系统结果
 
@@ -124,7 +124,7 @@
 - OpenFake Reddit：modern 路由 96.6%，AUROC 0.831，TPR@1% 0.349，coverage 97.0%，固定阈值下 TPR 30.7%；
 - CIFAKE 32×32：specialist，AUROC 0.995，TPR@1% 0.902，coverage 100%，固定阈值下 TPR 89.8%。
 
-旧的单模型在 CIFAKE 是 0.579、Synthbuster 是 0.682；新系统不是“所有数字都变好”，而是**每个域有明确的证据、明确的 route、或者明确地拒判**。
+旧的单模型在 CIFAKE 是 0.579、Synthbuster 是 0.682；新系统不是“所有数字都变好”，而是**每个域有明确的证据、明确的 route、或者明确地拒判**。Synthbuster+ 的二次检查还提醒我们：modern branch 的 ranking 可以到 0.809，但 router 仍把 97.7% 判成 legacy，fixed threshold 下 TPR 只有 1.3%——routing/calibration 没有跨域迁移，这就是下一步。
 
 ### 幻灯 12｜Jiacheng｜7:35–8:50｜五条教训
 
@@ -144,7 +144,7 @@
 
 证据是：分布内 0.976；现代 0.959 ± 0.004（5 seeds）；32px 0.995；混合测试 abstain 2.31%。
 
-下一步：Synthbuster+ 的二次验证；目标域 calibration；人工复核和监控；最后才是 HTTP service 和部署。
+下一步：Synthbuster+ 的二次检查已完成（ranking 0.682→0.809，但 router 97.7% legacy）；接下来是 target-domain routing/calibration、人工复核和监控；最后才是 HTTP service 和部署。
 
 一句话：**一个可信的检测器，不是分数最高的分类器，而是一个知道自己的域、并且敢说“我不知道”的系统。**
 
@@ -266,7 +266,7 @@ A：外部失败首先是数据覆盖和域问题，不是容量问题。2.5k �
 A：不重新分发原始图片；只发布代码、配置、聚合结果和受控 artifact。部分数据集 license 未声明，训练数据权利链没有完全闭合，所以系统定位是审核辅助，不单独裁决。
 
 **Q30：如果给更多时间/算力？**  
-A：第一，Synthbuster+ 二次验证（现代分支 5-seed 已完成）；第二，目标域 calibration 和 selective prediction 的 coverage–risk 曲线；第三，开放集/OOD 路由；第四，fine-tune 现代 backbone；第五，服务化、监控和人工复核。
+A：第一，Synthbuster+ 二次检查已完成（modern ranking 0.682→0.809，但 router 97.7% legacy、fixed-threshold TPR 1.31%）；第二，目标域 routing/calibration 和 selective prediction 的 coverage–risk 曲线；第三，开放集/OOD 路由；第四，fine-tune 现代 backbone；第五，服务化、监控和人工复核。
 
 ### E. 工程与团队
 
@@ -285,6 +285,9 @@ A：JT：frozen model、system kernel、集成；YR：评测 harness、web lab�
 **Q35：你们的方法和哪些论文/工作相关？**  
 A：表征侧是 frozen linear probing（CLIP、DINOv2），和 UniversalFakeDetect 的“冻结 CLIP + 线性探针”思路同源；校准用 temperature scaling（Guo et al. 2017）；拒判/coverage–risk 用 selective prediction（Geifman & El-Yaniv 2017）；域路由/OOD 参考 Mahalanobis 和 kNN 距离（Lee et al. 2018; Sun et al. 2022）；benchmark 侧是 GenImage、CNNDetection、Synthbuster、CIFAKE、OpenFake。我们的贡献不是提出新 backbone，而是把这些方法组织成一个可审计、会拒判的系统。
 
+**Q36：Synthbuster+ 的二次验证结果怎么样？**  
+A：modern branch 把 AUROC 从 0.682 提到 0.809，FLUX.1-dev 0.491→0.868、Imagen 3 0.508→0.815、SD3 0.567→0.779、SDXL 0.832→0.903；但 TPR@1% 只从 0.1135 到 0.1412，fixed threshold 下 TPR 只有 1.31%。更关键的是 router 把 97.7% 判成 legacy，所以系统并没有吃到这个 ranking gain。这是“ranking 改善 ≠ 可部署”的直接证据，下一步是 target-domain routing/calibration。
+
 ---
 
 ## 6. 数字速查
@@ -300,6 +303,7 @@ A：表征侧是 frozen linear probing（CLIP、DINOv2），和 UniversalFakeDet
 | LORSO LAION-5B | 0.5794 ± 0.0123 | 5 seeds |
 | CIFAKE 20k full test | 0.5794 / 0.0265 | frozen fusion，未调参 |
 | Synthbuster+ 2.8k | 0.6820 / 0.1135 | frozen fusion |
+| Synthbuster+ secondary modern branch | 0.8085 / 0.1412 | modern CLIP；router 97.7% legacy |
 | OpenFake 2025–26 legacy | 0.8467 / 0.3908 | frozen CLIP branch |
 | CIFAKE 32px specialist | 0.9945 / 0.9022 | clean test，去重 378 |
 | Modern branch core_test（5 seeds） | 0.9592 ± 0.0036 / 0.5836 ± 0.0339 | OpenFakeTiny，generator-disjoint |

@@ -30,6 +30,7 @@ unstable unless shard-level uncertainty is reported.
 | Independent external tests | [`docs/EXTERNAL_TESTS.md`](docs/EXTERNAL_TESTS.md) |
 | Routed system kernel | [`docs/SYSTEM_KERNEL.md`](docs/SYSTEM_KERNEL.md) |
 | Modern-generator branch | [`docs/MODERN_BRANCH.md`](docs/MODERN_BRANCH.md) |
+| Secondary Synthbuster+ check | [`docs/SYNTHBUSTER_SECONDARY.md`](docs/SYNTHBUSTER_SECONDARY.md) |
 | Team branch and merge status | [`docs/TEAM_STATUS.md`](docs/TEAM_STATUS.md) |
 
 ## Key results
@@ -130,6 +131,13 @@ row uses the seed-0 production artifact; the five-seed replication gives
 **0.9592 ± 0.0036 AUROC** and **0.5836 ± 0.0339 TPR@1% FPR**. See
 [`docs/SYSTEM_KERNEL.md`](docs/SYSTEM_KERNEL.md) and
 [`docs/MODERN_BRANCH.md`](docs/MODERN_BRANCH.md).
+
+A secondary modern-branch check on Synthbuster+ improves ranking from 0.682 to
+0.809 AUROC and fixes FLUX/Imagen 3/SD3, but the router still sends 97.7% to
+the legacy branch and the fixed-threshold TPR is 1.3%. The system therefore does
+not capture the ranking gain on a third domain; target-domain routing and
+calibration remain the gate. See
+[`docs/SYNTHBUSTER_SECONDARY.md`](docs/SYNTHBUSTER_SECONDARY.md).
 
 ### What did not survive replication
 
