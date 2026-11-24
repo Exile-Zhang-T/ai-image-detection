@@ -235,6 +235,10 @@ class SystemDetectorTests(unittest.TestCase):
         self.assertEqual(result["route"], "target_profile")
         self.assertEqual(result["route_reason"], "selector_target")
         self.assertGreater(result["selector_probability"], 0.9)
+        self.assertEqual(
+            result["branch_versions"]["target_selector"], "target-selector-v1"
+        )
+        self.assertEqual(result["target_selector"]["selector_version"], "target-selector-v1")
         self.assertEqual(result["decision"], "ai")
 
     def test_auto_selector_uncertain_band_abstains(self):

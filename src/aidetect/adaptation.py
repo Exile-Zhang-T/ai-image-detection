@@ -17,7 +17,7 @@ the target sample has only one class.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Mapping
 
@@ -224,9 +224,9 @@ def fit_target_profile(
         n_fake=int(np.sum(labels == 1)),
         candidate_aurocs=candidate_aurocs,
     )
-    # Frozen dataclass: rebuild with the calibrated threshold.
-    return TargetProfile(
-        **{**profile.__dict__, "threshold_calibrated": profile.calibrated_probability(threshold_raw)}
+    return replace(
+        profile,
+        threshold_calibrated=profile.calibrated_probability(threshold_raw),
     )
 
 
@@ -286,6 +286,7 @@ class TargetSelector:
     scale: np.ndarray
     coef: np.ndarray
     intercept: np.ndarray
+    selector_version: str = "target-selector-v1"
     high_threshold: float = 0.9
     low_threshold: float = 0.5
 
@@ -294,10 +295,28 @@ class TargetSelector:
             raise ValueError("target_class must be one of classes")
         if not 0 < self.low_threshold < self.high_threshold < 1:
             raise ValueError("selector thresholds must satisfy 0 < low < high < 1")
-        if self.coef.shape[0] != len(self.classes):
-            raise ValueError("selector coefficient rows must match classes")
-        if self.intercept.shape != (len(self.classes),):
+        if not isinstance(self.selector_version, str) or not self.selector_version:
+            raise ValueError("selector_version must be a non-empty string")
+        mean = np.asarray(self.mean, dtype=np.float64)
+        scale = np.asarray(self.scale, dtype=np.float64)
+        coef = np.asarray(self.coef, dtype=np.float64)
+        intercept = np.asarray(self.intercept, dtype=np.float64)
+        if mean.ndim != 1 or mean.shape != scale.shape:
+            raise ValueError("selector mean/scale must be equal-length vectors")
+        if not np.isfinite(mean).all() or not np.isfinite(scale).all():
+            raise ValueError("selector mean/scale must be finite")
+        if np.any(scale <= 0):
+            raise ValueError("selector scale must be strictly positive")
+        if coef.ndim != 2 or coef.shape[0] != len(self.classes) or coef.shape[1] != mean.size:
+            raise ValueError("selector coefficient shape does not match classes/features")
+        if intercept.shape != (len(self.classes),):
             raise ValueError("selector intercept dimension mismatch")
+        if not np.isfinite(coef).all() or not np.isfinite(intercept).all():
+            raise ValueError("selector coefficients must be finite")
+        object.__setattr__(self, "mean", mean)
+        object.__setattr__(self, "scale", scale)
+        object.__setattr__(self, "coef", coef)
+        object.__setattr__(self, "intercept", intercept)
 
     @property
     def target_index(self) -> int:
@@ -330,6 +349,7 @@ class TargetSelector:
     def to_dict(self) -> dict:
         return {
             "schema_version": 1,
+            "selector_version": self.selector_version,
             "classes": list(self.classes),
             "target_class": self.target_class,
             "high_threshold": self.high_threshold,
@@ -345,6 +365,7 @@ class TargetSelector:
             path,
             classes=np.asarray(self.classes),
             target_class=np.asarray(self.target_class),
+            selector_version=np.asarray(self.selector_version),
             mean=self.mean,
             scale=self.scale,
             coef=self.coef,
@@ -371,6 +392,11 @@ class TargetSelector:
             return cls(
                 classes=tuple(np.asarray(archive["classes"]).astype(str)),
                 target_class=str(np.asarray(archive["target_class"]).reshape(())),
+                selector_version=(
+                    str(np.asarray(archive["selector_version"]).reshape(()))
+                    if "selector_version" in archive.files
+                    else "target-selector-v1"
+                ),
                 mean=np.asarray(archive["mean"], dtype=np.float64),
                 scale=np.asarray(archive["scale"], dtype=np.float64),
                 coef=np.asarray(archive["coef"], dtype=np.float64),
@@ -387,6 +413,7 @@ def fit_target_selector(
     c_value: float = 0.01,
     high_threshold: float = 0.9,
     low_threshold: float = 0.5,
+    selector_version: str = "target-selector-v1",
     random_state: int = 0,
 ) -> TargetSelector:
     """Fit a multinomial registered-domain selector on labelled blocks."""
@@ -420,6 +447,7 @@ def fit_target_selector(
         scale=scaler.scale_.astype(np.float64),
         coef=np.asarray(model.coef_, dtype=np.float64),
         intercept=np.asarray(model.intercept_, dtype=np.float64),
+        selector_version=selector_version,
         high_threshold=float(high_threshold),
         low_threshold=float(low_threshold),
     )

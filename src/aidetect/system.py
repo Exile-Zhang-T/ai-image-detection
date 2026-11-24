@@ -445,6 +445,10 @@ class SystemDetector:
             common["selector_probability"] = self.target_selector.target_probability(
                 clip_features
             )
+            common["branch_versions"]["target_selector"] = (
+                self.target_selector.selector_version
+            )
+            common["target_selector"] = self.target_selector.to_dict()
 
         profile = target_profile
         route_reason = "declared_target_profile"

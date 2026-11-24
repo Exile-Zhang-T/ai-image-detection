@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-24T00:43:52.192797+00:00",
+  "generated_at_utc": "2026-11-24T01:02:32.516786+00:00",
   "purpose": "Probe whether a three-class CLIP-L10 selector can auto-detect a registered target domain. This is not a production selector.",
   "selector": {
     "schema_version": 1,
+    "selector_version": "target-selector-v1",
     "classes": [
       "legacy",
       "modern",
@@ -90,7 +91,7 @@
     "openfake_reddit": 0.9944234285714285
   },
   "claim_boundary": [
-    "Probe only; C is fixed and no selector artifact is promoted.",
+    "Prototype selector artifact is saved for the draft branch; C is fixed and it is not promoted to main.",
     "Synthbuster+ was already inspected during diagnosis.",
     "A false target match on WildFake is 4.5% at threshold 0.5; a production selector needs a high threshold plus an abstain band.",
     "This is supervised registered-domain detection, not open-set OOD."

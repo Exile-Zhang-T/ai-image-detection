@@ -92,6 +92,7 @@ class TargetAdaptationTests(unittest.TestCase):
         self.assertEqual(restored.classes, selector.classes)
         self.assertEqual(restored.target_class, selector.target_class)
         self.assertEqual(restored.high_threshold, selector.high_threshold)
+        self.assertEqual(restored.selector_version, selector.selector_version)
         np.testing.assert_array_equal(restored.mean, selector.mean)
         np.testing.assert_array_equal(restored.coef, selector.coef)
 
@@ -109,6 +110,17 @@ class TargetAdaptationTests(unittest.TestCase):
         self.assertEqual(selector.choose(np.array([[3.0, 0.0]])), "target")
         self.assertEqual(selector.choose(np.array([[0.0, 0.0]])), "other")
         self.assertEqual(selector.choose(np.array([[1.0, 0.0]])), "uncertain")
+
+    def test_target_selector_rejects_invalid_scale(self):
+        with self.assertRaises(ValueError):
+            TargetSelector(
+                classes=("legacy", "target"),
+                target_class="target",
+                mean=np.zeros(2),
+                scale=np.array([1.0, 0.0]),
+                coef=np.zeros((2, 2)),
+                intercept=np.zeros(2),
+            )
 
     def test_target_selector_rejects_missing_target_block(self):
         with self.assertRaises(ValueError):
