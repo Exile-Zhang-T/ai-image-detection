@@ -22,7 +22,8 @@ from typing import Callable, Mapping
 import numpy as np
 from PIL import Image
 
-from .inference import late_fusion_score, load_model_bundle
+from .adaptation import TargetProfile
+from .inference import branch_probabilities, late_fusion_score, load_model_bundle
 from .model_runner import FrozenDetector
 
 
@@ -346,7 +347,12 @@ class SystemDetector:
         except Exception as exc:
             raise ValueError(f"cannot read image: {path}") from exc
 
-    def predict(self, image_path: str | Path) -> dict:
+    def predict(
+        self,
+        image_path: str | Path,
+        *,
+        target_profile: TargetProfile | None = None,
+    ) -> dict:
         width, height, image_format = self._validate_image(image_path)
         clip_features, dino_features = self._feature_detector.extract_features(image_path)
         return self.predict_features(
@@ -355,6 +361,7 @@ class SystemDetector:
             width=width,
             height=height,
             image_format=image_format,
+            target_profile=target_profile,
         )
 
     def predict_features(
@@ -365,6 +372,7 @@ class SystemDetector:
         width: int,
         height: int,
         image_format: str = "unknown",
+        target_profile: TargetProfile | None = None,
     ) -> dict:
         if width <= 0 or height <= 0:
             raise ValueError("image dimensions must be positive")
@@ -407,6 +415,41 @@ class SystemDetector:
                 "router": self.router.model_version,
             },
         }
+
+        if target_profile is not None:
+            p_clip, _ = branch_probabilities(
+                self.legacy_bundle,
+                clip_features=clip_features,
+                dino_features=dino_features,
+            )
+            target_scores = {
+                "legacy_fusion": legacy_score,
+                "legacy_clip": float(p_clip[0]),
+                "modern_clip": modern_score,
+            }
+            if target_profile.branch not in target_scores:
+                raise ValueError(
+                    f"target profile branch {target_profile.branch!r} is not a candidate"
+                )
+            raw_score = float(target_scores[target_profile.branch])
+            applied = target_profile.apply(raw_score)
+            return {
+                **common,
+                "route": "target_profile",
+                "domain": target_profile.domain,
+                "route_reason": "declared_target_profile",
+                "domain_logit": None,
+                "domain_probability_modern": None,
+                "model_score": raw_score,
+                "calibrated_probability": applied["calibrated_probability"],
+                "threshold": applied["threshold"],
+                "calibrated_threshold": applied["calibrated_threshold"],
+                "calibration": "platt",
+                "decision": applied["decision"],
+                "abstain_reason": None,
+                "branch_scores": target_scores,
+                "target_profile": target_profile.to_dict(),
+            }
 
         if max_side <= 32:
             specialist_score = float(

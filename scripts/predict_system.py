@@ -12,6 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
+from aidetect.adaptation import load_profile  # noqa: E402
 from aidetect.system import SystemDetector  # noqa: E402
 
 
@@ -37,6 +38,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", default=None)
     parser.add_argument("--allow-download", action="store_true")
     parser.add_argument("--abstain-margin", type=float, default=0.0)
+    parser.add_argument(
+        "--target-profile",
+        type=Path,
+        default=None,
+        help="Optional TargetProfile JSON; bypasses the router for a declared domain.",
+    )
     return parser.parse_args()
 
 
@@ -53,7 +60,12 @@ def main() -> int:
             allow_download=args.allow_download,
             abstain_margin=args.abstain_margin,
         )
-        result = detector.predict(args.image)
+        profile = (
+            load_profile(args.target_profile)
+            if args.target_profile is not None
+            else None
+        )
+        result = detector.predict(args.image, target_profile=profile)
     except (FileNotFoundError, ValueError, RuntimeError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

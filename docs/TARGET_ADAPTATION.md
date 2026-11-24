@@ -35,6 +35,32 @@ The test split is never used for branch selection, calibration, or thresholding.
 Because real and fake rows share an `image_id` in Synthbuster+, adaptation and
 test are split by content ID; the second split additionally holds out generators.
 
+## Serving integration
+
+`SystemDetector.predict(..., target_profile=profile)` and
+`scripts/predict_system.py --target-profile profile.json` apply a declared
+profile before automatic routing. The profile path bypasses the router and the
+low-resolution route; the caller is explicitly declaring the target domain.
+The output adds:
+
+```json
+{
+  "route": "target_profile",
+  "domain": "synthbuster-heldout-generator_heldout-content",
+  "route_reason": "declared_target_profile",
+  "calibration": "platt",
+  "model_score": 0.17,
+  "calibrated_probability": 0.18,
+  "threshold": 0.17,
+  "calibrated_threshold": 0.48,
+  "decision": "real",
+  "target_profile": {"branch": "modern_clip", "target_fpr": 0.01}
+}
+```
+
+This is deliberately **not** automatic domain detection: the caller must
+declare the target domain, and a profile should only be used for that domain.
+
 ## Results
 
 ### Seen-generator / held-out-content

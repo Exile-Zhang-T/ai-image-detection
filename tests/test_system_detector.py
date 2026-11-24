@@ -9,6 +9,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
+from aidetect.adaptation import TargetProfile  # noqa: E402
 from aidetect.system import SystemDetector  # noqa: E402
 
 
@@ -144,6 +145,70 @@ class SystemDetectorTests(unittest.TestCase):
                 _router_bundle(),
                 _calibration(),
                 abstain_margin=0.5,
+            )
+
+
+    def _profile(self, branch: str = "modern_clip") -> TargetProfile:
+        return TargetProfile(
+            domain="target-test",
+            branch=branch,
+            platt_slope=1.0,
+            platt_intercept=0.0,
+            threshold_raw=0.5,
+            threshold_calibrated=0.5,
+            target_fpr=0.01,
+            adaptation_auroc=0.9,
+            n_real=10,
+            n_fake=10,
+            candidate_aurocs={"legacy_fusion": 0.7, "legacy_clip": 0.8, "modern_clip": 0.9},
+        )
+
+    def test_declared_target_profile_bypasses_router(self):
+        result = self.detector.predict_features(
+            np.array([[0.0, 0.0]]),
+            np.array([[0.0, 0.0]]),
+            width=1024,
+            height=1024,
+            target_profile=self._profile("modern_clip"),
+        )
+        self.assertEqual(result["route"], "target_profile")
+        self.assertEqual(result["domain"], "target-test")
+        self.assertEqual(result["route_reason"], "declared_target_profile")
+        self.assertEqual(result["calibration"], "platt")
+        self.assertEqual(result["decision"], "real")
+        self.assertEqual(result["target_profile"]["branch"], "modern_clip")
+
+    def test_target_profile_can_select_legacy_clip(self):
+        result = self.detector.predict_features(
+            np.array([[-2.0, 0.0]]),
+            np.array([[2.0, 0.0]]),
+            width=1024,
+            height=1024,
+            target_profile=self._profile("legacy_clip"),
+        )
+        self.assertEqual(result["route"], "target_profile")
+        self.assertAlmostEqual(result["model_score"], 1 / (1 + np.exp(2.0)), places=6)
+        self.assertEqual(result["decision"], "real")
+
+    def test_target_profile_overrides_low_resolution_route(self):
+        result = self.detector.predict_features(
+            np.array([[2.0, 0.0]]),
+            np.array([[2.0, 0.0]]),
+            width=32,
+            height=32,
+            target_profile=self._profile("modern_clip"),
+        )
+        self.assertEqual(result["route"], "target_profile")
+        self.assertEqual(result["decision"], "ai")
+
+    def test_target_profile_rejects_unknown_branch(self):
+        with self.assertRaises(ValueError):
+            self.detector.predict_features(
+                np.array([[0.0, 0.0]]),
+                np.array([[0.0, 0.0]]),
+                width=1024,
+                height=1024,
+                target_profile=self._profile("not-a-branch"),
             )
 
 
