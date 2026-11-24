@@ -321,7 +321,7 @@ function stat(slide, { x, y, w, value, label, color = BLUE, size = 56 }) {
   title(s, "Five lessons that changed the system, not just the slides");
   const rows = [
     ["Lesson", "Evidence"],
-    ["Benchmark construction can dominate the result", "Four confounds each moved AUROC by 0.07–0.51"],
+    ["Benchmark construction can dominate the result", "Four confounds moved AUROC by 0.07–0.51"],
     ["Domain shift is the real problem", "0.976 in-domain → 0.579 on CIFAKE"],
     ["Data coverage beats architecture", "2.5k modern images: 0.847 → 0.959"],
     ["A strong branch can collapse elsewhere", "Modern branch: 0.655 on legacy WildFake"],
