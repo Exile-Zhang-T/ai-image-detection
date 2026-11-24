@@ -1,6 +1,6 @@
 # Team Integration Status
 
-As of 2026-11-24 HKT. Canonical repository state: `main` at `446d4cf`.
+As of 2026-11-24 HKT. Canonical repository state: `main` at `2a98419` (merge of PR #22).
 
 ## Merged integration
 
