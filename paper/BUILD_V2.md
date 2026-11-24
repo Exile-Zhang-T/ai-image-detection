@@ -2,9 +2,9 @@
 
 The v2 source is `main_v2.tex` plus:
 
-- `tables_v2.tex` (Table 1 audit, Table 2 routed system, Table 3a modern 5-seed,
+- `tablesv2.tex` (Table 1 audit, Table 2 routed system, Table 3a modern 5-seed,
   Table 3b target adaptation)
-- `figures_v2.tex` (Figure 1 architecture, Figure 2 external failure, Figure 3
+- `figuresv2.tex` (Figure 1 architecture, Figure 2 external failure, Figure 3
   target adaptation)
 - `references.bib` (existing keys + Platt, Guo, Ovadia, Geifman–El-Yaniv, Lee,
   Sun, Synthbuster, CIFAKE, OpenFakeTiny)

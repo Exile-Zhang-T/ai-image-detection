@@ -209,9 +209,9 @@ Move to supplementary or omit from the 6-page version:
 
 ## LaTeX assets (ready)
 
-- `paper/tables_v2.tex` — Table 1 audit, Table 2 routed system, Table 3a modern
+- `paper/tablesv2.tex` — Table 1 audit, Table 2 routed system, Table 3a modern
   5-seed, Table 3b target adaptation.
-- `paper/figures_v2.tex` — Figure blocks for architecture, external failure, and
+- `paper/figuresv2.tex` — Figure blocks for architecture, external failure, and
   target adaptation curves.
 - `paper/references.bib` — appended Platt, Guo, Ovadia, Geifman–El-Yaniv, Lee,
   Sun, Synthbuster, CIFAKE, and OpenFakeTiny entries; existing keys unchanged.
