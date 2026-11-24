@@ -7,3 +7,6 @@ pillow>=10.0
 scipy>=1.13
 scikit-learn>=1.5
 pyarrow>=17.0
+
+# Optional: render presentation/out/CV_Team17_Presentation_Script_and_QA_v5.pdf
+reportlab>=4.0
