@@ -28,7 +28,7 @@
 - [ ] Confirm author names/order and course code.
 - [ ] Confirm `paper/main.tex` (old audit draft) is not the submitted file;
       it still contains the 7–10× claim.
-- [ ] Optional: target-adaptation table in supplementary instead of text.
+- [x] Supplementary created: `paper/supplementary_v2.pdf` (3 pages; target adaptation, selector, modern 5-seed, Synthbuster per-generator, audit table, hashes).
 - [ ] PDF metadata + final figure/table placement check.
 - [ ] Only submit after a last compile and page-count check.
 

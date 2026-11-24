@@ -38,8 +38,7 @@ python -c "from pypdf import PdfReader; print(len(PdfReader('paper/main_v2.pdf')
   - *From 0.99 to “I Don’t Know”: A Routed, Calibrated System for AI-Generated Image Detection*;
   - or *What a Detector Must Know: Domain Routing, Calibration, and Abstention*.
 - [ ] Decide whether target adaptation is a main section or supplementary.
-- [ ] Optional: supplementary PDF with the target-adaptation table, full audit
-      details, and Synthbuster per-generator table.
+- [x] Supplementary PDF created: `paper/supplementary_v2.pdf` (3 pages).
 - [ ] Confirm author names/order and course code.
 
 ## 2026-12-03 → 2026-12-09 — final report
