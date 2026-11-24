@@ -31,10 +31,13 @@ The v2 source is `main_v2.tex` plus:
 - References: keep the new calibration/selective-prediction/OOD entries; the
   audit-only entries can move to supplementary.
 
-## Known status
+## Build status
 
-- No TeX toolchain is installed in the authoring environment, so `main_v2.tex`
-  has not been compiled here. Braces and float environments were checked
-  statically.
+- Compiled with Tectonic 0.17.0 (pdfLaTeX-compatible) on 2026-11-24:
+  **6 pages**, PDF at `paper/main_v2.pdf`.
+- Static checks: braces balanced, no non-ASCII characters, float environments
+  paired, no undefined references.
 - The title and contribution order are still open decisions for the team.
 - `openfake2025dataset` needs the exact dataset-card citation before submission.
+- Table 3 (target adaptation) was moved into the text + Figure 3 to meet the
+  6-page limit; it can return to a supplementary table.

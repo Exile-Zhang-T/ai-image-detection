@@ -3,7 +3,7 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig_system_architecture.pdf}
+\includegraphics[width=0.82\textwidth]{figures/fig_system_architecture.pdf}
 \caption{A routed, calibrated detector. Validated inputs share frozen CLIP and
 DINOv2 features. The router selects the legacy or modern branch; a 32$\times$32
 specialist handles low-resolution inputs; an optional registered target profile
@@ -14,7 +14,7 @@ is \texttt{ai}, \texttt{real}, or \texttt{abstain}.}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig2_external_failure.pdf}
+\includegraphics[width=0.82\textwidth]{figures/fig2_external_failure.pdf}
 \caption{External failure of the frozen legacy detector. Left: AUROC.
 Middle: TPR at 1\% FPR. Right: same-content paired fake wins on Synthbuster+;
 FLUX.1-dev is at chance (0.500), while DALL$\cdot$E~3 is 0.935. The failure is
@@ -24,7 +24,7 @@ heterogeneous and cannot be read from a single average.}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.95\columnwidth]{figures/fig3_target_adaptation.pdf}
+\includegraphics[width=0.82\columnwidth]{figures/fig3_target_adaptation.pdf}
 \caption{Target adaptation on Synthbuster+. The adapted modern branch improves
 the operating point over the default router at a 5\% target FPR, while a 1\%
 target with 100 target reals is too conservative. The oracle marks the best

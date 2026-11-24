@@ -109,9 +109,9 @@ universal generator detector; calibration is domain-specific. The system is a
 functional kernel, not a deployed service.
 \end{enumerate}
 
-We do not claim a new backbone or state-of-the-art benchmark numbers. The claim is
-narrower and, we think, more useful: a detector is deployable only when it knows
-its domain, reports a calibrated risk, and abstains when it does not.
+We do not claim a new backbone or state-of-the-art numbers; we claim that a
+detector is deployable only when it knows its domain, reports a calibrated risk,
+and abstains when it does not.
 
 \section{Related Work}
 
@@ -131,18 +131,14 @@ our audit quantifies four specific confounds and keeps the negative controls.
 
 \textbf{Calibration and selective prediction.} Temperature scaling
 \cite{guo2017calibration} and Platt scaling~\cite{platt1999probabilistic} are
-standard post-hoc calibrators. Calibration degrades under distribution shift
-\cite{ovadia2019trust}, which is why the system returns a calibrated probability
-only for branches with a calibration artifact and marks the specialist as
-unavailable. Selective prediction~\cite{geifman2017selective} formalizes the
-coverage--risk trade-off; our \texttt{abstain} output follows that framing.
+standard post-hoc calibrators. The system returns a calibrated probability only
+for branches with a calibration artifact and marks the specialist as unavailable;
+the \texttt{abstain} output follows the coverage--risk view.
 
-\textbf{OOD and domain shift.} Mahalanobis~\cite{lee2018simple} and
-$k$-nearest-neighbor~\cite{sun2022out} scores are standard OOD detectors. Our
-router is not an open-set OOD method: it is a supervised legacy-vs-modern
-fingerprint trained on the domains we measured, and we report that it misroutes a
-third domain. We treat ``I don't know'' as a first-class output rather than
-forcing an OOD score into a binary decision.
+\textbf{OOD and domain shift.} A standard OOD score is not a substitute for a
+domain fingerprint: our router is a supervised legacy-vs-modern classifier, and it
+misroutes a third domain. We treat ``I don't know'' as a first-class output rather
+than forcing an OOD score into a binary decision.
 
 \section{What the Benchmark Measures}
 
@@ -154,8 +150,7 @@ Table~\ref{tab:audit} summarises 600 images per source from the GenImage mirror.
 Real images are JPEG at roughly $500\times377$; synthetic sources are PNG at 128
 or 256. On a raw pipeline, CLIP reaches 1.000 on seen BigGAN, 0.888 on ADM, and
 0.999 on GLIDE. After canonicalising to $128\times128$ with Lanczos, it gives
-0.995, 0.855, and 0.920. The GLIDE gap is a container artefact, not a generator
-signal; raw spectral features become worse on ADM after control (0.557 vs 0.694).
+0.995, 0.855, and 0.920. The GLIDE gap is a container artefact, not a generator signal.
 
 Even after size equalisation, interpolation matters. BigGAN is native at 128 while
 ADM and GLIDE are native at 256; bilinear downsampling creates scale-dependent
@@ -180,9 +175,7 @@ nuisance variable. Fine-grained conclusions about layers, components, and
 generator ordering are not stable without shard-level uncertainty.
 
 Two controls make the audit non-vacuous: label shuffling gives mean AUROC 0.494
-over 20 shuffles, and an arbitrary split of real images gives 0.481. The pipeline
-verification passes 19/19 checks, including split disjointness, determinism,
-batch-size invariance, and a synthetic spectral check.
+over 20 shuffles, and an arbitrary split of real images gives 0.481. The pipeline verification passes 19/19 checks, including split disjointness.
 
 The audit gives four requirements: pin data revisions and splits; report TPR at
 a low FPR; report per-domain and per-generator results; and report uncertainty at
@@ -203,9 +196,8 @@ L2 logistic probe ($C=0.01$). The DINO branch uses DINOv2-small mean patch token
 unweighted 50:50 average of the two AI-class probabilities; the threshold is the
 99th percentile of validation real scores (0.86056). On the WildFake 30k
 in-distribution split, the baseline reaches 0.9761 AUROC and 0.6837 TPR at 1\%
-FPR. A five-seed native-vs-canonical DINO comparison gives 0.9768 $\pm$ 0.0025 /
-0.6760 $\pm$ 0.0364 versus 0.9707 $\pm$ 0.0029 / 0.5607 $\pm$ 0.0520; the per-seed
-delta is negative on all five seeds. This is an in-distribution result.
+FPR. This is an in-distribution result; Section~\ref{sec:evaluation} reports the
+native-vs-canonical five-seed comparison.
 
 \paragraph{External failure boundaries.} Without refitting or threshold
 selection, the baseline reaches 0.5794 AUROC / 0.0265 TPR at 1\% FPR on CIFAKE
@@ -213,9 +205,8 @@ selection, the baseline reaches 0.5794 AUROC / 0.0265 TPR at 1\% FPR on CIFAKE
 0.8467 / 0.3908 on OpenFakeTiny core\_test (2025--2026). Figure~\ref{fig:external}
 shows the failure is heterogeneous: on Synthbuster+, FLUX.1-dev has a
 same-content paired fake win of 50.0\%, Imagen~3 54.5\%, and SD3-medium 58.5\%,
-while DALL$\cdot$E~3 reaches 93.5\% and GLIDE 90.0\%. Scores saturate: on CIFAKE
-the median fusion score is 0.9908 for real images and 0.9956 for fake images, so
-the fixed threshold sends 88.4\% of real images to the AI class.
+while DALL$\cdot$E~3 reaches 93.5\% and GLIDE 90.0\%. Scores saturate: on CIFAKE the median fusion score is 0.9908 for real and 0.9956
+for fake images, so the fixed threshold sends 88.4\% of real images to the AI class.
 
 A same-sample resolution control separates one cause: resizing in-domain images to
 $32\times32$ JPEG-90 drops BigGAN AUROC from 0.9374 to 0.5535, ADM from 0.7193 to
@@ -269,6 +260,7 @@ at 0.9, so it is a probe, not a production OOD detector.
 \input{tablesv2}
 
 \section{Evaluation}
+\label{sec:evaluation}
 
 We report per-domain results, not one pooled number. Table~\ref{tab:system} shows
 the routed system. For each domain: AUROC; TPR at 1\% FPR; route distribution;
@@ -317,8 +309,7 @@ fixed-threshold TPR is 34.4\%, FPR 10.6\%, and calibrated ECE 0.2265. A better
 ranking on a third domain does not imply a better system unless routing and
 calibration transfer.
 
-\paragraph{Target-domain adaptation.} Table~\ref{tab:target} reports the prototype.
-The selected branch is modern CLIP on both splits. On the held-out-generator
+\paragraph{Target-domain adaptation.} The prototype selects modern CLIP on both splits. On the held-out-generator
 split, the default router system reaches 34.1\% TPR at 10.0\% FPR; the adapted
 modern branch reaches 41.1\% TPR at 4.0\% FPR for a 5\% target. At a 1\% target the
 adapted threshold is too conservative with 100 target reals (13.0\% TPR at 0.0\%
@@ -326,25 +317,19 @@ FPR; the oracle at 1\% test FPR is 28.6\%). The 1\% target is not reliable at th
 sample size; the target FPR should be a cost-based knob, not a universal constant.
 Figure~\ref{fig:adaptation} plots the operating curve.
 
-A three-class registered-domain selector probe (legacy / modern / target) reaches
-63.7\% target match at probability 0.9 with 1.3\% false target on WildFake, or
-83.3\% match with 4.5\% false at 0.5. Target-vs-other AUROC is 0.968 on WildFake,
-0.995 on OpenFake core\_test, and 0.994 on Reddit. This supports auto-applying a
-registered profile with a high threshold and an abstain band, but it is supervised
+A three-class registered-domain selector probe reaches 63.7\% target match at
+probability 0.9 with 1.3\% false target on WildFake (AUROC 0.968), supporting
+auto-application with a high threshold and an abstain band; it is supervised
 registered-domain selection, not open-set OOD.
 
 \paragraph{Ablations and negative results.} In-domain, fusion improves over CLIP
-(0.9761 vs 0.9653 on WildFake test); externally, CLIP is more stable than the
-fused local-token detector (CIFAKE 0.6516 vs 0.5794; Synthbuster 0.6877 vs
-0.6820). This is why the modern branch is CLIP-only and why the system reports
-branch identity rather than hiding the choice in an average. Five seeds of native
-vs canonical DINO give 0.9768 $\pm$ 0.0025 / 0.6760 $\pm$ 0.0364 versus 0.9707
-$\pm$ 0.0029 / 0.5607 $\pm$ 0.0520; the per-seed delta is negative on all five
-seeds. StyleGAN LOGO is 0.5315, StarGAN 0.6853, LAION-5B strict LORSO 0.5794
-$\pm$ 0.0123, ImageNet LORSO 0.7580, and Reddit ECE 0.2592. The old 0.967--0.986
-LORSO range is retracted after fixing real-source leakage. Historical GenImage row
-identity and producer revisions remain UNVERIFIED; they are not relabelled as
-reproduced.
+(0.9761 vs 0.9653); externally, CLIP is more stable (CIFAKE 0.6516 vs 0.5794;
+Synthbuster 0.6877 vs 0.6820), which is why the modern branch is CLIP-only. Five
+seeds of native vs canonical DINO give 0.9768 $\pm$ 0.0025 / 0.6760 $\pm$ 0.0364
+versus 0.9707 $\pm$ 0.0029 / 0.5607 $\pm$ 0.0520, negative on all five seeds.
+LAION-5B strict LORSO is 0.5794 $\pm$ 0.0123, ImageNet LORSO 0.7580, and Reddit
+ECE 0.2592. The old 0.967--0.986 LORSO range is retracted after fixing real-source
+leakage; historical GenImage row identity and producer revisions remain UNVERIFIED.
 
 \section{What We Learned and What Remains}
 
@@ -367,12 +352,10 @@ size, and the selector is supervised, not open-set. The system is a functional
 kernel, not a deployed service: no authentication, rate limiting, persistence,
 drift monitoring, or human-review queue. Historical GenImage row identity and
 producer revisions remain UNVERIFIED; the retracted 0.967--0.986 LORSO range is not
-cited. Dataset licenses are heterogeneous, and raw images are not redistributed.
+cited. Raw images are not redistributed.
 
 \textbf{Ethics and future work.} The intended use is moderation assistance and
-forensic triage, not autonomous accusation. False positives can harm creators and
-public figures; the system exposes a score, a calibrated probability when
-available, and an abstain option. A production deployment would need human review,
+forensic triage, not autonomous accusation; a deployment would need human review,
 appeal, and per-domain calibration. Next gates are target-domain routing and
 calibration for registered domains, open-set OOD detection, modern-generator
 coverage beyond the current families, fine-tuning, and the deployment layer.
@@ -389,7 +372,10 @@ gain, but also that 1\% FPR thresholds are not reliable with 100 reals. The syst
 is a functional kernel, not a universal detector; the same evidence that makes it
 credible defines what it still cannot do.
 
+\begingroup
+\footnotesize
 \bibliographystyle{ieeenat_fullname}
 \bibliography{references}
+\endgroup
 
 \end{document}

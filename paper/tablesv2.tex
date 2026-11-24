@@ -4,6 +4,7 @@
 \begin{table}[t]
 \centering
 \small
+\setlength{\tabcolsep}{4pt}
 \caption{Data audit on the GenImage mirror (600 images per source).}
 \label{tab:audit}
 \begin{tabular}{lcccc}
@@ -23,10 +24,9 @@ GLIDE & $256\times256$ & PNG & 61.9 & 0.148 \\
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{Routed system on held-out domains. Coverage is the fraction of inputs
-that receive an AI/real decision. The modern row uses the seed-0 production
-artifact; the five-seed mean is $0.9592 \pm 0.0036$ AUROC and $0.5836 \pm 0.0339$
-TPR at 1\% FPR.}
+\caption{Routed system on held-out domains. Coverage is the fraction receiving
+an AI/real decision; modern row is the seed-0 artifact (5-seed: $0.9592 \pm
+0.0036$ AUROC, $0.5836 \pm 0.0339$ TPR@1\%).}
 \label{tab:system}
 \begin{tabular}{lcccccc}
 \toprule
@@ -40,42 +40,4 @@ CIFAKE 32$\times$32 & specialist & 0.9945 & 0.9022 & 100\% & 0.8983 & 0.97\% \\
 \end{tabular}
 \end{table*}
 
-\begin{table}[t]
-\centering
-\small
-\caption{Modern-generator branch, five-seed mean $\pm$ sample SD. The WildFake
-row is the seed-0 artifact and is not a five-seed result.}
-\label{tab:modern}
-\begin{tabular}{lcc}
-\toprule
-Evaluation & AUROC & TPR@1\% FPR \\
-\midrule
-OpenFake core\_test (2025--26) & $0.9592 \pm 0.0036$ & $0.5836 \pm 0.0339$ \\
-OpenFake Reddit & $0.8234 \pm 0.0077$ & $0.3114 \pm 0.0331$ \\
-core\_test, seen families & $0.9654 \pm 0.0038$ & $0.6099 \pm 0.0344$ \\
-core\_test, new families & $0.9084 \pm 0.0068$ & $0.3667 \pm 0.0346$ \\
-WildFake test (legacy, seed 0) & 0.6550 & 0.1840 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-\begin{table}[t]
-\centering
-\small
-\caption{Target-domain adaptation on Synthbuster+ (modern CLIP selected on both
-splits). Test is disjoint by content; the held-out-generator split also holds
-out 7 of 13 generators.}
-\label{tab:target}
-\begin{tabular}{lccc}
-\toprule
-Split / target FPR & Test TPR & Test FPR & ECE \\
-\midrule
-Seen generators, 1\% & 15.0\% & 0.0\% & 0.012 \\
-Seen generators, 5\% & 45.4\% & 4.0\% & 0.012 \\
-Seen generators, 10\% & 50.8\% & 5.0\% & 0.012 \\
-Held-out generators, 1\% & 13.0\% & 0.0\% & 0.032 \\
-Held-out generators, 5\% & 41.1\% & 4.0\% & 0.032 \\
-Held-out generators, 10\% & 47.0\% & 5.0\% & 0.032 \\
-\bottomrule
-\end{tabular}
-\end{table}
