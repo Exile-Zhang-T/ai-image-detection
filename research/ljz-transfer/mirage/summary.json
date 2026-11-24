@@ -1,0 +1,23 @@
+{
+  "threshold": 0.01372787427365626,
+  "auroc": 0.8731249999999999,
+  "balanced_accuracy": 0.8,
+  "confusion_matrix": [
+    [
+      32,
+      8
+    ],
+    [
+      8,
+      32
+    ]
+  ],
+  "original_correct": 23,
+  "candidate_correct": 64,
+  "test_count": 80,
+  "paired_bootstrap_accuracy_delta_ci95": [
+    0.39999999999999997,
+    0.625
+  ],
+  "note": "Original errors and abstentions count as unresolved/incorrect for end-to-end accuracy. Domain adaptation uses 80 labeled development images. CI is image-level within sampled strata."
+}

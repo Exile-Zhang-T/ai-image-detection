@@ -1,0 +1,11 @@
+{
+  "paired_delta_ci95": [
+    0.125,
+    0.29000000000000004
+  ],
+  "improved": 64,
+  "regressed": 22,
+  "paired_p": 6.544227331170813e-06,
+  "exact_overlap_mirage": 0,
+  "legacy_auc": 0.6653
+}
