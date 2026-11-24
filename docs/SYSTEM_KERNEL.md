@@ -143,7 +143,8 @@ transferred; this operating-point gap is reported rather than hidden.
   seed 0. The five-seed mean is 0.9592 ± 0.0036 AUROC and 0.5836 ± 0.0339 TPR
   at 1% FPR on core_test.
 - The modern branch gains are concentrated in generator families represented
-  in its training data: new-family AUROC is 0.9034 vs 0.9704 on seen families.
+  in its training data: five-seed new-family AUROC is 0.9084 ± 0.0068 versus
+  0.9654 ± 0.0038 on seen families.
 - Reddit calibration does not transfer (ECE 0.2592); calibration is an
   in-domain statement, not a cross-domain guarantee.
 - On a secondary Synthbuster+ check, the router sends 97.7% to legacy even

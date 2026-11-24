@@ -21,6 +21,7 @@ unstable unless shard-level uncertainty is reported.
 | Presentation script and Q&A (v5) | [`presentation/CV_Team17_Presentation_Script_and_QA_v5.md`](presentation/CV_Team17_Presentation_Script_and_QA_v5.md) |
 | Speaker cue cards (v5) | [`presentation/CV_Team17_Cue_Cards_v5.md`](presentation/CV_Team17_Cue_Cards_v5.md) |
 | Presentation script PDF (v5) | [`presentation/out/CV_Team17_Presentation_Script_and_QA_v5.pdf`](presentation/out/CV_Team17_Presentation_Script_and_QA_v5.pdf) |
+| Pre run of show (timing/Q&A/checklist) | [`presentation/PRE_RUN_OF_SHOW.md`](presentation/PRE_RUN_OF_SHOW.md) |
 | Presentation PDF backup (v5) | [`presentation/out/CV_AI_Image_Detection_Talk_v5.pdf`](presentation/out/CV_AI_Image_Detection_Talk_v5.pdf) |
 | Experiment log | [`docs/results-2026-10-18.md`](docs/results-2026-10-18.md) |
 | Verification record | [`docs/verification.md`](docs/verification.md) |
