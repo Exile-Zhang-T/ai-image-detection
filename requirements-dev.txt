@@ -1,0 +1,9 @@
+# Lightweight test and CI dependencies.
+# The full runtime stack (torch, transformers, datasets) is in requirements.txt.
+pytest>=8
+numpy>=2.0
+pandas>=2.2
+pillow>=10.0
+scipy>=1.13
+scikit-learn>=1.5
+pyarrow>=17.0

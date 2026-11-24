@@ -216,6 +216,16 @@ test splits are disjoint for every seed; CLIP features are deterministic and
 invariant to batch size (max difference 9.5e-7); a synthetic sinusoid is recovered
 at 0.701 of Nyquist against an expected 0.700.
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+bash scripts/run_tests.sh
+```
+
+The current suite is **88 passed, 2 skipped, 54 subtests passed**; the two
+skips are pretrained-model integration tests that require downloaded weights.
+
 ## Data
 
 - **GenImage** (Zhu et al., NeurIPS 2023 D&B), public Hugging Face mirrors:
