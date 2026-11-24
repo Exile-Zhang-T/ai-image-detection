@@ -341,3 +341,23 @@ while the approximately 557 MiB of transient specialist feature caches were
 deleted. Dataset revisions, file sizes, and all nine Synthbuster+ file SHA-256
 values remain in the JSON, so the exact snapshot can be restored without
 retaining those images in the repository.
+
+## Secondary modern-branch check (2026-11-24)
+
+Synthbuster+ was already inspected during the negative-transfer diagnosis, so
+this is a secondary check, not an untouched benchmark. No model, threshold, or
+calibration was fitted on it.
+
+- Legacy fusion: AUROC 0.6820, TPR@1% 0.1135.
+- Modern CLIP branch: AUROC **0.8085**, TPR@1% 0.1412.
+- Per-generator: FLUX.1-dev 0.491→0.868, Imagen 3 0.508→0.815, SD3-medium
+  0.567→0.779, SDXL 0.832→0.903; DALL-E 2 and GLIDE are mixed/worse.
+- The router sends **97.7%** to legacy, 0.2% to modern, 2.1% to abstain; the
+  system inherits legacy (fixed-threshold TPR 34.4%, FPR 10.6%, ECE 0.2265).
+- The modern branch's own fixed threshold transfers badly (TPR 1.31%, FPR 0.00%).
+
+Interpretation: ranking can improve on a third domain while routing and
+calibration do not transfer. Target-domain routing/calibration is still
+required. Full detail: [`SYNTHBUSTER_SECONDARY.md`](SYNTHBUSTER_SECONDARY.md);
+report: `experiments/system/synthbuster_modern_eval.json`.
+
