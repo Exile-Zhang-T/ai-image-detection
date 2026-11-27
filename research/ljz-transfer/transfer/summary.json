@@ -1,0 +1,57 @@
+{
+  "n": 200,
+  "auroc": 0.8712,
+  "threshold": 0.01372787427365626,
+  "balanced_accuracy": 0.785,
+  "confusion_matrix": [
+    [
+      65,
+      35
+    ],
+    [
+      8,
+      92
+    ]
+  ],
+  "original": {
+    "processed": 200,
+    "correct": 115,
+    "routes": {
+      "legacy": 193,
+      "unknown": 7
+    },
+    "decisions_by_label": {
+      "0": {
+        "ai": 44,
+        "real": 55,
+        "abstain": 1
+      },
+      "1": {
+        "real": 34,
+        "abstain": 6,
+        "ai": 60
+      }
+    }
+  },
+  "normalized": {
+    "processed": 200,
+    "correct": 115,
+    "routes": {
+      "legacy": 193,
+      "unknown": 7
+    },
+    "decisions_by_label": {
+      "0": {
+        "ai": 44,
+        "real": 55,
+        "abstain": 1
+      },
+      "1": {
+        "real": 34,
+        "abstain": 6,
+        "ai": 60
+      }
+    }
+  },
+  "unique_hashes": 200
+}

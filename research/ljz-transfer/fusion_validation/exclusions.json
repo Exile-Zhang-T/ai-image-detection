@@ -1,0 +1,752 @@
+[
+  {
+    "offset": 5330,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 513246554 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 54,
+    "sha256": "10b4c8b158b1e5af258eec027115f2f506ebc15404f786c1fb049678db731917",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 20360,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 581542035 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 31942,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 581454397 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 51639,
+    "sha256": "8109a64accc0fe6671d96869b5081b06dfa35e36b115da769cbfe826142072a3",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 4712,
+    "sha256": "8770a4e09ce723147714b1d70d24c07de518fefbe48b21ce3a0351e956a7e40e",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 40545,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 600315571 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 33736,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 541463644 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 40391,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 581492912 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 47256,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 539066467 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 40537,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 570272931 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 7044,
+    "sha256": "ca7d1f777c7a7aabf9b5f6638d70b0d5f98ba5b70e0768661b6567edf9787581",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 19962,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 551855457 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 49965,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 567754247 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50790,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 430318762 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32540,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 528674322 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 47306,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 564581820 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 19338,
+    "sha256": "33ef3c24cc3c7aec0db610834a7084e4e86bd2a0523a6043448c76e236d9e028",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 40251,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 542841765 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 51474,
+    "sha256": "71e92fcbd528007de43a84949610a6aaef2914673c29334df51211e872e987f5",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 51016,
+    "sha256": "05e5bc8518dba1f9391c4a0d3ca461d10279443d1f3c38b1031f0e09c86744ea",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 38771,
+    "sha256": "819d8d216bbc1edbbf99285f617c4a4e846b751280596c6bf12623ec0857831e",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 14449,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 553571537 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 30520,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 324039130 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32795,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 593044623 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 39583,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 496181182 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 28193,
+    "sha256": "b87c15945f70236b6b66548a5e9863fe822874e5723714ff11d8c5721adade2e",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 5590,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 551527023 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 27600,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 610742881 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50054,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 545741293 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32570,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 571996814 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50161,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 585559922 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 51728,
+    "sha256": "33d37aa1a1d2dba599d988c35d86f23b17212927797be72532f07afc551ddd2c",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 33700,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 320111836 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 14264,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 550893009 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 27700,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 553721353 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 44885,
+    "sha256": "dd110f2126a375a7cf7b1b06cdae819960afce4b83893d1f1d696dbe2483418b",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 20188,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 503004446 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 19701,
+    "sha256": "237627aa12c7cb66faa89c617de8da750c497b797d7a0f2bafff70875799ed00",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 40449,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 565904161 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 20315,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 585451492 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 37214,
+    "sha256": "ea8a8af79eb9ce29cda2c51cba3ad706b3661e42341bd663b00a311b600f4d83",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 39193,
+    "sha256": "903e95c65885f93c52d1ce330a3aadbafaf8cdb0fa576d08cc14234471e2c998",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 23535,
+    "sha256": "282fb4e4cca9f65b5cc28e0a67bd8d3561200c1325b0401c4a4c75754e0a81ee",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 47567,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 521191642 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 45216,
+    "sha256": "2af2b6480cb2f572c40850e5762728e23a1b9bccc5ef41f5920d85ec0312b8dd",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 30883,
+    "sha256": "0c6f6cd6e70c2ce0240ff90187eaad8e530f298add20ba4f00eabe73cd1d1d2c",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 14912,
+    "sha256": "a5f9723868a40487ca0daa1680f789498916b505f5fb1c3fa1486884d335f29b",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 39605,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 496181182 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 18759,
+    "sha256": "53851d76fe2d0009d1bf4bb8feaa0e0f46c50b352573bfd546ee41dd3fb754dd",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 32398,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 554491084 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 9329,
+    "sha256": "21c6c9a466ac78b84b4a3362ad36e800d8c769a255b3f8804b7f743b9d626f70",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 32060,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 564941693 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 20848,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 557259074 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32803,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 559429682 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 51809,
+    "sha256": "9276930adf76e9f1fc0853c9fa8d6c30a30d2fc933cf17f97e786327e552b374",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 40639,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 553942361 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 28552,
+    "sha256": "fbce03372e194c2841df2176995fedd5bc01cdca88dcb5a2e5a03b2bc37946d5",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 47081,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 543559157 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 47125,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 496086563 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 30919,
+    "sha256": "92f58b58fdd47bd6360ec01363e2486bb6060be7001b54c285488681939a35bc",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 32561,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 539638076 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 51823,
+    "sha256": "af035c9e4c434e57d934eb953bf7ebfa6977f0c08c31d97a4388d8e8edbe60de",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 49993,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 562721536 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 36919,
+    "sha256": "ea7716d429f14ba142dfabc50b3715ad48daa24a847a286c8eec4912531351e9",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 50615,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 533455801 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 11703,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 541348842 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 40311,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 558179023 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 45123,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 578138828 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 20400,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 522812271 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 5458,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 581382539 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 49852,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 437551252 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32370,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 589083727 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 14162,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 411450342 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 31780,
+    "sha256": "5f69e93497f1159740463d9291918f65dc085798f828abfc5205df222a283d82",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 5231,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 538287106 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 27773,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 529159997 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32276,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 553659644 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 14737,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 550060256 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32296,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 586096293 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 37165,
+    "sha256": "510ed09a53f409723ec2b94938a76c8ec1e2425d326833583bd394ac5f3d119a",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 30645,
+    "sha256": "3135da78a59c54513fd30b52c43343fc555a9e04bcbb12c0426e5ee91e79656f",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 37283,
+    "sha256": "97281c7299dad0361338b4299702f8c1d945608db1a387ca66e26ac1b9ac833c",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 51010,
+    "sha256": "89dab6dbb92e706d285a9833e3f92b2dd9656b6e65042507472d180658e48065",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 39425,
+    "sha256": "1bd368f130ea6b26f37f5bab1070f1c865f575bbea48824f26dc5608895cfbfc",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 50549,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 549405060 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 11095,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 543394890 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50068,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 532786629 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 47789,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 573177448 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50180,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 585559922 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 42340,
+    "sha256": "4507c1e87ddb443a410542f6aee50484272938be1c745b836bed7943543d247c",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 13992,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 533543241 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 19721,
+    "sha256": "2ac56352e7574daaef000bc3230806ef4a24b5cba713792aa56df94b604b2fe7",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 18184,
+    "sha256": "dbd98e98c858535c65df3e5d4459187a977cc8ba0c4468b743589cfaf8d47f0c",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 47050,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 573259580 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 28105,
+    "sha256": "a5965bde1dd3f08d9dcc80ffad67be62645350f426e3f2b360b3421fb5f9478e",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 14406,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 556060295 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 20901,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 392569097 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 10997,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 573527545 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 2009,
+    "sha256": "6456164b60b7fab9be55d96e66f5b82eba1a360aaaf251bcf0ce2901d8ce9f72",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 50237,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 604167579 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 20846,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 557259074 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 5097,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 525757261 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 36719,
+    "sha256": "1f6c917afd10da95cd6e0e7a1f53308e6c5f9ed66bd9e04645e00b27091d2e73",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 20293,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 585451492 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 40056,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 611458992 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 20023,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 569801468 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 45786,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 527663679 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 37341,
+    "sha256": "376dbb6c99c1d50721c9ed75ef94d000658665edf7b0abcc9e884d76bb4b288b",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 11124,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 613499705 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50208,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 556056228 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50379,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 581566045 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 31795,
+    "sha256": "4d54a2ea720ef9b9c072b86afa3697a496db4bf07a1dbbfb049fa08d1fc92772",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 32072,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 556426085 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 18173,
+    "sha256": "fccd2740352ce4905b2d2ca5f6742bbb5117c5b7c1fc8fd346ead26062bf95ce",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 19360,
+    "sha256": "24e2a7551991734dbf7491e20d8899db1a32fbe3a085d3dd2b7bec2417f751f7",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 45242,
+    "sha256": "21c090ac2104433895d66f009a148f5e5456586103c41505e925ff85085d33da",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 5870,
+    "sha256": "b76a05a1fed2864d65dd584ac71bf894a6f078b8e3df112e29341445274fc1dc",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 7353,
+    "sha256": "92f2c172654aac559679994db574c155ded2c863d36ab8cba17f395961306120",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 11200,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 375776225 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32641,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 580945448 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 20590,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 562065820 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 49918,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 536605624 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 18658,
+    "sha256": "609dbb0a1ce3b88704b5455d0a2a00e14781621247ada588e9153e55ea1335bf",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 13979,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 571690400 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 20387,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 517776253 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50974,
+    "sha256": "74b2ec39a5da33e3efff9bf44f40fe0bd011727eec3222361e7742c7ae4e199f",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 28554,
+    "sha256": "e1e3bb181438f1309b7bd4993d751ccdae0757028a73495ec80c0db2aaea8e41",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 42298,
+    "sha256": "5cbabbc1f0442442e7e675a77507761c1fa30c34fcb9c65627fb42f316dcd924",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 47829,
+    "sha256": "efb35c4541a1c529c5ca212470bf3931ad03f86054564d9dbba811fea9b4583e",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 14609,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 500881339 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 5311,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 561907354 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 51646,
+    "sha256": "9050632a9487c03e6dab93bc69749915648dd2ccaf69a3b62cd72c8ae2955e00",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 19357,
+    "sha256": "705667dd393a9bd94ab159cf35614765f9ef914be2783d738d893e45177643d0",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 18207,
+    "sha256": "45b630040f5f250944eb30f856b3d6195cd7a63391aaf88f520405258f32c5fc",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 28548,
+    "sha256": "f1ff40ba6205e34d919a5764db9d0e2f1b2f4d6f98d8d773c1890efb1c787c53",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 37558,
+    "sha256": "900e707bd4c16620473784f394f71630617fe0d5be2e5898e5ca8da655f4128e",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 50028,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 575739231 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 47769,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 569532079 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 38919,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 608869416 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 40606,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 519129619 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50751,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 557483154 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 50787,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 430318762 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 24898,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 589173020 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 28640,
+    "sha256": "50dc9722e27b175be94f53c68d16fa4321d9acfaefe4d2c6b02f87fe08b79c8b",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 32866,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 546948390 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 32184,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 607830919 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 42371,
+    "sha256": "3a9d8da6aec11bb7af8b934593c08cb8126ab707d63d41c2360e98c67247e9dd",
+    "reason": "prior exact hash, prior image name, or duplicate"
+  },
+  {
+    "offset": 45760,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 538784202 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  },
+  {
+    "offset": 19992,
+    "error": "{\"error\":\"Parquet error: Scan size limit exceeded: attempted to read 555723766 bytes, limit is 300000000 bytes\\n\\nMake sure that\\n\\n1. the Parquet files contain a page index to enable random access without loading entire row groups2. otherwise use smaller row-group sizes when serializing the Parquet files\\n\"}",
+    "reason": "viewer_scan_limit"
+  }
+]

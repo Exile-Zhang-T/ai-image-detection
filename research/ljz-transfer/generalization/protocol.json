@@ -1,0 +1,61 @@
+{
+  "dataset": "OwensLab/CommunityForensics-Eval",
+  "revision": "7d4a74a88d2cac93b513c0853bf92c260eaceea0",
+  "shards": [
+    "data/CompEval-00000-of-00413.parquet",
+    "data/CompEval-00037-of-00413.parquet",
+    "data/CompEval-00074-of-00413.parquet",
+    "data/CompEval-00112-of-00413.parquet",
+    "data/CompEval-00149-of-00413.parquet",
+    "data/CompEval-00187-of-00413.parquet",
+    "data/CompEval-00224-of-00413.parquet",
+    "data/CompEval-00262-of-00413.parquet",
+    "data/CompEval-00299-of-00413.parquet",
+    "data/CompEval-00337-of-00413.parquet",
+    "data/CompEval-00374-of-00413.parquet",
+    "data/CompEval-00412-of-00413.parquet"
+  ],
+  "sampling": "12 equal-spaced shard clusters; all rows; duplicate hashes excluded",
+  "primary_profile": {
+    "schema_version": 2,
+    "domain": "second-dataset-local",
+    "branch": "modern_clip",
+    "calibration": "platt",
+    "platt_slope": 0.6326335647198146,
+    "platt_intercept": 2.132288025777329,
+    "threshold_raw": 0.2906119996108207,
+    "threshold_calibrated": 0.8274579390661365,
+    "target_fpr": 0.05,
+    "adaptation_auroc": 0.857175,
+    "n_real": 200,
+    "n_fake": 200,
+    "candidate_aurocs": {
+      "legacy_fusion": 0.6628499999999999,
+      "modern_clip": 0.857175
+    }
+  },
+  "empirical_profile": {
+    "schema_version": 2,
+    "domain": "second-dataset-local",
+    "branch": "modern_clip",
+    "calibration": "platt",
+    "platt_slope": 0.6326335647198146,
+    "platt_intercept": 2.132288025777329,
+    "threshold_raw": 0.2066331591946319,
+    "threshold_calibrated": 0.7826506331413184,
+    "target_fpr": 0.05,
+    "adaptation_auroc": 0.857175,
+    "n_real": 200,
+    "n_fake": 200,
+    "candidate_aurocs": {
+      "legacy_fusion": 0.6628499999999999,
+      "modern_clip": 0.857175
+    }
+  },
+  "mirage_threshold": 0.01372787427365626,
+  "policy": "RGB max-side-2048 Lanczos; no fitting on CommunityForensics",
+  "label_mapping": {
+    "0": "real",
+    "1": "AI"
+  }
+}

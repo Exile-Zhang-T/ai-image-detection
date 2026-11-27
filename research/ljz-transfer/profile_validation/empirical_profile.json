@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "domain": "second-dataset-local",
+  "branch": "modern_clip",
+  "calibration": "platt",
+  "platt_slope": 0.6326335647198146,
+  "platt_intercept": 2.132288025777329,
+  "threshold_raw": 0.2066331591946319,
+  "threshold_calibrated": 0.7826506331413184,
+  "target_fpr": 0.05,
+  "adaptation_auroc": 0.857175,
+  "n_real": 200,
+  "n_fake": 200,
+  "candidate_aurocs": {
+    "legacy_fusion": 0.6628499999999999,
+    "modern_clip": 0.857175
+  }
+}

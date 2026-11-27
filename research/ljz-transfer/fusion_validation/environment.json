@@ -1,0 +1,37 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "dependencies": {
+    "torch": "2.11.0",
+    "transformers": "4.45.2",
+    "numpy": "2.4.4",
+    "Pillow": "12.2.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "protocol_sha256": "dcb8261633159dedf986c21591fe87decda9d0a8cdfb90a419251a47a52bf8ab",
+  "code_model_sha256": {
+    "research\\ljz-transfer\\optimize_fusion.py": "45fe98921131b633b2b6ddaee08da0a49f3ceddfed7037799d8834fd7531e603",
+    "research\\ljz-transfer\\input_policy.py": "24d7611709570c5e45cdea680c59b82ae73258c2cc852de442c6a8dd02c61e03",
+    "research\\ljz-transfer\\.runtime\\src\\aidetect\\adaptation.py": "a5ece51c467efc869e5a97ea92e501e98a61d951b158dc227afe983472a512db",
+    "research\\ljz-transfer\\.runtime\\src\\aidetect\\freeze.py": "af3d2d727a88bfc6189580994d41b5dd1e72f3bb64d888a91588fc1ebc2fcd58",
+    "research\\ljz-transfer\\.runtime\\src\\aidetect\\inference.py": "728d7fdb41cd9b8dee4f212d82d77a0db295ea6700b1975fafb78beb14a2664e",
+    "research\\ljz-transfer\\.runtime\\src\\aidetect\\model_runner.py": "a7d511301d16fa6691ea8e3949ce6db5b44920a3371928a6a0cd73d058c2ee41",
+    "research\\ljz-transfer\\.runtime\\src\\aidetect\\routing.py": "8895ae676d6631405ba77c7e052d1c79c212b573df6ffc2b64aa625104ecf990",
+    "research\\ljz-transfer\\.runtime\\src\\aidetect\\system.py": "c8ef5c9f3a1823994cefcfc86f56f55830a2d177d25a91a744936392676328ce",
+    "research\\ljz-transfer\\.runtime\\src\\aidetect\\__init__.py": "769da57cce71225885cb201b04e2c1a5e3ca7942d277f7b2c40300984ed70147",
+    "artifacts\\models\\cifake32_clipdino_specialist_v1.npz": "43c625bd6e3873b39ae6cc1b3d1bea59cbd43b4a543fb8094e2e1cbca71d6ac2",
+    "artifacts\\models\\clipdino_mean_latefusion_v1.npz": "2cfa3e8d43973894c98db27b1361f2d4292b626b33f4ab4cd5164a4b40272a86",
+    "artifacts\\models\\domain_router_legacy_vs_modern_v1.npz": "09a21303fb90573e2e85a10b7aa1edc521ddc892f87a725bed7b1ae1dd65cf0d",
+    "artifacts\\models\\legacy_calibration_v1.npz": "cbf0037933a23cff01e6410ec8e58e671b596ffe0bf75ec20f3cbfd5c740df9d",
+    "artifacts\\models\\openfake_modern_clip_v1.npz": "95093a32e507d6cbf497bc8eeb8ebde5fbd8e2f6a9848bb987015da9be09d366"
+  },
+  "backbone_snapshots": {
+    "models--openai--clip-vit-base-patch32": [
+      "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    ],
+    "models--facebook--dinov2-small": [
+      "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+    ]
+  }
+}

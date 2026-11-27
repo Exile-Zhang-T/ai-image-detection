@@ -1,0 +1,21 @@
+{
+  "prior_hash_count": 1160,
+  "exact_prior_overlaps": [],
+  "errors": [],
+  "primary_cluster_bootstrap95": [
+    [
+      0.008896444962248241,
+      0.13089650432050273
+    ],
+    [
+      0.044140229852759325,
+      0.3786065171542525
+    ]
+  ],
+  "bootstrap_columns": [
+    "fpr",
+    "tpr"
+  ],
+  "seed": 20261129,
+  "iterations": 2000
+}

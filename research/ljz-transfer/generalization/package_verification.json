@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "unique_predictions": 1494,
+  "duplicate_rows": 12,
+  "profile_decisions_verified": 2988,
+  "exact_prior_overlaps": 0,
+  "note": "Saved-output audit, not fresh inference or independent file re-download"
+}
