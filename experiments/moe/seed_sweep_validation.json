@@ -1,0 +1,147 @@
+{
+  "aggregate": {
+    "clip_macro_auroc": {
+      "max": 0.7318023150775887,
+      "mean": 0.7161267562494987,
+      "min": 0.689519778603221,
+      "sample_std": 0.01583283027179497
+    },
+    "clip_macro_tpr_at_fpr_1pct": {
+      "max": 0.15495228455754773,
+      "mean": 0.11956007807981492,
+      "min": 0.07056282533256217,
+      "sample_std": 0.037768798654930304
+    },
+    "gate_beats_clip_tpr_count": 1,
+    "gate_macro_auroc": {
+      "max": 0.7251350350913117,
+      "mean": 0.6964852961955774,
+      "min": 0.6482491998405595,
+      "sample_std": 0.03162327097664012
+    },
+    "gate_macro_tpr_at_fpr_1pct": {
+      "max": 0.17434752747252746,
+      "mean": 0.09081658473105841,
+      "min": 0.05957381434355118,
+      "sample_std": 0.04827582638644456
+    },
+    "gate_minus_clip_tpr_mean": -0.02874349334875651,
+    "global_macro_auroc": {
+      "max": 0.7113308674442317,
+      "mean": 0.6783519615600155,
+      "min": 0.6303315856905163,
+      "sample_std": 0.030635424974152496
+    },
+    "global_macro_tpr_at_fpr_1pct": {
+      "max": 0.1281213851937536,
+      "mean": 0.06781268074031231,
+      "min": 0.03611010699826489,
+      "sample_std": 0.03553610965685494
+    }
+  },
+  "rows": [
+    {
+      "clip_macro_auroc": 0.7199648583579709,
+      "clip_macro_tpr_at_fpr_1pct": 0.14156665702718335,
+      "gate_macro_auroc": 0.7015075678550773,
+      "gate_macro_tpr_at_fpr_1pct": 0.09082381434355119,
+      "global_macro_auroc": 0.6707829589875909,
+      "global_macro_tpr_at_fpr_1pct": 0.04945054945054945,
+      "seed": 0,
+      "selected_gate": {
+        "c": 0.001,
+        "macro_auroc": 0.7015075678550773,
+        "macro_tpr_at_fpr_1pct": 0.09082381434355119,
+        "per_domain_auroc": {
+          "openfake": 0.6763157894736843,
+          "wildfake": 0.7266993462364704
+        },
+        "upper": 0.25
+      }
+    },
+    {
+      "clip_macro_auroc": 0.7218147990691612,
+      "clip_macro_tpr_at_fpr_1pct": 0.15495228455754773,
+      "gate_macro_auroc": 0.7251350350913117,
+      "gate_macro_tpr_at_fpr_1pct": 0.17434752747252746,
+      "global_macro_auroc": 0.7113308674442317,
+      "global_macro_tpr_at_fpr_1pct": 0.1281213851937536,
+      "seed": 1,
+      "selected_gate": {
+        "c": 0.001,
+        "macro_auroc": 0.7251350350913117,
+        "macro_tpr_at_fpr_1pct": 0.17434752747252746,
+        "per_domain_auroc": {
+          "openfake": 0.7511441647597255,
+          "wildfake": 0.6991259054228979
+        },
+        "upper": 0.25
+      }
+    },
+    {
+      "clip_macro_auroc": 0.689519778603221,
+      "clip_macro_tpr_at_fpr_1pct": 0.07056282533256217,
+      "gate_macro_auroc": 0.6482491998405595,
+      "gate_macro_tpr_at_fpr_1pct": 0.0638663967611336,
+      "global_macro_auroc": 0.6303315856905163,
+      "global_macro_tpr_at_fpr_1pct": 0.06580754771544245,
+      "seed": 2,
+      "selected_gate": {
+        "c": 0.001,
+        "macro_auroc": 0.6482491998405595,
+        "macro_tpr_at_fpr_1pct": 0.0638663967611336,
+        "per_domain_auroc": {
+          "openfake": 0.6312356979405035,
+          "wildfake": 0.6652627017406154
+        },
+        "upper": 0.25
+      }
+    },
+    {
+      "clip_macro_auroc": 0.7318023150775887,
+      "clip_macro_tpr_at_fpr_1pct": 0.08767351069982648,
+      "gate_macro_auroc": 0.722758350501792,
+      "gate_macro_tpr_at_fpr_1pct": 0.06547137073452863,
+      "global_macro_auroc": 0.6945380679885931,
+      "global_macro_tpr_at_fpr_1pct": 0.03611010699826489,
+      "seed": 3,
+      "selected_gate": {
+        "c": 0.001,
+        "macro_auroc": 0.722758350501792,
+        "macro_tpr_at_fpr_1pct": 0.06547137073452863,
+        "per_domain_auroc": {
+          "openfake": 0.7330663615560641,
+          "wildfake": 0.7124503394475199
+        },
+        "upper": 0.25
+      }
+    },
+    {
+      "clip_macro_auroc": 0.717532030139551,
+      "clip_macro_tpr_at_fpr_1pct": 0.1430451127819549,
+      "gate_macro_auroc": 0.6847763276891463,
+      "gate_macro_tpr_at_fpr_1pct": 0.05957381434355118,
+      "global_macro_auroc": 0.6847763276891463,
+      "global_macro_tpr_at_fpr_1pct": 0.05957381434355118,
+      "seed": 4,
+      "selected_gate": {
+        "c": 0.001,
+        "macro_auroc": 0.6847763276891463,
+        "macro_tpr_at_fpr_1pct": 0.05957381434355118,
+        "per_domain_auroc": {
+          "openfake": 0.6874141876430205,
+          "wildfake": 0.6821384677352722
+        },
+        "upper": 0.25
+      }
+    }
+  ],
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
