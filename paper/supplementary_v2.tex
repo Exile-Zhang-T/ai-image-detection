@@ -1,0 +1,189 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{Supplementary Material\\A Routed, Calibrated System for AI-Generated Image Detection}
+\author{Jiacheng Bao \quad Jinzhang Li \quad Bingkun Zhang \quad Jintong Zhang \quad Yiran Zong\\
+Hong Kong University of Science and Technology\\
+MAIE5421 / ARIN5201 --- Computer Vision, Fall 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+This supplement keeps the detailed tables that were compressed out of the
+six-page main paper. All numbers come from the frozen artifacts and JSON evidence
+under \texttt{experiments/system/}; the main paper's claim boundaries apply.
+
+\section{Target-domain adaptation}
+
+The prototype selects the candidate branch with the best target AUROC, fits a
+two-parameter Platt calibration on the labelled target sample, and sets the raw
+threshold at the requested target FPR. The test split is disjoint by content; the
+held-out-generator split also holds out 7 of 13 generators. Modern CLIP is
+selected on both splits (adaptation AUROC 0.7996 and 0.8128; test AUROC 0.8179 and
+0.7992).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Target adaptation on Synthbuster+ (modern CLIP).}
+\begin{tabular}{lccc}
+\toprule
+Split / target FPR & Test TPR & Test FPR & ECE \\
+\midrule
+Seen generators, 1\% & 15.0\% & 0.0\% & 0.012 \\
+Seen generators, 5\% & 45.4\% & 4.0\% & 0.012 \\
+Seen generators, 10\% & 50.8\% & 5.0\% & 0.012 \\
+Held-out generators, 1\% & 13.0\% & 0.0\% & 0.032 \\
+Held-out generators, 5\% & 41.1\% & 4.0\% & 0.032 \\
+Held-out generators, 10\% & 47.0\% & 5.0\% & 0.032 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reference, the default router system reaches 34.1\% TPR at 10.0\% FPR on the
+held-out-generator split; the modern branch's oracle at 1\% test FPR is 28.6\%.
+A 1\% target is too conservative with 100 target reals; 5\% is the practical
+operating point.
+
+\section{Registered-domain selector probe}
+
+A three-class CLIP-L10 selector (legacy / modern / target) is fitted on WildFake
+train, OpenFakeTiny core train, and the Synthbuster+ adaptation content
+half ($C=0.01$, fixed for the probe). It is evaluated once on the Synthbuster+
+test half and on the other held-out domains.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Target-class probability operating points.}
+\begin{tabular}{lcccc}
+\toprule
+Threshold & Target match & WildFake false & OpenFake false & Reddit false \\
+\midrule
+0.50 & 83.3\% & 4.5\% & 0.2\% & 0.4\% \\
+0.70 & 76.4\% & 2.7\% & 0.2\% & 0.2\% \\
+0.90 & 63.7\% & 1.3\% & 0.1\% & 0.2\% \\
+0.99 & 34.7\% & 0.2\% & 0.0\% & 0.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Target-vs-other AUROC: WildFake 0.968, OpenFake core test 0.995, Reddit
+0.994. This is supervised registered-domain selection, not open-set OOD. Auto
+mode is opt-in; the production default remains the declared-profile path.
+
+\section{Modern-generator branch (five seeds)}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Modern branch, five-seed mean $\pm$ sample SD. The WildFake row is the
+seed-0 artifact.}
+\begin{tabular}{lcc}
+\toprule
+Evaluation & AUROC & TPR@1\% FPR \\
+\midrule
+OpenFakeTiny core\_test (2025--26) & $0.9592 \pm 0.0036$ & $0.5836 \pm 0.0339$ \\
+OpenFake Reddit & $0.8234 \pm 0.0077$ & $0.3114 \pm 0.0331$ \\
+core\_test, seen families & $0.9654 \pm 0.0038$ & $0.6099 \pm 0.0344$ \\
+core\_test, new families & $0.9084 \pm 0.0068$ & $0.3667 \pm 0.0346$ \\
+WildFake test (legacy, seed 0) & 0.6550 & 0.1840 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The seed-0 artifact gives core\_test 0.9632 (95\% CI 0.9547--0.9714) and TPR@1\%
+0.6108 (0.5090--0.6798). The gain over the legacy CLIP branch (0.8467 / 0.3908) is
++0.1165 AUROC and +0.220 TPR at 1\% FPR. The branch collapses on legacy WildFake,
+which is why it is routed rather than used as a replacement.
+
+\section{Synthbuster+ per-generator check}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Synthbuster+ AUROC and TPR at 1\% FPR by generator.}
+\begin{tabular}{lcccc}
+\toprule
+Generator & Legacy AUROC & Modern AUROC & Legacy TPR & Modern TPR \\
+\midrule
+FLUX.1-dev & 0.491 & 0.868 & 2.0\% & 10.5\% \\
+FLUX.1-schnell & 0.577 & 0.854 & 2.5\% & 8.5\% \\
+SD3-medium & 0.567 & 0.779 & 2.0\% & 7.0\% \\
+DALL$\cdot$E 2 & 0.742 & 0.714 & 13.5\% & 4.5\% \\
+DALL$\cdot$E 3 & 0.868 & 0.974 & 33.5\% & 61.0\% \\
+Firefly & 0.641 & 0.692 & 6.0\% & 5.5\% \\
+GLIDE & 0.839 & 0.772 & 28.5\% & 8.5\% \\
+Imagen 3 & 0.508 & 0.815 & 2.0\% & 8.5\% \\
+Midjourney v5 & 0.727 & 0.789 & 10.0\% & 7.0\% \\
+SD 1.3 & 0.650 & 0.783 & 6.0\% & 7.0\% \\
+SD 1.4 & 0.648 & 0.772 & 3.5\% & 7.5\% \\
+SD 2 & 0.775 & 0.797 & 13.0\% & 20.0\% \\
+SDXL & 0.832 & 0.903 & 25.0\% & 28.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The modern branch improves ranking on the families it was built for (FLUX.1-dev,
+Imagen 3, SD3, SDXL) but is mixed or worse on DALL$\cdot$E 2 and GLIDE. The router
+still sends 97.7\% of Synthbuster+ to legacy, so the system-level gain is small
+(34.4\% TPR at 10.6\% FPR, ECE 0.2265).
+
+\section{Audit confounds}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Four confounds in the benchmark audit.}
+\begin{tabular}{ll}
+\toprule
+Confound & Measured effect \\
+\midrule
+Container / native resolution & GLIDE 0.999 $\rightarrow$ 0.920 after canonicalisation \\
+Resampling kernel & ADM 0.657 $\rightarrow$ 0.855 with antialiasing \\
+Real-domain pairing & CLIP 0.913 within-generator $\rightarrow$ 0.407 leave-one-out \\
+Data-shard variance & 0.068--0.077 vs 0.01--0.02 seed SD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The audit range \textbf{0.07--0.51} is the spread across these four confounds, not
+a range for each individual confound. Shard variance is 3--8$\times$ seed
+variance in this replication.
+
+\section{Artifacts and reproduction}
+
+\begin{verbatim}
+2cfa3e8d43973894c98db27b1361f2d4292b626b33f4ab4cd5164a4b40272a86
+  clipdino_mean_latefusion_v1.npz
+43c625bd6e3873b39ae6cc1b3d1bea59cbd43b4a543fb8094e2e1cbca71d6ac2
+  cifake32_clipdino_specialist_v1.npz
+95093a32e507d6cbf497bc8eeb8ebde5fbd8e2f6a9848bb987015da9be09d366
+  openfake_modern_clip_v1.npz
+09a21303fb90573e2e85a10b7aa1edc521ddc892f87a725bed7b1ae1dd65cf0d
+  domain_router_legacy_vs_modern_v1.npz
+cbf0037933a23cff01e6410ec8e58e671b596ffe0bf75ec20f3cbfd5c740df9d
+  legacy_calibration_v1.npz
+\end{verbatim}
+
+Target adaptation and selector probe:
+
+\begin{verbatim}
+python scripts/adapt_target_domain.py
+python scripts/probe_target_selector.py
+\end{verbatim}
+
+The selector artifact is a probe ($C=0.01$); it is not a production OOD
+detector. The pre deck and main report are frozen at commit
+\texttt{263588f}; the old audit draft \texttt{paper/main.tex} still contains the
+retracted 7--10$\times$ wording and should not be submitted.
+
+\end{document}
