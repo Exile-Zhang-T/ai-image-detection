@@ -39,5 +39,6 @@
 - [x] Confirm `paper/main.tex` (old October audit draft) is NOT the submitted
       file; submit `paper/main_v2.pdf` (and `paper/supplementary_v2.pdf` if
       optional supplement upload is enabled).
-- [ ] Final team review of title, author order (currently alphabetical, matching
-      proposal), and merge/push to `main` before Canvas upload on 2026-12-12.
+- [x] Final integrated test suite passes: **167 passed, 2 skipped** in `tests/` (plus 4/4 in `research/ljz-transfer/test_fusion_validation.py` = 171 passed).
+- [x] `README.md`, `docs/CONTRIBUTION_LOG.md`, and `docs/TEAM_STATUS.md` updated and aligned with `paper/main_v2.pdf`.
+- [ ] Final team review of title/author order before Canvas upload on 2026-12-12.

@@ -1,55 +1,39 @@
 # Team Integration Status
 
-As of 2026-11-24 HKT. Canonical repository state: `main` (use `git log -1` for the exact head).
+As of **2026-12-10 HKT**. Canonical repository state: `main` (tagged `pre-v5-final` for the frozen presentation package and `report-final` for the final technical report release).
 
 ## Merged integration
 
 | Workstream | Branch | PR | State |
 |---|---|---|---|
 | JT: model freeze, external tests, routed system kernel | `member/jt/model-freeze`, `system/modern-router` | #4, #11, #12 | Merged |
-| JT: v5 system-story deck, script, PDF, cue cards | `system/modern-router`, `fix/*`, `docs/script-pdf` | #13-#17, #20 | Merged |
-| JT: five-seed modern branch replication | `research/modern-5seed` | #18 | Merged |
-| JT: lightweight test runner and dev requirements | `chore/ci-tests` | #19 | Merged |
+| JT: v5 system-story deck, script, PDF, cue cards | `system/modern-router`, `fix/*`, `docs/script-pdf`, `docs/pre-flight` | #13–#17, #20, #25 | Merged (`pre-v5-final`) |
+| JT: five-seed modern branch replication & test runner | `research/modern-5seed`, `chore/ci-tests` | #18, #19 | Merged |
 | JT: secondary Synthbuster+ modern-branch check | `research/synthbuster-secondary` | #21 | Merged |
-| YR: local Detection Lab | `member/yr/interactive-test-system` | integrated directly | Merged (`2ba6cb9`) |
-| LJ: single-image CLI | `member/ljz/inference-cli` | #7 | Merged |
-| BK: ablation matrix and final S5/S6 comparison | `member/bk/final-ablation` | #3, #9 | Merged |
-| JC: data provenance | `member/jc/data-manifest` | #5 | Merged |
-| JC: evaluation protocol | `member/jc/evaluation-protocol` | #6 | Merged |
+| JT: target-domain adaptation & registered selector | `research/target-adaptation` | #26 | Merged |
+| JT: CLIP+DINOv2 local complementarity audit & MoE analysis | `research/moe-gate-v1` | — | Merged |
+| JT: final perturbation eval, precision/recall, specialist calibration & 6-page CVPR report | `research/technical-completion`, `docs/report-plan`, `docs/final-report` | #27 | Merged |
+| YR: interactive local Detection Lab | `member/yr/interactive-test-system` | integrated directly | Merged (`2ba6cb9`) |
+| YR: frozen 450-image CommunityForensics logit fusion | `codex/fusion-validation` | — | Merged |
+| LJZ: single-image CLI & method draft | `member/ljz/inference-cli`, `member/ljz/method-implementation-draft` | #7, #8 | Merged |
+| LJZ: independent CommunityForensics (1,494 images) & low-FPR validation | `member/ljz/external-transfer-pilot` | #28 | Merged |
+| BK: ablation matrix and five-seed S5/S6 comparison | `member/bk/ablation`, `member/bk/final-ablation` | #3, #9 | Merged |
+| JC: data provenance, evaluation protocol & `shard_scope` governance | `member/jc/data-manifest`, `member/jc/evaluation-protocol`, `member/jc/shard-scope-governance` | #5, #6, #10 | Merged |
 
 ## Verified integration
 
-- `bash scripts/run_tests.sh` passes **88 tests, 2 skipped, 54 subtests**;
-  the two skips are pretrained-model integration tests that require weights.
-- The routed system kernel is on `main`: legacy fusion + modern CLIP branch +
-  32x32 specialist + supervised domain router + temperature calibration +
-  explicit `abstain`. See `docs/SYSTEM_KERNEL.md`.
-- Modern branch is replicated over five seeds: core_test **0.9592 ± 0.0036
-  AUROC** and **0.5836 ± 0.0339 TPR@1% FPR**; the production artifact is seed 0
-  (**0.9632 / 0.6108**). See `docs/MODERN_BRANCH.md`.
-- Secondary Synthbuster+ check: modern ranking **0.8085 AUROC** vs 0.6820
-  legacy fusion; the router still sends **97.7%** to legacy and fixed-threshold
-  TPR is **1.31%**. Ranking improves; routing/calibration do not transfer. See
-  `docs/SYNTHBUSTER_SECONDARY.md`.
-- v5 deck, rehearsal script, script PDF, and speaker cue cards are on `main`.
-  The deck has 13 slides and native tables/charts; the finalizer reports 0
-  layout findings and 0 warnings.
-- Stage A and Stage B remain explicitly **PARTIAL/UNVERIFIED** where historical
-  GenImage cache identity and clean-checkout reproduction are unavailable.
+- `bash scripts/run_tests.sh` passes **167 tests, 2 skipped** under `tests/` (plus 4/4 in `research/ljz-transfer/test_fusion_validation.py` = **171 passed, 2 skipped**).
+- `presentation/out/` is untouched relative to `pre-v5-final` (`263588f`).
+- Final technical report [`paper/main_v2.pdf`](../paper/main_v2.pdf) compiles cleanly with Tectonic 0.17.0 (**0 warnings**, 6-page CVPR body + Page 7 references), paired with 4-page [`paper/supplementary_v2.pdf`](../paper/supplementary_v2.pdf).
+- Final-system perturbation robustness evaluated on JPEG-70, 0.5x downsampling, Gaussian blur, and Gaussian noise (`experiments/system/perturbation_system.json`).
+- All 5 team members' code, evaluation artifacts, and PR/branch records are integrated with preserved author history (`--no-ff` merges).
 
-## Remaining work
+## Explicit boundaries (still in effect)
 
-- Pre rehearsal: use `presentation/CV_Team17_Presentation_Script_and_QA_v5.md`
-  and `presentation/CV_Team17_Cue_Cards_v5.md`.
-- Target-domain routing and calibration are the next system gate (rank improvement
-  on Synthbuster+ is not captured by the current router/threshold).
-- Technical report/paper update: the current paper is still the October
-  benchmark-audit draft; the report must follow the system main line.
-- GitHub Actions workflow is deferred until a `workflow`-scoped token is
-  available; the local `scripts/run_tests.sh` runner is in place.
-- PR #10 (JC `shard_scope` governance) remains open and is optional for the pre.
-- Historical GenImage row identity, producer revisions, and full reproduction
-  remain **UNVERIFIED**. Do not relabel them as reproduced.
+- Historical GenImage row identity, producer revisions, and clean-checkout full reproduction remain **UNVERIFIED** (Stage A/B remain PARTIAL by design).
+- The domain router is a two-domain legacy-vs-modern fingerprint, not an open-set OOD detector.
+- Target adaptation, registered-domain selector, and CommunityForensics fusion are research prototypes / target-benchmark adaptations, not production policy changes.
+- Raw benchmark images are never redistributed.
 
 ## Canonical numeric sources
 
@@ -57,11 +41,7 @@ As of 2026-11-24 HKT. Canonical repository state: `main` (use `git log -1` for t
 - `docs/SYSTEM_KERNEL.md` — routed-system contract and held-out evidence.
 - `docs/MODERN_BRANCH.md` — modern branch, five-seed spread.
 - `docs/SYNTHBUSTER_SECONDARY.md` — secondary external check and limits.
-- `experiments/system/` — machine-readable reports.
-
-## Paper handoff
-
-Do not cite the retracted 0.967-0.986 LORSO range; do not call `model_score` a
-calibrated probability; do not describe in-distribution metrics as
-cross-generator evidence; do not claim universal routing or universal modern
-generator coverage.
+- `docs/TARGET_ADAPTATION.md` — target-domain Platt calibration and selector probe.
+- `docs/CLIP_DINO_LOCAL_AUDIT.md` — CLIP+DINOv2 local complementarity audit.
+- `research/ljz-transfer/generalization/REPORT.md` & `fusion_validation/REPORT.md` — CommunityForensics evaluations.
+- `experiments/system/` — machine-readable reports including `system_eval.json`, `perturbation_system.json`, `specialist_calibration.json`, and `technical_requirements.json`.
