@@ -1,5 +1,18 @@
 # External adaptation and generalization evidence
 
+YR follow-up: [frozen low-FPR fusion experiment](FUSION_EXPERIMENT.md) compares
+branches and logit fusion using separate selection/calibration data and fresh
+Windows inference. Its completed results are kept under `fusion_validation/`;
+[frozen protocol, never overwritten] `protocol.json`, [progress note](fusion_validation/PROGRESS.md)
+for the 2026-11-27 completion run. On the frozen sample (450 images, 184 real /
+266 AI, 0 inference errors) the selected 50:50 logit-fusion primary holds
+**1.09% real FPR at 33.08% AI TPR** (60.00% accuracy), which is **+9.77 pp TPR**
+over the PR #28 conservative profile (image-bootstrap 95% interval +5.64 to
++14.29) with no significant FPR change. The original router still scores higher
+all-input accuracy (63.78%) only by accepting 8.70% FPR, and absolute recall
+stays low. This is target-benchmark adaptation evidence, not a production policy
+change; the reports below remain the original PR #28 evidence.
+
 Owner: `lijz0128`. Base system: `263588f33227357c4a035dce72548333b7f08465`. PR #26 compatibility snapshot: `b6ffd1ed92c4beb48be46be8ad103ec680a1963d`.
 
 The larger frozen evaluation does **not** support replacing the default router with a modern-only profile. Low-FPR adaptation reduces false alarms but loses substantial AI recall. Branch rankings reverse across datasets. This PR contains research code and evidence; production sources, model bundles, and the presentation tag are unchanged. Merge and presentation use remain decisions for @Exile-Zhang-T.

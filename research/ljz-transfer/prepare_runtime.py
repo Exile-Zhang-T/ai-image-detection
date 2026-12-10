@@ -8,7 +8,9 @@ runtime=B/'.runtime';runtime.mkdir(exist_ok=True)
 archive=subprocess.check_output(['git','archive',BASE,'src','scripts','tests'],cwd=R)
 with tarfile.open(fileobj=io.BytesIO(archive)) as tar:tar.extractall(runtime,filter='data')
 for f in (B/'pr26_compat').rglob('*.py'):
- dest=runtime/f.relative_to(B/'pr26_compat');dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,dest)
+ dest=runtime/f.relative_to(B/'pr26_compat');dest.parent.mkdir(parents=True,exist_ok=True)
+ # Git's Windows checkout/archive conversion must not change the pinned source hash.
+ dest.write_bytes(f.read_bytes().replace(b'\r\n',b'\n'))
 expected=json.loads((B/'generalization/provenance.json').read_text())
 for name,digest in expected['model_sha256'].items():
  assert hashlib.sha256((R/name).read_bytes()).hexdigest()==digest,f'Model artifact mismatch: {name}'

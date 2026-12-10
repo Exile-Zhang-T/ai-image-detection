@@ -16,6 +16,8 @@ Every member should add a concrete record after each substantive merged pull req
 
 ## Pending branch work (not merged)
 
+2026-11-27 | ZONG, Yiran [YR] | `codex/fusion-validation` | Completion run of the LJZ frozen low-FPR fusion experiment (`research/ljz-transfer`): resumed frozen inference from 275 to 450 images (0 errors), regenerated `fusion_validation/REPORT.md` and `summary.json`, added `fusion_validation/PROGRESS.md` and refreshed `FUSION_EXPERIMENT.md` / `README.md` with the completed numbers; 4/4 protocol tests and the 2,988-decision evidence audit pass; `protocol.json` untouched | Not merged
+
 2026-11-24 | ZONG, Yiran [YR] | `member/yr/interactive-test-system` | Merged into `main` (`2ba6cb9`) by JT | Interactive frozen-model evaluation system: image/batch inference, corruption previews and runs, ROC/calibration/threshold diagnostics, failure analysis, reproducible exports, 16 passing new tests and user guide (`docs/yr-test-system.md`); the reference-score discrepancy is documented in `docs/yr-test-system-verification.md` | Integrated; team review pending
 
 ## Audit rules
