@@ -4,39 +4,40 @@
 
 - [x] Deck: `presentation/out/CV_AI_Image_Detection_Talk_v5.pptx`
       (13 slides; 73 KB) + PDF backup (13 pages, 2.3 MB).
-- [x] Printable script: `presentation/out/CV_Team17_Presentation_Script_and_QA_v5.pdf`
-      (12 pages; Markdown source 13 pages of sections).
+- [x] Printable script: `presentation/out/CV_Team17_Presentation_Script_and_QA_v5.pdf`.
 - [x] Cue cards: `presentation/CV_Team17_Cue_Cards_v5.md`.
-- [x] Run-of-show: `presentation/PRE_RUN_OF_SHOW.md` (9:40, checkpoints
-      3:40 / 5:35 / 7:35 / 9:40).
-- [x] Main tests: 88 passed, 2 skipped, 54 subtests.
-- [ ] Team rehearsal; time each speaker against the 9:40 budget.
-- [ ] Confirm no live demo; use PDF/figures only.
-- [ ] Confirm the 7–10× shard-ratio claim is not spoken; use “±0.07 vs ±0.01
-      seed” (deck text) or “3–8×” (report).
+- [x] Run-of-show: `presentation/PRE_RUN_OF_SHOW.md`.
+- [x] Guardrail verified: `presentation/out/` has zero diff vs `main`.
 
-## Report v2 (draft PR #27; 6 pages compiled)
+## Report v2 final (branch `docs/final-report`; 6-page body + Page 7 references)
 
-- [x] `paper/main_v2.pdf` compiles to 6 pages with Tectonic 0.17.0.
-- [x] No undefined references; no non-ASCII; tables/figures paired.
-- [x] Claim audit: in-domain/external/system/target numbers cross-checked
-      against `docs/FINAL_RESULTS.md` and JSON evidence.
-- [x] Shard ratio corrected: 7–10× → 3–8× seed variance.
-- [x] OpenFakeTiny bibliography entry no longer invents a subtitle.
-- [ ] Final title + contribution order.
-- [x] Exact OpenFakeTiny citation: Livernoche et al., arXiv:2509.09495 (2025) + Complex Data Lab dataset card.
-- [ ] Confirm author names/order and course code.
-- [ ] Confirm `paper/main.tex` (old audit draft) is not the submitted file;
-      it still contains the 7–10× claim.
-- [x] Supplementary created: `paper/supplementary_v2.pdf` (3 pages; target adaptation, selector, modern 5-seed, Synthbuster per-generator, audit table, hashes).
-- [ ] PDF metadata + final figure/table placement check.
-- [ ] Only submit after a last compile and page-count check.
-
-## Draft PRs after pre
-
-- [ ] Review/merge #26 (target adaptation + selector auto mode; 107 tests).
-  - Do not merge before pre.
-  - Before merge: add selector artifact hash/version; update
-    `docs/SYSTEM_KERNEL.md` with the target-profile/auto-mode route.
-- [ ] Review/merge #27 (report) after title/order decision and citation fix.
-- [ ] Do not let either PR change the pre deck/PDF.
+- [x] `paper/main_v2.pdf` compiles cleanly with Tectonic 0.17.0: **0 warnings**,
+      **6-page CVPR body + Page 7 references** (references excluded from the
+      6-page count per MAIE5421/ARIN5201 guidelines).
+- [x] Mandatory course rubric items included:
+      - Team member names and responsibilities (Table 4).
+      - Project timeline with milestones (Table 5).
+      - Methodology & technical approach (Sections 3--4, Figure 1).
+      - Experimental results & analysis incl. Precision/Recall/F1 (Table 2),
+        external failure map (Figure 2), target adaptation (Figure 3),
+        independent CommunityForensics + frozen logit fusion, final-system
+        perturbation robustness (Table 3), and CLIP--DINOv2 local
+        complementarity audit.
+      - Conclusion and 18 references (Section 7 + Page 7).
+- [x] All figures and tables cited in text (`Figure 1`, `Figure 2`, `Figure 3`,
+      `Table 1`--`Table 5`); Figure 3 labels de-overlapped; zero overfull boxes.
+- [x] Claim audit verified against `docs/FINAL_RESULTS.md`,
+      `experiments/system/system_eval.json`,
+      `experiments/system/perturbation_system.json`,
+      `experiments/system/specialist_calibration.json`,
+      `experiments/system/technical_requirements.json`, PR #28,
+      `codex/fusion-validation`, and `research/moe-gate-v1`.
+- [x] Supplementary updated and compiled: `paper/supplementary_v2.pdf` (4 pages;
+      target adaptation, selector, modern 5-seed, Synthbuster per-generator,
+      full perturbation table, CommunityForensics & fusion tables, CLIP--DINOv2
+      audit tables, specialist calibration, audit confounds, SHA-256 hashes).
+- [x] Confirm `paper/main.tex` (old October audit draft) is NOT the submitted
+      file; submit `paper/main_v2.pdf` (and `paper/supplementary_v2.pdf` if
+      optional supplement upload is enabled).
+- [ ] Final team review of title, author order (currently alphabetical, matching
+      proposal), and merge/push to `main` before Canvas upload on 2026-12-12.

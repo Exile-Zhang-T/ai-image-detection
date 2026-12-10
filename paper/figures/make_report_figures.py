@@ -89,19 +89,19 @@ def figure_adaptation() -> None:
     fig, ax = plt.subplots(figsize=(6.6, 4.2))
     seen = [(0.0, 0.150), (4.0, 0.454), (5.0, 0.508)]
     held = [(0.0, 0.130), (4.0, 0.411), (5.0, 0.470)]
-    for points, label, color, marker in (
-        (seen, "seen generators", BLUE, "o"),
-        (held, "held-out generators", GREEN, "s"),
+    for points, label, color, marker, offsets in (
+        (seen, "seen generators", BLUE, "o", [(4, 8), (-26, 7), (6, 4)]),
+        (held, "held-out generators", GREEN, "s", [(6, -10), (6, -10), (6, -10)]),
     ):
         xs = [p[0] for p in points]
         ys = [100 * p[1] for p in points]
         ax.plot(xs, ys, color=color, marker=marker, linewidth=1.6, markersize=5, label=label, zorder=3)
-        for x, y, target in zip(xs, ys, (1, 5, 10)):
+        for x, y, target, offset in zip(xs, ys, (1, 5, 10), offsets):
             ax.annotate(
                 f"target {target}%",
                 (x, y),
                 textcoords="offset points",
-                xytext=(6, 6),
+                xytext=offset,
                 fontsize=7,
                 color=color,
             )
