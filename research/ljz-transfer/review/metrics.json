@@ -1,0 +1,702 @@
+{
+  "Mirage": {
+    "methods": {
+      "original_raw": {
+        "n": 80,
+        "correct": 23,
+        "coverage": 0.6625,
+        "accuracy_all": 0.2875,
+        "accuracy_decided": 0.4339622641509434,
+        "selective_risk": 0.5660377358490566,
+        "tpr": 0.325,
+        "fpr": 0.1,
+        "tp": 13,
+        "fp": 4,
+        "n_real": 40,
+        "n_fake": 40,
+        "fpr_wilson95": [
+          0.03957952868260638,
+          0.23051775227522298
+        ],
+        "tpr_wilson95": [
+          0.200845022317827,
+          0.47982253810122333
+        ],
+        "accuracy_wilson95": [
+          0.19986924292269914,
+          0.3946034621298997
+        ]
+      },
+      "resize_router": {
+        "n": 80,
+        "correct": 42,
+        "coverage": 0.9875,
+        "accuracy_all": 0.525,
+        "accuracy_decided": 0.5316455696202531,
+        "selective_risk": 0.4683544303797469,
+        "tpr": 0.325,
+        "fpr": 0.275,
+        "tp": 13,
+        "fp": 11,
+        "n_real": 40,
+        "n_fake": 40,
+        "fpr_wilson95": [
+          0.16108016247667337,
+          0.42834955806210573
+        ],
+        "tpr_wilson95": [
+          0.200845022317827,
+          0.47982253810122333
+        ],
+        "accuracy_wilson95": [
+          0.41695642649729936,
+          0.6307526670259243
+        ]
+      },
+      "resize_fixed_legacy_default": {
+        "n": 80,
+        "correct": 41,
+        "coverage": 1.0,
+        "accuracy_all": 0.5125,
+        "accuracy_decided": 0.5125,
+        "selective_risk": 0.48750000000000004,
+        "tpr": 0.325,
+        "fpr": 0.3,
+        "tp": 13,
+        "fp": 12,
+        "n_real": 40,
+        "n_fake": 40,
+        "fpr_wilson95": [
+          0.18074845229746528,
+          0.45430018818144935
+        ],
+        "tpr_wilson95": [
+          0.200845022317827,
+          0.47982253810122333
+        ],
+        "accuracy_wilson95": [
+          0.40493334216542254,
+          0.6189212045961893
+        ]
+      },
+      "resize_fixed_modern_default": {
+        "n": 80,
+        "correct": 43,
+        "coverage": 1.0,
+        "accuracy_all": 0.5375,
+        "accuracy_decided": 0.5375,
+        "selective_risk": 0.4625,
+        "tpr": 0.075,
+        "fpr": 0.0,
+        "tp": 3,
+        "fp": 0,
+        "n_real": 40,
+        "n_fake": 40,
+        "fpr_wilson95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "tpr_wilson95": [
+          0.025836025774588198,
+          0.19864233524310543
+        ],
+        "accuracy_wilson95": [
+          0.42904357591268794,
+          0.6425200643721475
+        ]
+      },
+      "resize_modern_balanced_dev": {
+        "n": 80,
+        "correct": 64,
+        "coverage": 1.0,
+        "accuracy_all": 0.8,
+        "accuracy_decided": 0.8,
+        "selective_risk": 0.19999999999999996,
+        "tpr": 0.8,
+        "fpr": 0.2,
+        "tp": 32,
+        "fp": 8,
+        "n_real": 40,
+        "n_fake": 40,
+        "fpr_wilson95": [
+          0.10499989725437704,
+          0.347573063463995
+        ],
+        "tpr_wilson95": [
+          0.652426936536005,
+          0.895000102745623
+        ],
+        "accuracy_wilson95": [
+          0.6995375627182917,
+          0.8729715595603921
+        ]
+      }
+    },
+    "profiles": {
+      "0.01": {
+        "profile": {
+          "schema_version": 2,
+          "domain": "mirage-pilot",
+          "branch": "modern_clip",
+          "calibration": "platt",
+          "platt_slope": 0.7883676953566167,
+          "platt_intercept": 3.4497059269744064,
+          "threshold_raw": 0.12233080271225744,
+          "threshold_calibrated": 0.8694602857587761,
+          "target_fpr": 0.01,
+          "adaptation_auroc": 0.8325,
+          "n_real": 40,
+          "n_fake": 40,
+          "candidate_aurocs": {
+            "legacy_fusion": 0.43749999999999994,
+            "modern_clip": 0.8325
+          }
+        },
+        "metrics": {
+          "n": 80,
+          "correct": 55,
+          "coverage": 1.0,
+          "accuracy_all": 0.6875,
+          "accuracy_decided": 0.6875,
+          "selective_risk": 0.3125,
+          "tpr": 0.375,
+          "fpr": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "n_real": 40,
+          "n_fake": 40,
+          "fpr_wilson95": [
+            0.0,
+            0.08762160119728664
+          ],
+          "tpr_wilson95": [
+            0.24222979167233266,
+            0.5296756086269889
+          ],
+          "accuracy_wilson95": [
+            0.5793222425531256,
+            0.7784959588710517
+          ]
+        },
+        "calibration": {
+          "n": 80,
+          "auroc": 0.8731249999999999,
+          "tpr_at_adapted_threshold": 0.375,
+          "fpr_at_adapted_threshold": 0.0,
+          "tpr_at_1pct_fpr_oracle": 0.375,
+          "ece_calibrated": 0.1024433929517056,
+          "confusion": {
+            "tp": 15,
+            "fp": 0,
+            "tn": 40,
+            "fn": 25
+          }
+        }
+      },
+      "0.05": {
+        "profile": {
+          "schema_version": 2,
+          "domain": "mirage-pilot",
+          "branch": "modern_clip",
+          "calibration": "platt",
+          "platt_slope": 0.7883676953566167,
+          "platt_intercept": 3.4497059269744064,
+          "threshold_raw": 0.03518360172852839,
+          "threshold_calibrated": 0.6982837393313013,
+          "target_fpr": 0.05,
+          "adaptation_auroc": 0.8325,
+          "n_real": 40,
+          "n_fake": 40,
+          "candidate_aurocs": {
+            "legacy_fusion": 0.43749999999999994,
+            "modern_clip": 0.8325
+          }
+        },
+        "metrics": {
+          "n": 80,
+          "correct": 60,
+          "coverage": 1.0,
+          "accuracy_all": 0.75,
+          "accuracy_decided": 0.75,
+          "selective_risk": 0.25,
+          "tpr": 0.65,
+          "fpr": 0.15,
+          "tp": 26,
+          "fp": 6,
+          "n_real": 40,
+          "n_fake": 40,
+          "fpr_wilson95": [
+            0.07061187717320358,
+            0.2907232436648971
+          ],
+          "tpr_wilson95": [
+            0.49505880837257693,
+            0.7786547112682372
+          ],
+          "accuracy_wilson95": [
+            0.6451532538076602,
+            0.8319376814245761
+          ]
+        },
+        "calibration": {
+          "n": 80,
+          "auroc": 0.8731249999999999,
+          "tpr_at_adapted_threshold": 0.65,
+          "fpr_at_adapted_threshold": 0.15,
+          "tpr_at_1pct_fpr_oracle": 0.375,
+          "ece_calibrated": 0.1024433929517056,
+          "confusion": {
+            "tp": 26,
+            "fp": 6,
+            "tn": 34,
+            "fn": 14
+          }
+        }
+      },
+      "0.1": {
+        "profile": {
+          "schema_version": 2,
+          "domain": "mirage-pilot",
+          "branch": "modern_clip",
+          "calibration": "platt",
+          "platt_slope": 0.7883676953566167,
+          "platt_intercept": 3.4497059269744064,
+          "threshold_raw": 0.027831171097138164,
+          "threshold_calibrated": 0.6566366444678701,
+          "target_fpr": 0.1,
+          "adaptation_auroc": 0.8325,
+          "n_real": 40,
+          "n_fake": 40,
+          "candidate_aurocs": {
+            "legacy_fusion": 0.43749999999999994,
+            "modern_clip": 0.8325
+          }
+        },
+        "metrics": {
+          "n": 80,
+          "correct": 62,
+          "coverage": 1.0,
+          "accuracy_all": 0.775,
+          "accuracy_decided": 0.775,
+          "selective_risk": 0.22499999999999998,
+          "tpr": 0.7,
+          "fpr": 0.15,
+          "tp": 28,
+          "fp": 6,
+          "n_real": 40,
+          "n_fake": 40,
+          "fpr_wilson95": [
+            0.07061187717320358,
+            0.2907232436648971
+          ],
+          "tpr_wilson95": [
+            0.5456998118185507,
+            0.8192515477025347
+          ],
+          "accuracy_wilson95": [
+            0.6721321021639265,
+            0.8526679265915337
+          ]
+        },
+        "calibration": {
+          "n": 80,
+          "auroc": 0.8731249999999999,
+          "tpr_at_adapted_threshold": 0.7,
+          "fpr_at_adapted_threshold": 0.15,
+          "tpr_at_1pct_fpr_oracle": 0.375,
+          "ece_calibrated": 0.1024433929517056,
+          "confusion": {
+            "tp": 28,
+            "fp": 6,
+            "tn": 34,
+            "fn": 12
+          }
+        }
+      }
+    },
+    "paired_baselines": {
+      "original_raw": {
+        "accuracy_delta": 0.5125,
+        "ci95": [
+          0.4,
+          0.625
+        ],
+        "seed": 20261126,
+        "replicates": 5000
+      },
+      "resize_router": {
+        "accuracy_delta": 0.275,
+        "ci95": [
+          0.15,
+          0.4
+        ],
+        "seed": 42,
+        "replicates": 5000
+      }
+    },
+    "oracle_test_only": {
+      "0.01": {
+        "max_empirical_tpr_at_or_below_fpr": 0.375,
+        "interpolated_tpr": 0.375
+      },
+      "0.05": {
+        "max_empirical_tpr_at_or_below_fpr": 0.525,
+        "interpolated_tpr": 0.525
+      },
+      "0.1": {
+        "max_empirical_tpr_at_or_below_fpr": 0.575,
+        "interpolated_tpr": 0.575
+      }
+    }
+  },
+  "Transfer": {
+    "methods": {
+      "original_raw": {
+        "n": 200,
+        "correct": 115,
+        "coverage": 0.965,
+        "accuracy_all": 0.575,
+        "accuracy_decided": 0.5958549222797928,
+        "selective_risk": 0.40414507772020725,
+        "tpr": 0.6,
+        "fpr": 0.44,
+        "tp": 60,
+        "fp": 44,
+        "n_real": 100,
+        "n_fake": 100,
+        "fpr_wilson95": [
+          0.34672026630160796,
+          0.5377189534832302
+        ],
+        "tpr_wilson95": [
+          0.5020025867910618,
+          0.6905987135675411
+        ],
+        "accuracy_wilson95": [
+          0.5057093264785485,
+          0.6414638745648614
+        ]
+      },
+      "resize_router": {
+        "n": 200,
+        "correct": 115,
+        "coverage": 0.965,
+        "accuracy_all": 0.575,
+        "accuracy_decided": 0.5958549222797928,
+        "selective_risk": 0.40414507772020725,
+        "tpr": 0.6,
+        "fpr": 0.44,
+        "tp": 60,
+        "fp": 44,
+        "n_real": 100,
+        "n_fake": 100,
+        "fpr_wilson95": [
+          0.34672026630160796,
+          0.5377189534832302
+        ],
+        "tpr_wilson95": [
+          0.5020025867910618,
+          0.6905987135675411
+        ],
+        "accuracy_wilson95": [
+          0.5057093264785485,
+          0.6414638745648614
+        ]
+      },
+      "resize_fixed_legacy_default": {
+        "n": 200,
+        "correct": 117,
+        "coverage": 1.0,
+        "accuracy_all": 0.585,
+        "accuracy_decided": 0.585,
+        "selective_risk": 0.41500000000000004,
+        "tpr": 0.62,
+        "fpr": 0.45,
+        "tp": 62,
+        "fp": 45,
+        "n_real": 100,
+        "n_fake": 100,
+        "fpr_wilson95": [
+          0.3561453797951198,
+          0.5475539700255787
+        ],
+        "tpr_wilson95": [
+          0.5220975529551107,
+          0.7090240074752127
+        ],
+        "accuracy_wilson95": [
+          0.5157391490134403,
+          0.6510571455024242
+        ]
+      },
+      "resize_fixed_modern_default": {
+        "n": 200,
+        "correct": 113,
+        "coverage": 1.0,
+        "accuracy_all": 0.565,
+        "accuracy_decided": 0.565,
+        "selective_risk": 0.43500000000000005,
+        "tpr": 0.14,
+        "fpr": 0.01,
+        "tp": 14,
+        "fp": 1,
+        "n_real": 100,
+        "n_fake": 100,
+        "fpr_wilson95": [
+          0.0017674320641406505,
+          0.054486196178705315
+        ],
+        "tpr_wilson95": [
+          0.08526343659939134,
+          0.22137188210963837
+        ],
+        "accuracy_wilson95": [
+          0.49570736259794607,
+          0.6318427449730093
+        ]
+      },
+      "resize_modern_balanced_dev": {
+        "n": 200,
+        "correct": 157,
+        "coverage": 1.0,
+        "accuracy_all": 0.785,
+        "accuracy_decided": 0.785,
+        "selective_risk": 0.21499999999999997,
+        "tpr": 0.92,
+        "fpr": 0.35,
+        "tp": 92,
+        "fp": 35,
+        "n_real": 100,
+        "n_fake": 100,
+        "fpr_wilson95": [
+          0.26364248243097527,
+          0.44745556703112027
+        ],
+        "tpr_wilson95": [
+          0.8500189229905127,
+          0.9589065385156194
+        ],
+        "accuracy_wilson95": [
+          0.7229769265100339,
+          0.8362812374549242
+        ]
+      }
+    },
+    "profiles": {
+      "0.01": {
+        "profile": {
+          "schema_version": 2,
+          "domain": "mirage-pilot",
+          "branch": "modern_clip",
+          "calibration": "platt",
+          "platt_slope": 0.7883676953566167,
+          "platt_intercept": 3.4497059269744064,
+          "threshold_raw": 0.12233080271225744,
+          "threshold_calibrated": 0.8694602857587761,
+          "target_fpr": 0.01,
+          "adaptation_auroc": 0.8325,
+          "n_real": 40,
+          "n_fake": 40,
+          "candidate_aurocs": {
+            "legacy_fusion": 0.43749999999999994,
+            "modern_clip": 0.8325
+          }
+        },
+        "metrics": {
+          "n": 200,
+          "correct": 148,
+          "coverage": 1.0,
+          "accuracy_all": 0.74,
+          "accuracy_decided": 0.74,
+          "selective_risk": 0.26,
+          "tpr": 0.59,
+          "fpr": 0.11,
+          "tp": 59,
+          "fp": 11,
+          "n_real": 100,
+          "n_fake": 100,
+          "fpr_wilson95": [
+            0.06254196357064568,
+            0.18631296503080313
+          ],
+          "tpr_wilson95": [
+            0.4920143005341078,
+            0.6813268697886348
+          ],
+          "accuracy_wilson95": [
+            0.6750925439746589,
+            0.7958616993642531
+          ]
+        },
+        "calibration": {
+          "n": 200,
+          "auroc": 0.8712,
+          "tpr_at_adapted_threshold": 0.59,
+          "fpr_at_adapted_threshold": 0.11,
+          "tpr_at_1pct_fpr_oracle": 0.17,
+          "ece_calibrated": 0.1235622107186414,
+          "confusion": {
+            "tp": 59,
+            "fp": 11,
+            "tn": 89,
+            "fn": 41
+          }
+        }
+      },
+      "0.05": {
+        "profile": {
+          "schema_version": 2,
+          "domain": "mirage-pilot",
+          "branch": "modern_clip",
+          "calibration": "platt",
+          "platt_slope": 0.7883676953566167,
+          "platt_intercept": 3.4497059269744064,
+          "threshold_raw": 0.03518360172852839,
+          "threshold_calibrated": 0.6982837393313013,
+          "target_fpr": 0.05,
+          "adaptation_auroc": 0.8325,
+          "n_real": 40,
+          "n_fake": 40,
+          "candidate_aurocs": {
+            "legacy_fusion": 0.43749999999999994,
+            "modern_clip": 0.8325
+          }
+        },
+        "metrics": {
+          "n": 200,
+          "correct": 157,
+          "coverage": 1.0,
+          "accuracy_all": 0.785,
+          "accuracy_decided": 0.785,
+          "selective_risk": 0.21499999999999997,
+          "tpr": 0.78,
+          "fpr": 0.21,
+          "tp": 78,
+          "fp": 21,
+          "n_real": 100,
+          "n_fake": 100,
+          "fpr_wilson95": [
+            0.141656540619153,
+            0.29979968834089865
+          ],
+          "tpr_wilson95": [
+            0.6892964648501421,
+            0.8499871761539459
+          ],
+          "accuracy_wilson95": [
+            0.7229769265100339,
+            0.8362812374549242
+          ]
+        },
+        "calibration": {
+          "n": 200,
+          "auroc": 0.8712,
+          "tpr_at_adapted_threshold": 0.78,
+          "fpr_at_adapted_threshold": 0.21,
+          "tpr_at_1pct_fpr_oracle": 0.17,
+          "ece_calibrated": 0.1235622107186414,
+          "confusion": {
+            "tp": 78,
+            "fp": 21,
+            "tn": 79,
+            "fn": 22
+          }
+        }
+      },
+      "0.1": {
+        "profile": {
+          "schema_version": 2,
+          "domain": "mirage-pilot",
+          "branch": "modern_clip",
+          "calibration": "platt",
+          "platt_slope": 0.7883676953566167,
+          "platt_intercept": 3.4497059269744064,
+          "threshold_raw": 0.027831171097138164,
+          "threshold_calibrated": 0.6566366444678701,
+          "target_fpr": 0.1,
+          "adaptation_auroc": 0.8325,
+          "n_real": 40,
+          "n_fake": 40,
+          "candidate_aurocs": {
+            "legacy_fusion": 0.43749999999999994,
+            "modern_clip": 0.8325
+          }
+        },
+        "metrics": {
+          "n": 200,
+          "correct": 158,
+          "coverage": 1.0,
+          "accuracy_all": 0.79,
+          "accuracy_decided": 0.79,
+          "selective_risk": 0.20999999999999996,
+          "tpr": 0.82,
+          "fpr": 0.24,
+          "tp": 82,
+          "fp": 24,
+          "n_real": 100,
+          "n_fake": 100,
+          "fpr_wilson95": [
+            0.16691325556948772,
+            0.33232336349814473
+          ],
+          "tpr_wilson95": [
+            0.7333264161369926,
+            0.8829977450105364
+          ],
+          "accuracy_wilson95": [
+            0.7283538314009754,
+            0.8407158793002101
+          ]
+        },
+        "calibration": {
+          "n": 200,
+          "auroc": 0.8712,
+          "tpr_at_adapted_threshold": 0.82,
+          "fpr_at_adapted_threshold": 0.24,
+          "tpr_at_1pct_fpr_oracle": 0.17,
+          "ece_calibrated": 0.1235622107186414,
+          "confusion": {
+            "tp": 82,
+            "fp": 24,
+            "tn": 76,
+            "fn": 18
+          }
+        }
+      }
+    },
+    "paired_baselines": {
+      "original_raw": {
+        "accuracy_delta": 0.21,
+        "ci95": [
+          0.125,
+          0.295
+        ],
+        "seed": 20261126,
+        "replicates": 5000
+      },
+      "resize_router": {
+        "accuracy_delta": 0.21,
+        "ci95": [
+          0.125,
+          0.29
+        ],
+        "seed": 42,
+        "replicates": 5000
+      }
+    },
+    "oracle_test_only": {
+      "0.01": {
+        "max_empirical_tpr_at_or_below_fpr": 0.17,
+        "interpolated_tpr": 0.17
+      },
+      "0.05": {
+        "max_empirical_tpr_at_or_below_fpr": 0.51,
+        "interpolated_tpr": 0.51
+      },
+      "0.1": {
+        "max_empirical_tpr_at_or_below_fpr": 0.56,
+        "interpolated_tpr": 0.56
+      }
+    }
+  }
+}

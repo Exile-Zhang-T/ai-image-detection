@@ -1,0 +1,51 @@
+{
+  "abstain_reason": null,
+  "branch_scores": {
+    "legacy_clip": 0.992536105535406,
+    "legacy_fusion": 0.981246914978092,
+    "modern_clip": 0.4374120608733438
+  },
+  "branch_versions": {
+    "legacy": "wildfake-clipdino-mean-latefusion-v1",
+    "modern": "openfake-modern-clip-v1",
+    "router": "domain-router-legacy-vs-modern-v1",
+    "specialist": "cifake32-clipdino-specialist-v1"
+  },
+  "calibrated_probability": 0.8779406950255404,
+  "calibrated_threshold": 0.8274579390661365,
+  "calibration": "platt",
+  "decision": "ai",
+  "domain": "second-dataset-local",
+  "domain_logit": null,
+  "domain_probability_modern": null,
+  "input": {
+    "format": "PNG",
+    "height": 555,
+    "max_side": 555,
+    "width": 555
+  },
+  "model_score": 0.4374120608733438,
+  "route": "target_profile",
+  "route_reason": "declared_target_profile",
+  "schema_version": 1,
+  "system_version": "routed-detector-v1",
+  "target_profile": {
+    "adaptation_auroc": 0.857175,
+    "branch": "modern_clip",
+    "calibration": "platt",
+    "candidate_aurocs": {
+      "legacy_fusion": 0.6628499999999999,
+      "modern_clip": 0.857175
+    },
+    "domain": "second-dataset-local",
+    "n_fake": 200,
+    "n_real": 200,
+    "platt_intercept": 2.132288025777329,
+    "platt_slope": 0.6326335647198146,
+    "schema_version": 2,
+    "target_fpr": 0.05,
+    "threshold_calibrated": 0.8274579390661365,
+    "threshold_raw": 0.2906119996108207
+  },
+  "threshold": 0.2906119996108207
+}

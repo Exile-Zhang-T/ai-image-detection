@@ -1,0 +1,24 @@
+{
+  "base": "263588f33227357c4a035dce72548333b7f08465",
+  "pr26_snapshot": "b6ffd1ed92c4beb48be46be8ad103ec680a1963d",
+  "note": "Packaged runner hashes differ from original local runner hashes because paths and report wording were relocated. Original inference provenance is preserved in generalization/provenance.json.",
+  "python_sha256": {
+    "local_second_eval.py": "9ebb2af7339a4155053777da6394d9e2d345d37159c87625aab209cb45049299",
+    "local_optimize.py": "5197c774e59fbf67ee382fb84264c02e6ba280659143f2367cf2a933294b1b9e",
+    "verify_evidence.py": "75412f4c52b5a4b1df55d31e130c0a81486bc0a14e4743ca10b0d10df6abec62",
+    "run_generalization.py": "7f81a5f60e551ddaf6bb0222fe234f1b1194f43af5aec1af8df3cad71db2cb8b",
+    "input_policy.py": "91de41a7cc41fd5b5dcabef3e220ec4d7e927b2a65ab2c2dadb0c56a483002bc",
+    "local_external_eval.py": "ba487553e5ff40b6e271a813c77d40c4db419a66dd8353e34aabe0eb4e627e5e",
+    "prepare_runtime.py": "8db1d13531f2603870b01273cb8897fdf872c2564bbf9472ca9069df853e7b07",
+    "run_profile_validation.py": "c7d443163589bfbe1b87ae0fe73a129f0f2fdb6ab33148ecd25a99dc9bc9f052",
+    "analyze_generalization.py": "ae3f6fbf06d744faf02442d445823e4f9da899819255a1a3f5cea7e9e4370cb2",
+    "review/pr26_adaptation.py": "a5ece51c467efc869e5a97ea92e501e98a61d951b158dc227afe983472a512db",
+    "review/test_input_policy.py": "8270bc8fb5ae177ea494fb162163b7d578ed6e773504cc7fa952a5b9a42c1b0f",
+    "review/analyze.py": "5d789b0740ab89b1fe4d26e4983b49532ecbf1f77bb99bfa3cc29c85a958ffe8",
+    "pr26_compat/tests/test_target_adaptation.py": "68c7572dc7afad40a6667d4639fbeb730d69204ace1d71df561feb345a005a00",
+    "pr26_compat/tests/test_system_detector.py": "aff667648b3b313469030e9b9eeca664cce69863b9c02cfec9a830178a96bae5",
+    "pr26_compat/scripts/predict_system.py": "658eb77785f63294add42e66ad4279e723980187fe0d28967f8fdebbc8daa8e8",
+    "pr26_compat/src/aidetect/system.py": "c8ef5c9f3a1823994cefcfc86f56f55830a2d177d25a91a744936392676328ce",
+    "pr26_compat/src/aidetect/adaptation.py": "a5ece51c467efc869e5a97ea92e501e98a61d951b158dc227afe983472a512db"
+  }
+}
