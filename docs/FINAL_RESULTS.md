@@ -209,6 +209,26 @@ The public SD1.4 residual pilot is a negative result:
 LOGO macro is 0.592 for residual alone. Adding it to CLIP+DINO reduces LOGO macro
 from 0.947 to 0.942. It is not part of the final model.
 
+## CLIP + DINOv2 local complementarity audit (2026-12-03)
+
+The dual-encoder system was retained and re-evaluated under identical frozen
+features and row sets. On WildFake, five-seed macro TPR at 1% FPR rises from
+`0.5573 +/- 0.0283` for CLIP to `0.7411 +/- 0.0242` for a joint CLIP + DINO
+mean-token probe. The paired AUROC delta is `+0.0158`, 95% family interval
+`[+0.0094, +0.0242]`.
+
+The gain is not universal. DINOv2's 29-dimensional patch statistics reach only
+`0.1344 +/- 0.0199` macro TPR when used alone. Fixed 50:50 fusion is below CLIP
+on OpenFake Reddit (`0.3049` vs `0.4284`), Synthbuster+ (`0.0658` vs `0.2492`),
+and StyleGAN3 (`0.0042` vs `0.0228`). The score-only gate recovers four of six
+TPR comparisons but has severe regressions on Synthbuster+ and StyleGAN3.
+
+Decision: `RETAIN_DUAL_ENCODER_CONDITIONALLY`,
+`USE_CLIP_FALLBACK_FOR_UNKNOWN_DOMAIN`. This preserves the CLIP + DINOv2
+research contribution while keeping the measured failure boundary explicit.
+See `docs/CLIP_DINO_LOCAL_AUDIT.md` and
+`experiments/moe/clip_dino_external_audit.json`.
+
 ## Paper-safe claims
 
 Safe:
@@ -230,6 +250,9 @@ Safe:
   0.9084 ± 0.0068).
 - A supervised legacy-vs-modern router separates the two evaluated domains at
   AUROC 0.9985 and enables explicit abstention (2.31% on the mixed test set).
+- CLIP + DINOv2 provides stable same-domain complementarity on WildFake, while
+  the local patch statistics and fixed fusion do not transfer universally to
+  the six external tests.
 - On a secondary Synthbuster+ check, the modern branch improves ranking from
   0.682 to 0.809 and fixes FLUX/Imagen 3/SD3 families, but the router still
   sends 97.7% to legacy and the modern fixed-threshold TPR is 1.31%; routing

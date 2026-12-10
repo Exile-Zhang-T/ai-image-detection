@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "Temperature calibration for the CIFAKE 32x32 specialist fusion score on the held-out calibration split.",
+  "protocol": {
+    "train_path": "/Users/zhangjintong/HKUST/ai-image-detection/data/external/CIFAKE/train-00000-of-00001.parquet",
+    "split": "70% train / 15% dev / 15% calibration; seed 20261124; test never used",
+    "calibration_rows": 3000,
+    "max_cal": 3000,
+    "branch": "fusion of CLIP and DINO specialist probes",
+    "raw_threshold": 0.7445044072066396
+  },
+  "before": {
+    "nll": 0.09986324045509606,
+    "ece": 0.04267821841075089,
+    "accuracy": 0.944,
+    "tpr": 0.8954727030625832,
+    "fpr": 0.007343124165554072
+  },
+  "temperature": 0.5157286573349299,
+  "after": {
+    "nll": 0.07889219200379737,
+    "ece": 0.009639322212464706,
+    "threshold_calibrated": 0.8883296146210518,
+    "accuracy": 0.944,
+    "tpr": 0.8954727030625832,
+    "fpr": 0.007343124165554072
+  },
+  "claim_boundary": [
+    "This calibrates only the 32x32 specialist; legacy/modern calibration is unchanged.",
+    "The test split was not used for temperature fitting.",
+    "CIFAKE is a 32x32 domain; this does not imply low-resolution generalization."
+  ]
+}

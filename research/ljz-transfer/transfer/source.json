@@ -1,0 +1,5 @@
+{
+  "dataset": "julienlucas/midjourney-dalle-sd-dataset",
+  "revision": "800a266c68f9bbc41e5b69a34b68c6524c931aa5",
+  "parquet": "data/test-00000-of-00001.parquet"
+}

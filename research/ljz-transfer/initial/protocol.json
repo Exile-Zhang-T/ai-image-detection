@@ -1,0 +1,409 @@
+{
+  "dataset": "Yunncheng/Mirage-Test",
+  "revision": "820a191bb0844ae74a1bd9eb57b28268257a4053",
+  "seed": 20261124,
+  "commit": "263588f33227357c4a035dce72548333b7f08465",
+  "selection": "10 per class per domain; fixed before inference",
+  "samples": [
+    {
+      "path": "Animal/0_real/f006c2aec284ae98cd69eeea00c8f405b3a73aeb495ce8cb983796e2340cf50d.jpg",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/30ae6adfe55da1c748d2def148da24d1d6ca5c3544260a4bad31fe9252bee320.jpg",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/b4ed4fdf9756279c05ec7b066741b106a518d9a4e2169d6a1a6c72daf9551f5b.jpg",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/0096c8aead2c295568e0a371da608090df3202ccd5598df139a9a429e8bded91.jpg",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/095597826c18d69e6817aec5b1d7f85f77745ada93110c2e80fba0e374e3e0ea.jpg",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/b3957197ba4f296d3dcc7aeb8659c0caf6a2a26a241cb0df8bc84e3137909495.png",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/e4e736668badd575c98383c0079d8ac88c792d6e299080192501a849b10d081b.png",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/bc2527b304b746e8345c878119abb8f69e111440126cc9bb369b19cad7ae7fc7.jpg",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/274ce515f52c280594ae93e21e92c30daec7b6d34f81d16e89f2d53caee7df52.jpg",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/0_real/95fea3d56e595134cf6a3f1f16fe25115b5e043a8ff88a7b25fad4c0cfe4dc0e.jpg",
+      "label": 0,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/realistic_photography_v1/img_7592.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/sd3.5/img_1060.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/Flux_xhs_v2/img_1525.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/ultrarealisticFinetune_v4/img_8403.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/realistic_photography_v1/img_7248.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/realistic_photography_v1/img_6994.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/ultrarealisticFinetune_v4/img_8643.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/ultrarealisticFinetune_v4/img_9705.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/sd3.5/img_3820.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Animal/1_fake/amateurphoto-v6-forcu/img_2056.jpg",
+      "label": 1,
+      "domain": "Animal"
+    },
+    {
+      "path": "Human/0_real/0cf2d3bc2799aea589dcd0f92473328323373e357f3432ce2d871a9d9a977582.jpg",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/9c14b34efb3fdc6bf0331eca34f30f51980473e7ff77139caa0cfeb5ebef2a28.jpg",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/0026950767a56404516704664e4efc5e2d89fbabeac079d1c699f672b2552609.jpg",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/658c5ded3e307db469078b15eba06a10cbe0353275a073747b59fda12e5117d5.jpg",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/6241d728feba66ded90a17a42729032c42718b7caee2341cea42672a9d57e592.jpg",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/0976dfe90e58091ac2050a01f4ce687b97d44d7a140cd8a9c07f566cf1e0e21f.jpg",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/18d09a18d7052a6189f42942a946a2a76df7879da4a7e78218d5275b922189fd.jpg",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/6edbad877bf4735e5a16ccf73c52979e03fe15d89ea2ae6770808df8f773ed31.png",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/502a70e47e9af2d6a27407afa9388562c53096161f201b2148cbd74418fce0a9.png",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/0_real/33794530a00c0a048f1213a87ed387ce93e4291b174d94c36c780f087352811c.jpg",
+      "label": 0,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/Digicam/img_4452.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/ultrarealisticFinetune_v4/img_9508.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/sd3.5/img_4918.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/amateurphoto-v6-forcu/img_3755.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/sd3.5/img_8455.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/amateurphoto-v6-forcu/img_2097.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/Digicam/img_5148.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/Digicam/img_5193.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/sd3.5/img_3928.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Human/1_fake/amateurphoto-v6-forcu/img_2150.jpg",
+      "label": 1,
+      "domain": "Human"
+    },
+    {
+      "path": "Object/0_real/d1ef452d7c8be9d2da0fde824cb1db3bc90e488b8ef73c0b1394cb3cd586b964.jpg",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/316380369bc33b65a3618409be05a8fab7cc4980cb9b8313f45b360b28c60faf.jpg",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/7fff420069bc32ccde591610f7b3228547d913fe99a0c4ce42eb90c14135c6e7.jpg",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/a5c85ec768d2256c7136bf4e97c7b684af182cb1519fec4b6eb133473fe07a4f.jpg",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/5abb216c51f9a7f6f02ab1dd266971e285ddc32f2d709162401d0370f9dfb527.png",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/4250f0f92f95c6629164ffabe3c81ad02f55b0b80e37bb706894860bcc9ea1ce.png",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/4a4d37bd5f689e10ee2c3907fd96d97af568f72e04a9512931dacfa63bee63f4.jpg",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/baf1b254058103f6827465a22c5833c4139f314b73a6124ec4a83cf550af5e25.jpg",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/dfea13ba9b6ae143fceb8f680e959f7814f442a8c1acfcacf7e2694877c61c3a.png",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/0_real/4b9a3990e79bf75b2a6fb7dd703b4c2ab3df3d5d3af574317cf53a6df8f93c39.jpg",
+      "label": 0,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/amateurphoto-v6-forcu/img_2391.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/amateurphoto-v6-forcu/img_3966.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/sd3.5/img_6964.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/Flux_xhs_v2/img_1171.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/sd3.5/img_1870.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/amateurphoto-v6-forcu/img_3476.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/Digicam/img_4487.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/amateurphoto-v6-forcu/img_2903.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/Digicam/img_4701.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Object/1_fake/Flux_xhs_v2/img_145.jpg",
+      "label": 1,
+      "domain": "Object"
+    },
+    {
+      "path": "Scene/0_real/0582e62033d5087ae6872f4f15156d843f8ee00b6c750827c7d09fb28c680d1a.png",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/3fbf5afd6a178668aecc5e0d83050fe4660069ae43ae2e5d8791932adc4481ba.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/724ed4f5bf25f458dbeb70ad4c26b21d25c1b4032196457c34b84c2dbef29427.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/664c91cfe1eafdb54f114a9eab2daf688a66f559098f5fef773a7b192061b32a.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/57fd2485aebd25e46af737f47d0fea7a8783b9733977f471babfa8a119895100.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/68caf29adff29f309cbe2c9fa41ecbba859ce4b4e9dcad282af1dde285cc8241.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/584203b0b0dc2a42e0db79152714f7db12459db60937d072d8ab9cf595d2508e.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/8929d44066e664c75b6d0ac6ea2eedc3d88431a9359954add466485bc0198b31.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/71f3f718647dcdfce1c40e45c63f80602c6d808f693db5adbf6acbebe33da244.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/0_real/9b4ecf9a91814f2ae8408538e5e7858362aaae990e3abb8de96960d5b18b3efa.jpg",
+      "label": 0,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/realistic_photography_v1/img_6961.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/Flux_xhs_v2/img_698.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/amateurphoto-v6-forcu/img_3194.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/Flux_xhs_v2/img_541.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/Flux_xhs_v2/img_437.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/Flux_xhs_v2/img_1014.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/Flux_xhs_v2/img_61.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/sd3.5/img_1189.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/ultrarealisticFinetune_v4/img_8560.jpg",
+      "label": 1,
+      "domain": "Scene"
+    },
+    {
+      "path": "Scene/1_fake/realistic_photography_v1/img_6487.jpg",
+      "label": 1,
+      "domain": "Scene"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\title{Supplementary Material\\From 0.99 to ``I Don't Know'': A Routed, Calibrated System for AI-Generated Image Detection}
+\author{Jiacheng Bao \quad Jinzhang Li \quad Bingkun Zhang \quad Jintong Zhang \quad Yiran Zong\\
+Hong Kong University of Science and Technology\\
+MAIE5421 / ARIN5201 --- Computer Vision, Fall 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+This supplement provides the detailed evaluation tables, post-presentation
+validation results, and artifact digests that were compressed out of the
+six-page main paper. All numbers come directly from frozen artifacts and
+machine-readable JSON evidence in the repository; the main paper's claim
+boundaries apply throughout.
+
+\section{Target-domain adaptation (Synthbuster+)}
+
+The prototype selects the candidate branch with the best target AUROC, fits a
+two-parameter Platt calibration on the labelled target sample, and sets the raw
+threshold at the requested target FPR. The test split is disjoint by content;
+the held-out-generator split also holds out 7 of 13 generators. Modern CLIP is
+selected on both splits (adaptation AUROC 0.7996 and 0.8128; test AUROC 0.8179
+and 0.7992).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Target adaptation on Synthbuster+ (modern CLIP).}
+\begin{tabular}{lccc}
+\toprule
+Split / target FPR & Test TPR & Test FPR & ECE \\
+\midrule
+Seen generators, 1\% & 15.0\% & 0.0\% & 0.012 \\
+Seen generators, 5\% & 45.4\% & 4.0\% & 0.012 \\
+Seen generators, 10\% & 50.8\% & 5.0\% & 0.012 \\
+Held-out generators, 1\% & 13.0\% & 0.0\% & 0.032 \\
+Held-out generators, 5\% & 41.1\% & 4.0\% & 0.032 \\
+Held-out generators, 10\% & 47.0\% & 5.0\% & 0.032 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reference, the default router system reaches 34.1\% TPR at 10.0\% FPR on the
+held-out-generator split; the modern branch's oracle at 1\% test FPR is 28.6\%.
+A 1\% target is too conservative with 100 target reals; 5\% is the practical
+operating point.
+
+\section{Registered-domain selector probe}
+
+A three-class CLIP-L10 selector (legacy / modern / target) is fitted on WildFake
+train, OpenFakeTiny core train, and the Synthbuster+ adaptation content half
+($C=0.01$, fixed for the probe), then evaluated once on the held-out domains.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Target-class probability operating points.}
+\begin{tabular}{lcccc}
+\toprule
+Threshold & Target match & WildFake false & OpenFake false & Reddit false \\
+\midrule
+0.50 & 83.3\% & 4.5\% & 0.2\% & 0.4\% \\
+0.70 & 76.4\% & 2.7\% & 0.2\% & 0.2\% \\
+0.90 & 63.7\% & 1.3\% & 0.1\% & 0.2\% \\
+0.99 & 34.7\% & 0.2\% & 0.0\% & 0.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Target-vs-other AUROC: WildFake 0.968, OpenFake core\_test 0.995, Reddit 0.994.
+This is supervised registered-domain selection, not open-set OOD. Auto mode is
+opt-in; the default path remains explicit profile declaration.
+
+\section{Modern-generator branch (five seeds)}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Modern branch, five-seed mean $\pm$ sample SD. The WildFake row is the
+seed-0 artifact.}
+\begin{tabular}{lcc}
+\toprule
+Evaluation & AUROC & TPR@1\% FPR \\
+\midrule
+OpenFakeTiny core\_test (2025--26) & $0.9592 \pm 0.0036$ & $0.5836 \pm 0.0339$ \\
+OpenFake Reddit & $0.8234 \pm 0.0077$ & $0.3114 \pm 0.0331$ \\
+core\_test, seen families & $0.9654 \pm 0.0038$ & $0.6099 \pm 0.0344$ \\
+core\_test, new families & $0.9084 \pm 0.0068$ & $0.3667 \pm 0.0346$ \\
+WildFake test (legacy, seed 0) & 0.6550 & 0.1840 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Synthbuster+ per-generator check}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Synthbuster+ AUROC and TPR at 1\% FPR by generator.}
+\begin{tabular}{lcccc}
+\toprule
+Generator & Legacy AUROC & Modern AUROC & Legacy TPR & Modern TPR \\
+\midrule
+FLUX.1-dev & 0.491 & 0.868 & 2.0\% & 10.5\% \\
+FLUX.1-schnell & 0.577 & 0.854 & 2.5\% & 8.5\% \\
+SD3-medium & 0.567 & 0.779 & 2.0\% & 7.0\% \\
+DALL$\cdot$E 2 & 0.742 & 0.714 & 13.5\% & 4.5\% \\
+DALL$\cdot$E 3 & 0.868 & 0.974 & 33.5\% & 61.0\% \\
+Firefly & 0.641 & 0.692 & 6.0\% & 5.5\% \\
+GLIDE & 0.839 & 0.772 & 28.5\% & 8.5\% \\
+Imagen 3 & 0.508 & 0.815 & 2.0\% & 8.5\% \\
+Midjourney v5 & 0.727 & 0.789 & 10.0\% & 7.0\% \\
+SD 1.3 & 0.650 & 0.783 & 6.0\% & 7.0\% \\
+SD 1.4 & 0.648 & 0.772 & 3.5\% & 7.5\% \\
+SD 2 & 0.775 & 0.797 & 13.0\% & 20.0\% \\
+SDXL & 0.832 & 0.903 & 25.0\% & 28.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Final-system perturbation robustness}
+
+Evaluated on 200 images per source (400 per real/fake pair) from ImageNet val
+and GenImage BigGAN, ADM, and GLIDE shard 0 using the final mean-token routed
+system (\texttt{experiments/system/perturbation\_system.json}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Full final-system perturbation metrics across five conditions.}
+\begin{tabular}{llccccccc}
+\toprule
+Cond. & Target & AUROC & TPR@1\% & Cov. & Abstain & Prec. & Rec. & F1 \\
+\midrule
+Clean & BigGAN & 0.9215 & 0.2400 & 97.0\% & 3.0\% & 0.812 & 0.865 & 0.838 \\
+Clean & ADM & 0.7536 & 0.0700 & 94.8\% & 5.2\% & 0.683 & 0.450 & 0.543 \\
+Clean & GLIDE & 0.8627 & 0.2300 & 95.3\% & 4.8\% & 0.781 & 0.741 & 0.761 \\
+\midrule
+JPEG-70 & BigGAN & 0.9320 & 0.2400 & 76.7\% & 23.3\% & 0.851 & 0.843 & 0.847 \\
+JPEG-70 & ADM & 0.7325 & 0.0200 & 97.3\% & 2.8\% & 0.773 & 0.294 & 0.426 \\
+JPEG-70 & GLIDE & 0.8017 & 0.0650 & 96.5\% & 3.5\% & 0.844 & 0.474 & 0.607 \\
+\midrule
+Down 0.5$\times$ & BigGAN & 0.9314 & 0.5150 & 72.8\% & 27.3\% & 0.646 & 0.769 & 0.702 \\
+Down 0.5$\times$ & ADM & 0.7045 & 0.0750 & 69.0\% & 31.0\% & 0.480 & 0.443 & 0.461 \\
+Down 0.5$\times$ & GLIDE & 0.8289 & 0.2600 & 79.5\% & 20.5\% & 0.696 & 0.791 & 0.741 \\
+\midrule
+Blur & BigGAN & 0.9336 & 0.5650 & 72.0\% & 28.0\% & 0.536 & 0.434 & 0.480 \\
+Blur & ADM & 0.6999 & 0.0750 & 65.7\% & 34.3\% & 0.282 & 0.180 & 0.220 \\
+Blur & GLIDE & 0.7940 & 0.2600 & 71.0\% & 29.0\% & 0.643 & 0.697 & 0.669 \\
+\midrule
+Noise & BigGAN & 0.9562 & 0.3550 & 97.3\% & 2.8\% & 0.923 & 0.844 & 0.882 \\
+Noise & ADM & 0.7933 & 0.0550 & 95.8\% & 4.3\% & 0.851 & 0.415 & 0.557 \\
+Noise & GLIDE & 0.7979 & 0.0600 & 97.3\% & 2.8\% & 0.863 & 0.442 & 0.585 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent CommunityForensics and frozen fusion validation}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Independent CommunityForensics-Eval (1,494 unique images: 788 real / 706 AI, 12 shards, no retuning; PR \#28). Legacy AUROC = 0.8689 vs.\ Modern AUROC = 0.7707.}
+\begin{tabular}{lcccc}
+\toprule
+Frozen policy & Accuracy & AI TPR & Real FPR (Wilson 95\%) & Abstentions \\
+\midrule
+Original router (2048px resize) & 72.49\% & 56.23\% & 7.11\% (5.51--9.12\%) & 74 \\
+Other-source empirical 5\% profile & 65.53\% & 30.88\% & 3.43\% (2.37--4.94\%) & 0 \\
+Other-source conservative profile & 63.32\% & 25.35\% & 2.66\% (1.75--4.04\%) & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Fresh 450-image CommunityForensics frozen fusion validation (184 real / 266 AI; \texttt{codex/fusion-validation}). \texttt{logit50} uses prior CommunityForensics labels for development and is target-benchmark adaptation, not zero-shot.}
+\begin{tabular}{lcccc}
+\toprule
+Policy & Accuracy & AI TPR & Real FPR & FPR Wilson 95\% \\
+\midrule
+Original router & 63.78\% & 51.50\% & 8.70\% & 5.42--13.66\% \\
+PR \#28 conservative primary & 54.00\% & 23.31\% & 1.63\% & 0.56--4.68\% \\
+Legacy conservative control & 49.33\% & 14.66\% & 0.54\% & 0.10--3.01\% \\
+Modern conservative control & 55.78\% & 27.82\% & 3.80\% & 1.85--7.64\% \\
+\texttt{logit50\_conservative} & 60.00\% & 33.08\% & 1.09\% & 0.30--3.88\% \\
+\texttt{logit50\_empirical} & 63.56\% & 41.35\% & 4.35\% & 2.22--8.34\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{CLIP--DINOv2 local complementarity audit}
+
+\begin{table}[H]
+\centering
+\small
+\caption{WildFake 5-seed local patch audit (\texttt{research/moe-gate-v1}).}
+\begin{tabular}{lcc}
+\toprule
+Method & Macro AUROC & Macro TPR@1\% FPR \\
+\midrule
+CLIP L10 CLS & $0.9666 \pm 0.0030$ & $0.5573 \pm 0.0283$ \\
+DINO mean & $0.9574 \pm 0.0026$ & $0.4613 \pm 0.0401$ \\
+DINO 29-d patch stats & $0.8553 \pm 0.0028$ & $0.1344 \pm 0.0199$ \\
+Fixed 50:50 fusion & $0.9768 \pm 0.0024$ & $0.6767 \pm 0.0348$ \\
+CLIP + patch stats concat & $0.9752 \pm 0.0021$ & $0.6580 \pm 0.0140$ \\
+CLIP + DINO mean concat & $\mathbf{0.9824 \pm 0.0014}$ & $\mathbf{0.7411 \pm 0.0242}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Six frozen external tests: TPR at 1\% FPR and net AI error change of fixed 50:50 vs.\ CLIP (\texttt{research/moe-gate-v1}).}
+\begin{tabular}{lccccc}
+\toprule
+Dataset & CLIP & DINO mean & Fixed 50:50 & Gate & Net errors (Fixed vs.\ CLIP) \\
+\midrule
+WildFake & 0.2380 & 0.2936 & 0.3091 & \textbf{0.3159} & $-207$ (404 fixed / 197 broken) \\
+OpenFake core & 0.5419 & 0.1560 & 0.5107 & \textbf{0.5517} & $+19$ (53 fixed / 72 broken) \\
+OpenFake Reddit & 0.4284 & 0.0882 & 0.3049 & \textbf{0.4294} & $+126$ (54 fixed / 180 broken) \\
+CIFAKE 32px & 0.0924 & 0.0734 & 0.1010 & \textbf{0.1041} & $-83$ (568 fixed / 485 broken) \\
+Synthbuster+ & \textbf{0.2492} & 0.0385 & 0.0658 & 0.1073 & $+477$ (30 fixed / 507 broken) \\
+StyleGAN3 & \textbf{0.0228} & 0.0029 & 0.0042 & 0.0059 & $+186$ (18 fixed / 204 broken) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{32$\times$32 specialist calibration and audit confounds}
+
+Fitting a single post-hoc temperature ($T = 0.5157$) on 3,000 rows of the
+held-out 15\% CIFAKE calibration split (test untouched;
+\texttt{experiments/system/specialist\_calibration.json}) reduces specialist
+NLL from 0.0999 to 0.0789 and ECE from 0.0427 to 0.0096 while preserving
+operating accuracy (94.4\%, TPR 89.5\%, FPR 0.73\%, calibrated threshold
+0.8883).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Four confounds in the benchmark audit.}
+\begin{tabular}{ll}
+\toprule
+Confound & Measured effect \\
+\midrule
+Container / native resolution & GLIDE 0.999 $\rightarrow$ 0.920 after canonicalisation \\
+Resampling kernel & ADM 0.657 $\rightarrow$ 0.855 with antialiasing \\
+Real-domain pairing & CLIP 0.913 within-generator $\rightarrow$ 0.407 leave-one-out \\
+Data-shard variance & 0.068--0.077 vs.\ 0.01--0.02 seed SD (3--8$\times$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Artifacts and reproduction}
+
+\begingroup\footnotesize
+\begin{verbatim}
+2cfa3e8d43973894c98db27b1361f2d4292b626b33f4ab4cd5164a4b40272a86  clipdino_mean_latefusion_v1.npz
+43c625bd6e3873b39ae6cc1b3d1bea59cbd43b4a543fb8094e2e1cbca71d6ac2  cifake32_clipdino_specialist_v1.npz
+95093a32e507d6cbf497bc8eeb8ebde5fbd8e2f6a9848bb987015da9be09d366  openfake_modern_clip_v1.npz
+09a21303fb90573e2e85a10b7aa1edc521ddc892f87a725bed7b1ae1dd65cf0d  domain_router_legacy_vs_modern_v1.npz
+cbf0037933a23cff01e6410ec8e58e671b596ffe0bf75ec20f3cbfd5c740df9d  legacy_calibration_v1.npz
+\end{verbatim}
+\endgroup
+
+Key evaluation and calibration scripts:
+\begingroup\footnotesize
+\begin{verbatim}
+python scripts/evaluate_system.py
+python scripts/evaluate_system_perturbation.py --limit 200
+python scripts/calibrate_specialist.py
+python scripts/adapt_target_domain.py
+python scripts/probe_target_selector.py
+\end{verbatim}
+\endgroup
+
+Note: \texttt{paper/main.tex} is the obsolete October draft (retains retracted 7--10$\times$ wording); submit \texttt{paper/main\_v2.pdf} (6-page body + Page~7 references) with this supplement.
+
+\end{document}

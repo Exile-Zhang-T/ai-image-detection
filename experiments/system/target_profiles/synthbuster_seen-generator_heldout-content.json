@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "domain": "synthbuster-seen-generator_heldout-content",
+  "branch": "modern_clip",
+  "calibration": "platt",
+  "platt_slope": 0.7114281541370013,
+  "platt_intercept": 6.197551210553534,
+  "threshold_raw": 0.17035443377598547,
+  "threshold_calibrated": 0.9937647195131852,
+  "target_fpr": 0.01,
+  "adaptation_auroc": 0.7996076923076924,
+  "n_real": 100,
+  "n_fake": 1300,
+  "candidate_aurocs": {
+    "legacy_fusion": 0.6829076923076922,
+    "legacy_clip": 0.6930615384615384,
+    "modern_clip": 0.7996076923076924
+  }
+}

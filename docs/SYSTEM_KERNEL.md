@@ -62,6 +62,30 @@ validation splits, and evaluated once on the held-out WildFake test and
 OpenFake core_test splits. The `+/-1` logit band is fixed before test; it is not
 selected on test.
 
+## Target profiles and auto mode (optional)
+
+A deployment can register a target domain with a `TargetProfile` JSON
+(`experiments/system/target_profiles/`). The profile selects a candidate branch,
+fits Platt calibration on the labelled target sample, and sets a raw threshold
+at the requested target FPR. It is applied only when the caller declares the
+target domain via `--target-profile`; a declared profile bypasses the router and
+the low-resolution route.
+
+Auto mode additionally registers a `TargetSelector` artifact
+(`selector_synthbuster_v1.npz`, version `target-selector-v1`):
+
+| Selector target probability | Route | Behaviour |
+|---|---|---|
+| `>= 0.9` | `target_profile` | apply the registered profile |
+| `0.5 <= p < 0.9` | `target_uncertain` | `abstain` (`target_domain_uncertain`) |
+| `< 0.5` | normal router | legacy / modern / unknown |
+
+Auto mode is **opt-in**: it needs both `--target-selector` and
+`--registered-target-profile`. It is supervised registered-domain selection, not
+open-set OOD. On the Synthbuster+ probe, target match is 63.7% at 0.9 with 1.3%
+WildFake false target; at 0.5 it is 83.3% with 4.5% false. The 1% target-FPR
+profile is unreliable with 100 target reals; 5% is the practical operating point.
+
 ## Decision contract
 
 `scripts/predict_system.py` returns JSON with:

@@ -1,0 +1,60 @@
+% LaTeX tables for the system-paper report (v2 final).
+% Requires \usepackage{booktabs}. Figure files live in paper/figures/.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Data audit on the GenImage mirror (600 images per source).}
+\label{tab:audit}
+\begin{tabular}{lcccc}
+\toprule
+Source & Size & Format & KB & Pixel std \\
+\midrule
+ImageNet val & $500\times377$ & JPEG & 129.3 & 0.188 \\
+BigGAN & $128\times128$ & PNG & 22.5 & 0.107 \\
+VQDM & $256\times256$ & PNG & 91.9 & 0.135 \\
+ADM & $256\times256$ & PNG & 138.7 & 0.208 \\
+GLIDE & $256\times256$ & PNG & 61.9 & 0.148 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Routed system on held-out domains. Precision, Recall (TPR at the fixed branch threshold), F1, and FPR are evaluated on covered inputs; modern row is the seed-0 artifact (5-seed: $0.9592 \pm 0.0036$ AUROC, $0.5836 \pm 0.0339$ TPR@1\%).}
+\label{tab:system}
+\begin{tabular}{lcccccccc}
+\toprule
+Domain & Route & AUROC & TPR@1\% & Cov. & Prec. & Rec. & F1 & FPR@thr \\
+\midrule
+WildFake test (legacy) & legacy 98.5\% & 0.9761 & 0.6837 & 98.6\% & 0.993 & 0.681 & 0.808 & 0.82\% \\
+OpenFake core\_test (2025--26) & modern 93.6\% & 0.9632 & 0.6108 & 94.6\% & 0.977 & 0.427 & 0.594 & 1.03\% \\
+OpenFake Reddit (external) & modern 96.6\% & 0.8313 & 0.3490 & 97.0\% & 0.993 & 0.307 & 0.469 & 0.92\% \\
+CIFAKE 32$\times$32 & specialist & 0.9945 & 0.9022 & 100\% & 0.989 & 0.898 & 0.941 & 0.97\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Final routed system under synthetic perturbations (200 images/source, ImageNet val + GenImage shard 0). AUROC is legacy-branch ranking; Cov. and F1 are routed system metrics at the fixed threshold. Spatial degradations push router logits into the abstain band.}
+\label{tab:perturb}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{BigGAN} & \multicolumn{2}{c}{ADM} & \multicolumn{2}{c}{GLIDE} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Condition & AUROC & Cov./F1 & AUROC & Cov./F1 & AUROC & Cov./F1 \\
+\midrule
+Clean & 0.922 & 97\% / .838 & 0.754 & 95\% / .543 & 0.863 & 95\% / .761 \\
+JPEG-70 & 0.932 & 77\% / .847 & 0.733 & 97\% / .426 & 0.802 & 97\% / .607 \\
+Down 0.5$\times$ & 0.931 & 73\% / .702 & 0.705 & 69\% / .461 & 0.829 & 80\% / .741 \\
+Blur & 0.934 & 72\% / .480 & 0.700 & 66\% / .220 & 0.794 & 71\% / .669 \\
+Noise & 0.956 & 97\% / .882 & 0.793 & 96\% / .557 & 0.798 & 97\% / .585 \\
+\bottomrule
+\end{tabular}
+\end{table}

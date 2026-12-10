@@ -1,0 +1,67 @@
+{
+  "clip_c": 0.01,
+  "dataset_id": "wildfake",
+  "dino_c": 1.0,
+  "domain_counts": {
+    "wildfake": 25492
+  },
+  "feature_cache_sha256": {
+    "clip": "e77d55a50a8308f1bf6c469c2f608c96da27a7c6110000154243fda354831089",
+    "dino": "6946d17ea99b8a7218a54fa64ea41e260db480abd76d68663fb0d029811f15e7"
+  },
+  "fit_row_count": 20984,
+  "fold_count": 5,
+  "fold_counts": {
+    "fold_0": 6158,
+    "fold_1": 5312,
+    "fold_2": 4674,
+    "fold_3": 4674,
+    "fold_4": 4674
+  },
+  "generator_counts": {
+    "ADM": 638,
+    "BigGAN": 638,
+    "DALLE2": 638,
+    "DALLE3": 638,
+    "DDIM": 638,
+    "DDPM": 638,
+    "DF-GAN": 638,
+    "GALIP": 638,
+    "GigaGAN": 638,
+    "Imagen": 638,
+    "MAE": 638,
+    "MAGE": 638,
+    "Midjourney_v4": 638,
+    "Midjourney_v5": 638,
+    "OriginalSD": 638,
+    "PersonalizedSD_Dreambooth": 638,
+    "PersonalizedSD_Finetune": 638,
+    "SDXL": 638,
+    "SD_ControlNet": 638,
+    "SD_LoRA": 638,
+    "SD_LyCORIS": 638,
+    "VQDM": 638,
+    "VQGAN": 638,
+    "VQVAE": 638,
+    "afhq": 1484,
+    "celebahq": 1484,
+    "church": 1484,
+    "ffhq": 1484,
+    "imagenet": 1484,
+    "laion5b": 1484,
+    "starGAN": 638,
+    "styleGAN": 638
+  },
+  "oof_auroc": {
+    "clip": 0.7598720204648961,
+    "dino": 0.7642804427734486
+  },
+  "oof_npz": "oof_scores.npz",
+  "oof_npz_sha256": "200f0ab5043c8e41f621bde563afe89405f62fda2b232ae793509c9a22c01fa7",
+  "schema_version": 1,
+  "seed": 0,
+  "selected_row_count": 25492,
+  "test_row_count": 4508,
+  "test_rows_used": false,
+  "validation_row_count": 4508
+}

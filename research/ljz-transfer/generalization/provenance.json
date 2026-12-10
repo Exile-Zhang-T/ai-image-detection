@@ -1,0 +1,125 @@
+{
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "python": "3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "git_head": "2984f3e8c9e88ad250bd2101d3361c12a12bf048",
+  "dependencies": {
+    "torch": "2.15.0",
+    "transformers": "5.24.0",
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1"
+  },
+  "files": [
+    {
+      "file": "data/CompEval-00000-of-00413.parquet",
+      "bytes": 14570698,
+      "rows": 125,
+      "sha256": "36890ac36a544708a1d5a272c9427d49a116d2a8e6ab99129d78b6ea1c6561bd",
+      "hf_lfs_cache_key": "36890ac36a544708a1d5a272c9427d49a116d2a8e6ab99129d78b6ea1c6561bd",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00037-of-00413.parquet",
+      "bytes": 7772040,
+      "rows": 125,
+      "sha256": "acfc54b035cfca808e5dc8845ad36d25546d7487b16b93af2a5154971b04eb03",
+      "hf_lfs_cache_key": "acfc54b035cfca808e5dc8845ad36d25546d7487b16b93af2a5154971b04eb03",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00074-of-00413.parquet",
+      "bytes": 183636967,
+      "rows": 124,
+      "sha256": "17f66ee5ee78ad671eb6ec6712b0e5cdc82450bf5ea6479c6156a12a309de98b",
+      "hf_lfs_cache_key": "17f66ee5ee78ad671eb6ec6712b0e5cdc82450bf5ea6479c6156a12a309de98b",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00112-of-00413.parquet",
+      "bytes": 2719197146,
+      "rows": 126,
+      "sha256": "03d61866533c02f27badebc43ccbb0e4746e5db186e4272e8a58a8b5078a449d",
+      "hf_lfs_cache_key": "03d61866533c02f27badebc43ccbb0e4746e5db186e4272e8a58a8b5078a449d",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00149-of-00413.parquet",
+      "bytes": 195731704,
+      "rows": 126,
+      "sha256": "521b55df3305cce4357da036309163a80a4d1e0b1d462cff756f1ad05499b1c5",
+      "hf_lfs_cache_key": "521b55df3305cce4357da036309163a80a4d1e0b1d462cff756f1ad05499b1c5",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00187-of-00413.parquet",
+      "bytes": 9738877,
+      "rows": 126,
+      "sha256": "e515fd7642c53a8be14b49d71c528e4c40c23a511ae044324d0250ebdbe0734f",
+      "hf_lfs_cache_key": "e515fd7642c53a8be14b49d71c528e4c40c23a511ae044324d0250ebdbe0734f",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00224-of-00413.parquet",
+      "bytes": 218088536,
+      "rows": 126,
+      "sha256": "4204787f35d1153e660e3dbec22f901211832a3f8506d3775be454e920ca4b84",
+      "hf_lfs_cache_key": "4204787f35d1153e660e3dbec22f901211832a3f8506d3775be454e920ca4b84",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00262-of-00413.parquet",
+      "bytes": 976836253,
+      "rows": 126,
+      "sha256": "8c2a51589bed6cbc25b4f5f2922e8823d11ec2308fd4a4e9ada053af55d9d635",
+      "hf_lfs_cache_key": "8c2a51589bed6cbc25b4f5f2922e8823d11ec2308fd4a4e9ada053af55d9d635",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00299-of-00413.parquet",
+      "bytes": 40468326,
+      "rows": 125,
+      "sha256": "a94d19831106f9b4ca833609654331194fdceb3eaa771d8580faaad9b1c2af7b",
+      "hf_lfs_cache_key": "a94d19831106f9b4ca833609654331194fdceb3eaa771d8580faaad9b1c2af7b",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00337-of-00413.parquet",
+      "bytes": 7045515,
+      "rows": 126,
+      "sha256": "5d5ef39af0bf0b9a2457c42dcae60df6c5bb1c81d318d677f0f1229ff3e182b1",
+      "hf_lfs_cache_key": "5d5ef39af0bf0b9a2457c42dcae60df6c5bb1c81d318d677f0f1229ff3e182b1",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00374-of-00413.parquet",
+      "bytes": 2839156761,
+      "rows": 126,
+      "sha256": "2f08c6cac9e69372951b6b501abbc4de465d78bf981b1c5ea266a213d2e8393a",
+      "hf_lfs_cache_key": "2f08c6cac9e69372951b6b501abbc4de465d78bf981b1c5ea266a213d2e8393a",
+      "lfs_hash_verified": true
+    },
+    {
+      "file": "data/CompEval-00412-of-00413.parquet",
+      "bytes": 15725746,
+      "rows": 125,
+      "sha256": "c6399059a9c326e8841afdb60e4c6a85a072cd51868b371c0c5c356bd56ecf70",
+      "hf_lfs_cache_key": "c6399059a9c326e8841afdb60e4c6a85a072cd51868b371c0c5c356bd56ecf70",
+      "lfs_hash_verified": true
+    }
+  ],
+  "code_sha256": {
+    "local_large_generalization.py": "3dd6156fa53757e1f2b9836fd70f1237550392850cdb9366a2cf3ddb5d7296c1",
+    "local_large_generalization_report.py": "e537624de236b8b20728f5174bbead06e51f0654600c29bb3f2b8db085f94d81",
+    "research/ljz-transfer/input_policy.py": "91de41a7cc41fd5b5dcabef3e220ec4d7e927b2a65ab2c2dadb0c56a483002bc",
+    "local_profile_integration/src/aidetect/system.py": "c8ef5c9f3a1823994cefcfc86f56f55830a2d177d25a91a744936392676328ce",
+    "local_profile_integration/src/aidetect/adaptation.py": "a5ece51c467efc869e5a97ea92e501e98a61d951b158dc227afe983472a512db"
+  },
+  "model_sha256": {
+    "artifacts/models/openfake_modern_clip_v1.npz": "95093a32e507d6cbf497bc8eeb8ebde5fbd8e2f6a9848bb987015da9be09d366",
+    "artifacts/models/cifake32_clipdino_specialist_v1.npz": "43c625bd6e3873b39ae6cc1b3d1bea59cbd43b4a543fb8094e2e1cbca71d6ac2",
+    "artifacts/models/legacy_calibration_v1.npz": "cbf0037933a23cff01e6410ec8e58e671b596ffe0bf75ec20f3cbfd5c740df9d",
+    "artifacts/models/clipdino_mean_latefusion_v1.npz": "2cfa3e8d43973894c98db27b1361f2d4292b626b33f4ab4cd5164a4b40272a86",
+    "artifacts/models/domain_router_legacy_vs_modern_v1.npz": "09a21303fb90573e2e85a10b7aa1edc521ddc892f87a725bed7b1ae1dd65cf0d"
+  }
+}

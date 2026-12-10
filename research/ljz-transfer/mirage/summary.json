@@ -1,0 +1,40 @@
+{
+  "threshold": 0.01372787427365626,
+  "auroc": 0.8731249999999999,
+  "balanced_accuracy": 0.8,
+  "confusion_matrix": [
+    [
+      32,
+      8
+    ],
+    [
+      8,
+      32
+    ]
+  ],
+  "original_correct": 23,
+  "candidate_correct": 64,
+  "test_count": 80,
+  "note": "Original errors and abstentions count as unresolved/incorrect for end-to-end accuracy. Domain adaptation uses 80 labeled development images. CI is image-level within sampled strata.",
+  "paired_baselines": {
+    "original_raw": {
+      "accuracy_delta": 0.5125,
+      "ci95": [
+        0.4,
+        0.625
+      ],
+      "seed": 20261126,
+      "replicates": 5000
+    },
+    "resize_router": {
+      "accuracy_delta": 0.275,
+      "ci95": [
+        0.15,
+        0.4
+      ],
+      "seed": 42,
+      "replicates": 5000
+    }
+  },
+  "same_resize_router_correct": 42
+}

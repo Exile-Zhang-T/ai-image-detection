@@ -1,0 +1,223 @@
+{
+  "attempted": 80,
+  "errors": [
+    {
+      "path": "Animal/0_real/f006c2aec284ae98cd69eeea00c8f405b3a73aeb495ce8cb983796e2340cf50d.jpg",
+      "label": 0,
+      "domain": "Animal",
+      "sha256": "37427d0e075b96d72aedb7e7cddfcc5642951b8d28c3703a30cf9d9bff427578",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Animal/0_real/30ae6adfe55da1c748d2def148da24d1d6ca5c3544260a4bad31fe9252bee320.jpg",
+      "label": 0,
+      "domain": "Animal",
+      "sha256": "efcd13093448578afa9788a2606b397ada3fb218bd0516f12f572361046bf9ae",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Animal/0_real/0096c8aead2c295568e0a371da608090df3202ccd5598df139a9a429e8bded91.jpg",
+      "label": 0,
+      "domain": "Animal",
+      "sha256": "3c03d3cc493e59340255e3bcaccd03f913855bf3c45782636a31c7caffdbb2be",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Animal/0_real/b3957197ba4f296d3dcc7aeb8659c0caf6a2a26a241cb0df8bc84e3137909495.png",
+      "label": 0,
+      "domain": "Animal",
+      "sha256": "afc8b1a52757f69da9aae5affc4625d99ef39aed685c890cd3329570a7f126c5",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Animal/0_real/e4e736668badd575c98383c0079d8ac88c792d6e299080192501a849b10d081b.png",
+      "label": 0,
+      "domain": "Animal",
+      "sha256": "804cb43d47ae314368971ce32bdeea012275c9825f9dda94705537ea9597e4d2",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Animal/0_real/bc2527b304b746e8345c878119abb8f69e111440126cc9bb369b19cad7ae7fc7.jpg",
+      "label": 0,
+      "domain": "Animal",
+      "sha256": "132b7ff0bb36bd03f7118def3a9524387cff66b4133dc37bc3e8808baff3ed17",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Animal/0_real/95fea3d56e595134cf6a3f1f16fe25115b5e043a8ff88a7b25fad4c0cfe4dc0e.jpg",
+      "label": 0,
+      "domain": "Animal",
+      "sha256": "27c9f1e63419811711316b7a820fb6ec025f6e93f4a8eb568e54430efe487641",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Human/0_real/0cf2d3bc2799aea589dcd0f92473328323373e357f3432ce2d871a9d9a977582.jpg",
+      "label": 0,
+      "domain": "Human",
+      "sha256": "990899491328b206b053e95abd31ab07ec302ab564b91874c9843a1820a54094",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Human/0_real/658c5ded3e307db469078b15eba06a10cbe0353275a073747b59fda12e5117d5.jpg",
+      "label": 0,
+      "domain": "Human",
+      "sha256": "95a9c722e31f8b61df7f5c3a476b5a0efb9ffe55007ebf45db0fe39fe64b59cb",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Human/0_real/6241d728feba66ded90a17a42729032c42718b7caee2341cea42672a9d57e592.jpg",
+      "label": 0,
+      "domain": "Human",
+      "sha256": "03dadd9a4c0528d66467d37c7b87590d9d5d845fd5c92439b0f5deb1ff4c851c",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Human/0_real/18d09a18d7052a6189f42942a946a2a76df7879da4a7e78218d5275b922189fd.jpg",
+      "label": 0,
+      "domain": "Human",
+      "sha256": "8fa7a4ed49d84458cf864dc056c9cda073ffe9708ff6b7f191f0004579426376",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Human/0_real/6edbad877bf4735e5a16ccf73c52979e03fe15d89ea2ae6770808df8f773ed31.png",
+      "label": 0,
+      "domain": "Human",
+      "sha256": "944703659844e24c42507de3b37a70b8674ad1262f8c6b0b6e7217025ed8d5c4",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Human/0_real/502a70e47e9af2d6a27407afa9388562c53096161f201b2148cbd74418fce0a9.png",
+      "label": 0,
+      "domain": "Human",
+      "sha256": "7d2f10d8cc9ff1e269109faa2160a7f0eb238756342253d9851b93d560c85760",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Human/0_real/33794530a00c0a048f1213a87ed387ce93e4291b174d94c36c780f087352811c.jpg",
+      "label": 0,
+      "domain": "Human",
+      "sha256": "a445de4fcd757586503efd065b8d4f67cc39708a6cf5eea83d88f25a6b7415b1",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Object/0_real/d1ef452d7c8be9d2da0fde824cb1db3bc90e488b8ef73c0b1394cb3cd586b964.jpg",
+      "label": 0,
+      "domain": "Object",
+      "sha256": "e95b944d06b8466feaae9dc8a9952a10a2362260b6f3d92ed9b527f0435bf879",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Object/0_real/316380369bc33b65a3618409be05a8fab7cc4980cb9b8313f45b360b28c60faf.jpg",
+      "label": 0,
+      "domain": "Object",
+      "sha256": "0f6203ac794601151e006de5390010ea13640aa850f5d203812778a8ab1ade9c",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Object/0_real/a5c85ec768d2256c7136bf4e97c7b684af182cb1519fec4b6eb133473fe07a4f.jpg",
+      "label": 0,
+      "domain": "Object",
+      "sha256": "00605dde42c565c810d282fb9406daa64cd0941e610f92b47bb9480e4a3a7749",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Object/0_real/4250f0f92f95c6629164ffabe3c81ad02f55b0b80e37bb706894860bcc9ea1ce.png",
+      "label": 0,
+      "domain": "Object",
+      "sha256": "c9a1a497a0fbfe5608662b000fc8fe61c171ef24c1b4a4d51229c0010f2c6697",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Object/0_real/4a4d37bd5f689e10ee2c3907fd96d97af568f72e04a9512931dacfa63bee63f4.jpg",
+      "label": 0,
+      "domain": "Object",
+      "sha256": "c80d1bf923d96c4d245c6d8504f923c2c9791054a948dcb085f2828a732b4543",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Object/0_real/dfea13ba9b6ae143fceb8f680e959f7814f442a8c1acfcacf7e2694877c61c3a.png",
+      "label": 0,
+      "domain": "Object",
+      "sha256": "82852bdb21ea44d287277f23d190edac31ff8dc1b670eefd30b8232c56144dab",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Object/0_real/4b9a3990e79bf75b2a6fb7dd703b4c2ab3df3d5d3af574317cf53a6df8f93c39.jpg",
+      "label": 0,
+      "domain": "Object",
+      "sha256": "a248204cf7581348b356acabf48267847de4726144e858df6bc5fdb0a1481883",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Scene/0_real/0582e62033d5087ae6872f4f15156d843f8ee00b6c750827c7d09fb28c680d1a.png",
+      "label": 0,
+      "domain": "Scene",
+      "sha256": "635421533be7a39884c4da93319bbf458699686c315e839f95d2ced71214d46c",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Scene/0_real/664c91cfe1eafdb54f114a9eab2daf688a66f559098f5fef773a7b192061b32a.jpg",
+      "label": 0,
+      "domain": "Scene",
+      "sha256": "f70073406715364597c21607484de83afcdc698686add0545a1c9c47d832fed4",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Scene/0_real/57fd2485aebd25e46af737f47d0fea7a8783b9733977f471babfa8a119895100.jpg",
+      "label": 0,
+      "domain": "Scene",
+      "sha256": "9c2997dbb7a41e5dec342431495912b8cd92348bac3f1a7e42edb4a2d79be9dc",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Scene/0_real/68caf29adff29f309cbe2c9fa41ecbba859ce4b4e9dcad282af1dde285cc8241.jpg",
+      "label": 0,
+      "domain": "Scene",
+      "sha256": "573fd3aa0dde0678dc97cab315d6962670fc9abfe02779306e6b01925442a977",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Scene/0_real/71f3f718647dcdfce1c40e45c63f80602c6d808f693db5adbf6acbebe33da244.jpg",
+      "label": 0,
+      "domain": "Scene",
+      "sha256": "4c661e8bfcccdee85f868eab9b03505e90a52e8448616484428bca7029d10e6c",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    },
+    {
+      "path": "Scene/0_real/9b4ecf9a91814f2ae8408538e5e7858362aaae990e3abb8de96960d5b18b3efa.jpg",
+      "label": 0,
+      "domain": "Scene",
+      "sha256": "c06e0cf4df8e8dffcfb246e32ce76147e09fae08474b864fbe9d312ffb01caa5",
+      "error": "ValueError('image exceeds the 16 MP limit')"
+    }
+  ],
+  "legacy": {
+    "auroc": 0.32884615384615384,
+    "threshold": 0.8605600703803945,
+    "tpr": 0.35,
+    "fpr": 0.6153846153846154
+  },
+  "modern": {
+    "auroc": 0.8384615384615385,
+    "threshold": 0.8991424286111647,
+    "tpr": 0.0,
+    "fpr": 0.0
+  },
+  "system": {
+    "routes": {
+      "legacy": 51,
+      "unknown": 2
+    },
+    "decisions_by_label": {
+      "0": {
+        "ai": 7,
+        "real": 4,
+        "abstain": 2
+      },
+      "1": {
+        "real": 26,
+        "ai": 14
+      }
+    }
+  }
+}

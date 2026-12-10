@@ -35,6 +35,30 @@ Each sidecar describes **one feature array**, one protocol, seed and fold assign
 
 All required string identifiers must be nonblank with no surrounding whitespace. Additional producer provenance may be retained, but the checker does not validate unknown fields. The schema cannot by itself prove a reported digest, row count, revision, split membership or parent mapping is true.
 
+### Optional population declaration — 2026-11-23
+
+Existing `schema_version: 1` sidecars may add a top-level `shard_scope` string
+that refers to the producer's
+[population record](evaluation-protocol.md#population-level-shard_scope--post-merge-correction-2026-11-23).
+This additive declaration is optional for v1, including previously created
+sidecars. The schema version and existing required fields remain as defined above.
+Physical `rows[].shard` identifies each source component; `shard_scope`
+identifies the intended population independently of protocol, seed/fold, split,
+condition and array coordinates.
+
+The current auditor validates existing v1 declared identities, row order, row
+metadata and protocol agreement. It treats `shard_scope` as unknown producer
+metadata and does not enforce its presence, equality across sidecars, type or
+correctness. Sidecars with different declarations can therefore pass if all
+existing v1 checks pass. It does not authenticate the declared population, verify
+the underlying cache bytes or prove complete membership or parent-image isolation.
+Both results retain `scope=declared_metadata_only` and
+`feature_bytes_verified=false`.
+
+A future enforceable producer/auditor contract for population declarations
+requires separate owner approval and regression coverage. This documentation
+adds no auditor implementation or real-cache validation.
+
 ## 3. Join and rejection rules
 
 1. Validate both nonempty ledgers and declared feature-row counts. Fail on missing fields, malformed types, mutable `main` revisions, or invalid hashes. One sidecar cannot mix seed/fold assignments.

@@ -1,0 +1,4765 @@
+[
+  {
+    "path": "Animal/0_real/f006c2aec284ae98cd69eeea00c8f405b3a73aeb495ce8cb983796e2340cf50d.jpg",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "37427d0e075b96d72aedb7e7cddfcc5642951b8d28c3703a30cf9d9bff427578",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.343949463608049,
+      "domain_probability_modern": 0.0021299979612261466,
+      "model_score": 0.9859837771994617,
+      "calibrated_probability": 0.998238799809841,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9859837771994617,
+        "modern": 0.002720823000336319
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/30ae6adfe55da1c748d2def148da24d1d6ca5c3544260a4bad31fe9252bee320.jpg",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "efcd13093448578afa9788a2606b397ada3fb218bd0516f12f572361046bf9ae",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1361,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.502594601927707,
+      "domain_probability_modern": 0.00025341134075176756,
+      "model_score": 0.19551889626115262,
+      "calibrated_probability": 0.10827711336755598,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.19551889626115262,
+        "modern": 0.008814309160092055
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/b4ed4fdf9756279c05ec7b066741b106a518d9a4e2169d6a1a6c72daf9551f5b.jpg",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "c0299e302a67c2a04ae5d920aecb9262869cc8e65314ad12b3e157349be8a9e0",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2632,
+        "height": 1880,
+        "max_side": 2632,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.440556363956638,
+      "domain_probability_modern": 0.0002840275741072736,
+      "model_score": 0.9954936524844546,
+      "calibrated_probability": 0.9996796221173466,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9954936524844546,
+        "modern": 0.015585147195006635
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1463,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.516479786441285,
+      "domain_probability_modern": 0.0002470240359258594,
+      "model_score": 0.9948678744521254,
+      "calibrated_probability": 0.9996107616526908,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9948678744521254,
+        "modern": 0.011631271245254312
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/0096c8aead2c295568e0a371da608090df3202ccd5598df139a9a429e8bded91.jpg",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "3c03d3cc493e59340255e3bcaccd03f913855bf3c45782636a31c7caffdbb2be",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.1264688229325657,
+      "domain_probability_modern": 0.0031740859007539793,
+      "model_score": 0.5118362309832686,
+      "calibrated_probability": 0.5176386218456897,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5118362309832686,
+        "modern": 0.0024177919630177236
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/095597826c18d69e6817aec5b1d7f85f77745ada93110c2e80fba0e374e3e0ea.jpg",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "64270ae7aae1ac50ab1cda8216e1461f47f7ab487aad1e16b271e6d3b1dfbd43",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2186,
+        "height": 3280,
+        "max_side": 3280,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.632436337692385,
+      "domain_probability_modern": 0.0012541684877693808,
+      "model_score": 0.9010796946542154,
+      "calibrated_probability": 0.9641902951604348,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9010796946542154,
+        "modern": 0.001888964530168475
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.989131979595913,
+      "domain_probability_modern": 0.0006512349892644141,
+      "model_score": 0.9034527273318487,
+      "calibrated_probability": 0.9655498221653663,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9034527273318487,
+        "modern": 0.0026999101295978904
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/b3957197ba4f296d3dcc7aeb8659c0caf6a2a26a241cb0df8bc84e3137909495.png",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "afc8b1a52757f69da9aae5affc4625d99ef39aed685c890cd3329570a7f126c5",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1638,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.306471562466476,
+      "domain_probability_modern": 0.0022816313190929865,
+      "model_score": 0.889576493319014,
+      "calibrated_probability": 0.9573010697349789,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.889576493319014,
+        "modern": 0.004945392293888523
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/e4e736668badd575c98383c0079d8ac88c792d6e299080192501a849b10d081b.png",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "804cb43d47ae314368971ce32bdeea012275c9825f9dda94705537ea9597e4d2",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "modern",
+      "domain": "modern",
+      "route_reason": "router_modern",
+      "domain_logit": 1.358310169060677,
+      "domain_probability_modern": 0.92399614518669,
+      "model_score": 0.012409204239119781,
+      "calibrated_probability": 0.016099010376842002,
+      "threshold": 0.8991424286111647,
+      "calibrated_threshold": 0.8865265380062333,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.803514973783336,
+        "modern": 0.012409204239119781
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/bc2527b304b746e8345c878119abb8f69e111440126cc9bb369b19cad7ae7fc7.jpg",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "132b7ff0bb36bd03f7118def3a9524387cff66b4133dc37bc3e8808baff3ed17",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1638,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.533465469997294,
+      "domain_probability_modern": 6.052689302563299e-06,
+      "model_score": 0.8790628502587821,
+      "calibrated_probability": 0.950577267761699,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8790628502587821,
+        "modern": 0.01372787427365626
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/274ce515f52c280594ae93e21e92c30daec7b6d34f81d16e89f2d53caee7df52.jpg",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "a5d8d2159344896918e030fe4b62eb6cd9b040ba29a851cdb0a528cb71043db1",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 4115,
+        "height": 3086,
+        "max_side": 4115,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.120643358868882,
+      "domain_probability_modern": 0.0005114050089688156,
+      "model_score": 0.6040928869336495,
+      "calibrated_probability": 0.6524520314676245,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6040928869336495,
+        "modern": 0.0015654164519376629
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1536,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.572437039022538,
+      "domain_probability_modern": 0.0014002696569670103,
+      "model_score": 0.6148757657565573,
+      "calibrated_probability": 0.6676035783966265,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6148757657565573,
+        "modern": 0.002007837114976309
+      }
+    }
+  },
+  {
+    "path": "Animal/0_real/95fea3d56e595134cf6a3f1f16fe25115b5e043a8ff88a7b25fad4c0cfe4dc0e.jpg",
+    "label": 0,
+    "domain": "Animal",
+    "sha256": "27c9f1e63419811711316b7a820fb6ec025f6e93f4a8eb568e54430efe487641",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.256514605997339,
+      "domain_probability_modern": 6.335475558433994e-05,
+      "model_score": 0.2691645737772562,
+      "calibrated_probability": 0.1840911480111082,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.2691645737772562,
+        "modern": 0.003260203084066264
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/realistic_photography_v1/img_7592.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "b816afc0e7a0a62dac4d58400c9e5dcbcc73f9563e2bc1f36dc1f7c57fe8ad9a",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.877623163372007,
+      "domain_probability_modern": 3.214274578300029e-06,
+      "model_score": 0.6798951525934605,
+      "calibrated_probability": 0.7545125701239038,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6798951525934605,
+        "modern": 0.19648036681282732
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.877623163372007,
+      "domain_probability_modern": 3.214274578300029e-06,
+      "model_score": 0.6798951525934605,
+      "calibrated_probability": 0.7545125701239038,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6798951525934605,
+        "modern": 0.19648036681282732
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/sd3.5/img_1060.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "73612a3a5110c407f4231a2ff4bd85f7c5dc76b39f1521ca59bde7ab0c586715",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.635735785112269,
+      "domain_probability_modern": 0.00019838771262541312,
+      "model_score": 0.9888686717861417,
+      "calibrated_probability": 0.9987555980173941,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9888686717861417,
+        "modern": 0.40730876718028963
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.635735785112269,
+      "domain_probability_modern": 0.00019838771262541312,
+      "model_score": 0.9888686717861417,
+      "calibrated_probability": 0.9987555980173941,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9888686717861417,
+        "modern": 0.40730876718028963
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/Flux_xhs_v2/img_1525.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "0afcccce3310cdedf01847c2d4cf6f7ac834f1ebfef1e3fe2438792825c4546c",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.575817346984175,
+      "domain_probability_modern": 0.0002214927329917525,
+      "model_score": 0.628074255542008,
+      "calibrated_probability": 0.685895942124668,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.628074255542008,
+        "modern": 0.07063788785857894
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.575817346984175,
+      "domain_probability_modern": 0.0002214927329917525,
+      "model_score": 0.628074255542008,
+      "calibrated_probability": 0.685895942124668,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.628074255542008,
+        "modern": 0.07063788785857894
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/ultrarealisticFinetune_v4/img_8403.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "d54d5313aceac9e177af2fcb35d72c5287138baee2370653791049258d44ad6d",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.780712353587099,
+      "domain_probability_modern": 3.841332981371107e-06,
+      "model_score": 0.5922129475203876,
+      "calibrated_probability": 0.635563713019553,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5922129475203876,
+        "modern": 0.03441582843776293
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.780712353587099,
+      "domain_probability_modern": 3.841332981371107e-06,
+      "model_score": 0.5922129475203876,
+      "calibrated_probability": 0.635563713019553,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5922129475203876,
+        "modern": 0.03441582843776293
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/realistic_photography_v1/img_7248.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "a76511b23eaad2c4e4bb6610445fbdb95da85e033bad7f79cdf40a4598a0ff4a",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.67821082162365,
+      "domain_probability_modern": 0.007208836126209476,
+      "model_score": 0.6377600852697973,
+      "calibrated_probability": 0.6991271840434357,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6377600852697973,
+        "modern": 0.057040333773290354
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.67821082162365,
+      "domain_probability_modern": 0.007208836126209476,
+      "model_score": 0.6377600852697973,
+      "calibrated_probability": 0.6991271840434357,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6377600852697973,
+        "modern": 0.057040333773290354
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/realistic_photography_v1/img_6994.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "9159f016ba0c168020d10b0ff9ca5f9a92540501ac284d0ed4c8f9af988d8538",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.695424056540579,
+      "domain_probability_modern": 0.0001777676800516172,
+      "model_score": 0.787559764580156,
+      "calibrated_probability": 0.8757791262052806,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.787559764580156,
+        "modern": 0.001960202154921111
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.695424056540579,
+      "domain_probability_modern": 0.0001777676800516172,
+      "model_score": 0.787559764580156,
+      "calibrated_probability": 0.8757791262052806,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.787559764580156,
+        "modern": 0.001960202154921111
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/ultrarealisticFinetune_v4/img_8643.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "786726e536b6922154e84aae6505c7eecef127ee6718e4645a4180958d5cc9fa",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.957189468473843,
+      "domain_probability_modern": 2.776747280187423e-06,
+      "model_score": 0.9147568545418077,
+      "calibrated_probability": 0.9717314718645507,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9147568545418077,
+        "modern": 0.1326117346453277
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.957189468473843,
+      "domain_probability_modern": 2.776747280187423e-06,
+      "model_score": 0.9147568545418077,
+      "calibrated_probability": 0.9717314718645507,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9147568545418077,
+        "modern": 0.1326117346453277
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/ultrarealisticFinetune_v4/img_9705.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "c171fc7a2e4c3a2f8569d5cce60f18519036f7fd26139fb060ecda2690d074ac",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -8.298320547967876,
+      "domain_probability_modern": 2.357345579282084e-07,
+      "model_score": 0.9005024900256795,
+      "calibrated_probability": 0.9638563987175163,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9005024900256795,
+        "modern": 0.5909181418256574
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -8.298320547967876,
+      "domain_probability_modern": 2.357345579282084e-07,
+      "model_score": 0.9005024900256795,
+      "calibrated_probability": 0.9638563987175163,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9005024900256795,
+        "modern": 0.5909181418256574
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/sd3.5/img_3820.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "49f885db597c2694b46edfc7f685643ca44f0cc8ef190933b62ded5cf9588d4d",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.803999838393383,
+      "domain_probability_modern": 2.314938670315897e-05,
+      "model_score": 0.8904880100654671,
+      "calibrated_probability": 0.9578649104979561,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8904880100654671,
+        "modern": 0.5911175581946327
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.803999838393383,
+      "domain_probability_modern": 2.314938670315897e-05,
+      "model_score": 0.8904880100654671,
+      "calibrated_probability": 0.9578649104979561,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8904880100654671,
+        "modern": 0.5911175581946327
+      }
+    }
+  },
+  {
+    "path": "Animal/1_fake/amateurphoto-v6-forcu/img_2056.jpg",
+    "label": 1,
+    "domain": "Animal",
+    "sha256": "25482f3e7c06281d1aa955238d18aade3d3d8f02b32aaaaf8f25e2469f26e69e",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.685632484661716,
+      "domain_probability_modern": 0.00018099708724216154,
+      "model_score": 0.3684096040063683,
+      "calibrated_probability": 0.3092812713140509,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.3684096040063683,
+        "modern": 0.036822212061701734
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.685632484661716,
+      "domain_probability_modern": 0.00018099708724216154,
+      "model_score": 0.3684096040063683,
+      "calibrated_probability": 0.3092812713140509,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.3684096040063683,
+        "modern": 0.036822212061701734
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/0cf2d3bc2799aea589dcd0f92473328323373e357f3432ce2d871a9d9a977582.jpg",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "990899491328b206b053e95abd31ab07ec302ab564b91874c9843a1820a54094",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.146561968189448,
+      "domain_probability_modern": 0.0030592924705690316,
+      "model_score": 0.5952510102186028,
+      "calibrated_probability": 0.6399009152593768,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5952510102186028,
+        "modern": 0.05448463296265582
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/9c14b34efb3fdc6bf0331eca34f30f51980473e7ff77139caa0cfeb5ebef2a28.jpg",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "9f11e68bb07e63cda6daa199450c6b716bd6d723c2976f214441adc5b56f1455",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 4895,
+        "height": 3268,
+        "max_side": 4895,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "unknown",
+      "domain": "unknown",
+      "route_reason": "router_uncertain",
+      "domain_logit": 0.7914032735851082,
+      "domain_probability_modern": 0.8108259044763506,
+      "model_score": null,
+      "calibrated_probability": null,
+      "threshold": null,
+      "calibrated_threshold": null,
+      "calibration": null,
+      "decision": "abstain",
+      "abstain_reason": "unknown_domain",
+      "branch_scores": {
+        "legacy": 0.6297745098593074,
+        "modern": 0.028085354952488425
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1367,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "unknown",
+      "domain": "unknown",
+      "route_reason": "router_uncertain",
+      "domain_logit": 0.6074796596892051,
+      "domain_probability_modern": 0.7534599231547763,
+      "model_score": null,
+      "calibrated_probability": null,
+      "threshold": null,
+      "calibrated_threshold": null,
+      "calibration": null,
+      "decision": "abstain",
+      "abstain_reason": "unknown_domain",
+      "branch_scores": {
+        "legacy": 0.61435199882006,
+        "modern": 0.027421023891036154
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/0026950767a56404516704664e4efc5e2d89fbabeac079d1c699f672b2552609.jpg",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "0768c183b9532e80ffb2e49b20969cbb26cc65b6e86aa8c6b806ca8e9dfbfe5d",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2829,
+        "height": 4000,
+        "max_side": 4000,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.641878429546859,
+      "domain_probability_modern": 0.00019615971593921796,
+      "model_score": 0.9883718975952265,
+      "calibrated_probability": 0.9986710365003331,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9883718975952265,
+        "modern": 0.006929919276998481
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1448,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.185688052347391,
+      "domain_probability_modern": 0.00045377556852675764,
+      "model_score": 0.9895468555230763,
+      "calibrated_probability": 0.9988679299307166,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9895468555230763,
+        "modern": 0.007227741061595286
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/658c5ded3e307db469078b15eba06a10cbe0353275a073747b59fda12e5117d5.jpg",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "95a9c722e31f8b61df7f5c3a476b5a0efb9ffe55007ebf45db0fe39fe64b59cb",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.5574958898704478,
+      "domain_probability_modern": 0.053950643377404656,
+      "model_score": 0.9171148214378805,
+      "calibrated_probability": 0.9729588004201032,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9171148214378805,
+        "modern": 0.0020715158625938816
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/6241d728feba66ded90a17a42729032c42718b7caee2341cea42672a9d57e592.jpg",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "03dadd9a4c0528d66467d37c7b87590d9d5d845fd5c92439b0f5deb1ff4c851c",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.4519239356312426,
+      "domain_probability_modern": 0.0017470703867295244,
+      "model_score": 0.9672072275424864,
+      "calibrated_probability": 0.9935957596451105,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9672072275424864,
+        "modern": 0.013266722538662743
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/0976dfe90e58091ac2050a01f4ce687b97d44d7a140cd8a9c07f566cf1e0e21f.jpg",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "fab68945eab6e52fef9f8fb88863b256178645c988d7b0046468359a7c21de71",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2943,
+        "height": 4414,
+        "max_side": 4414,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.589821907376157,
+      "domain_probability_modern": 0.0013562699221329375,
+      "model_score": 0.9820406232922658,
+      "calibrated_probability": 0.9974382970047354,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9820406232922658,
+        "modern": 0.005478532398917904
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.2063340822321016,
+      "domain_probability_modern": 0.002741709514541856,
+      "model_score": 0.9807052830954421,
+      "calibrated_probability": 0.9971443276229368,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9807052830954421,
+        "modern": 0.007241728009275985
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/18d09a18d7052a6189f42942a946a2a76df7879da4a7e78218d5275b922189fd.jpg",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "8fa7a4ed49d84458cf864dc056c9cda073ffe9708ff6b7f191f0004579426376",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1367,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.9032339525569446,
+      "domain_probability_modern": 0.004777595062738775,
+      "model_score": 0.9473549229982583,
+      "calibrated_probability": 0.9867167301021126,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9473549229982583,
+        "modern": 0.16570786206036348
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/6edbad877bf4735e5a16ccf73c52979e03fe15d89ea2ae6770808df8f773ed31.png",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "944703659844e24c42507de3b37a70b8674ad1262f8c6b0b6e7217025ed8d5c4",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1638,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.0269074382803316,
+      "domain_probability_modern": 0.0038094121732323337,
+      "model_score": 0.9823264565295503,
+      "calibrated_probability": 0.9974997613699382,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9823264565295503,
+        "modern": 0.012586594615112218
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/502a70e47e9af2d6a27407afa9388562c53096161f201b2148cbd74418fce0a9.png",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "7d2f10d8cc9ff1e269109faa2160a7f0eb238756342253d9851b93d560c85760",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.393053302987953,
+      "domain_probability_modern": 4.9287487089522746e-05,
+      "model_score": 0.19264409448261605,
+      "calibrated_probability": 0.10566017624443146,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.19264409448261605,
+        "modern": 0.00030866803943203273
+      }
+    }
+  },
+  {
+    "path": "Human/0_real/33794530a00c0a048f1213a87ed387ce93e4291b174d94c36c780f087352811c.jpg",
+    "label": 0,
+    "domain": "Human",
+    "sha256": "a445de4fcd757586503efd065b8d4f67cc39708a6cf5eea83d88f25a6b7415b1",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.2965242766254184,
+      "domain_probability_modern": 0.0023236554085382653,
+      "model_score": 0.98125269470017,
+      "calibrated_probability": 0.9972661867904591,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.98125269470017,
+        "modern": 0.03152249595205621
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/Digicam/img_4452.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "22ec3269cf70dbfc9c42a8bbe8601cd0f8df5da3af2be5831e9bb47cc09af13c",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.336735701703782,
+      "domain_probability_modern": 0.00034375772449125386,
+      "model_score": 0.9506329700855867,
+      "calibrated_probability": 0.9879771981480614,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9506329700855867,
+        "modern": 0.13302731609683655
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.336735701703782,
+      "domain_probability_modern": 0.00034375772449125386,
+      "model_score": 0.9506329700855867,
+      "calibrated_probability": 0.9879771981480614,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9506329700855867,
+        "modern": 0.13302731609683655
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/ultrarealisticFinetune_v4/img_9508.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "f41fd12e69793450f409775585fabe91b0d9fa0af95d64a01360b310b3a74477",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.6050911132334913,
+      "domain_probability_modern": 0.0013187651535207625,
+      "model_score": 0.9543020125814334,
+      "calibrated_probability": 0.9893312518778089,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9543020125814334,
+        "modern": 0.07400818485969136
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.6050911132334913,
+      "domain_probability_modern": 0.0013187651535207625,
+      "model_score": 0.9543020125814334,
+      "calibrated_probability": 0.9893312518778089,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9543020125814334,
+        "modern": 0.07400818485969136
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/sd3.5/img_4918.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "84f39edaf76c71401b1e5b525f613dd97917496725a52c11251717faba6bfa96",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.010865684236931,
+      "domain_probability_modern": 0.0006257355974100194,
+      "model_score": 0.7285996830608963,
+      "calibrated_probability": 0.8133573843776187,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7285996830608963,
+        "modern": 0.007353907661897778
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.010865684236931,
+      "domain_probability_modern": 0.0006257355974100194,
+      "model_score": 0.7285996830608963,
+      "calibrated_probability": 0.8133573843776187,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7285996830608963,
+        "modern": 0.007353907661897778
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/amateurphoto-v6-forcu/img_3755.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "7d61f212734ac30dbbc17a875c06c7e68d7b05d3ec9542cf0ea0765f00c47ca1",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.886481830533814,
+      "domain_probability_modern": 0.0001251078487398478,
+      "model_score": 0.8040721604717196,
+      "calibrated_probability": 0.8913484393439272,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8040721604717196,
+        "modern": 0.024050383466732377
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.886481830533814,
+      "domain_probability_modern": 0.0001251078487398478,
+      "model_score": 0.8040721604717196,
+      "calibrated_probability": 0.8913484393439272,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8040721604717196,
+        "modern": 0.024050383466732377
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/sd3.5/img_8455.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "ca1d9d7152f5856871b439071db536761141b50346ac8f10028ebd6ae269210e",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.536736757489928,
+      "domain_probability_modern": 0.05593265050369158,
+      "model_score": 0.7730736574640935,
+      "calibrated_probability": 0.8614106208902792,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7730736574640935,
+        "modern": 0.08171847593665184
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.536736757489928,
+      "domain_probability_modern": 0.05593265050369158,
+      "model_score": 0.7730736574640935,
+      "calibrated_probability": 0.8614106208902792,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7730736574640935,
+        "modern": 0.08171847593665184
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/amateurphoto-v6-forcu/img_2097.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "8382334cbb21fef7cce525b37352f118d9596e1786fd8e47af36c6ae3d083b08",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.9698950016149035,
+      "domain_probability_modern": 0.000674670061993479,
+      "model_score": 0.9584600477481173,
+      "calibrated_probability": 0.9907916043011988,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9584600477481173,
+        "modern": 0.26336362703079524
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.9698950016149035,
+      "domain_probability_modern": 0.000674670061993479,
+      "model_score": 0.9584600477481173,
+      "calibrated_probability": 0.9907916043011988,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9584600477481173,
+        "modern": 0.26336362703079524
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/Digicam/img_5148.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "01f2fb96311682b9c820c5a467f545d8cc4c25a16df8b35d49ba86540a182d8e",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.448869194169376,
+      "domain_probability_modern": 4.447956958623505e-05,
+      "model_score": 0.7996651399283539,
+      "calibrated_probability": 0.8872787699880799,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7996651399283539,
+        "modern": 0.012511990031270064
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.448869194169376,
+      "domain_probability_modern": 4.447956958623505e-05,
+      "model_score": 0.7996651399283539,
+      "calibrated_probability": 0.8872787699880799,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7996651399283539,
+        "modern": 0.012511990031270064
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/Digicam/img_5193.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "7fab83b3197ba00edef343a18367fd897abb9fa0c721b41b175dfe48b50dc051",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.8906621518947762,
+      "domain_probability_modern": 0.029976231788755102,
+      "model_score": 0.9285842814457873,
+      "calibrated_probability": 0.9786162313836189,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9285842814457873,
+        "modern": 0.2953443054294099
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.8906621518947762,
+      "domain_probability_modern": 0.029976231788755102,
+      "model_score": 0.9285842814457873,
+      "calibrated_probability": 0.9786162313836189,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9285842814457873,
+        "modern": 0.2953443054294099
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/sd3.5/img_3928.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "c8c94bbd1c67342f418a588d6c23a947913f41003c447ad2ca1074067aebc145",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.417883879329496,
+      "domain_probability_modern": 4.708757491041112e-05,
+      "model_score": 0.9962931643446626,
+      "calibrated_probability": 0.9997608080599326,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9962931643446626,
+        "modern": 0.07355732065970844
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.417883879329496,
+      "domain_probability_modern": 4.708757491041112e-05,
+      "model_score": 0.9962931643446626,
+      "calibrated_probability": 0.9997608080599326,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9962931643446626,
+        "modern": 0.07355732065970844
+      }
+    }
+  },
+  {
+    "path": "Human/1_fake/amateurphoto-v6-forcu/img_2150.jpg",
+    "label": 1,
+    "domain": "Human",
+    "sha256": "688e28970a88b45f0e1ba78c298b965b7b0b7b348fa1a98970b9b71ee2acf8d3",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.39155103594159,
+      "domain_probability_modern": 0.07182060705812382,
+      "model_score": 0.8253039619842709,
+      "calibrated_probability": 0.9100629192755891,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8253039619842709,
+        "modern": 0.42665534433099056
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.39155103594159,
+      "domain_probability_modern": 0.07182060705812382,
+      "model_score": 0.8253039619842709,
+      "calibrated_probability": 0.9100629192755891,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8253039619842709,
+        "modern": 0.42665534433099056
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/d1ef452d7c8be9d2da0fde824cb1db3bc90e488b8ef73c0b1394cb3cd586b964.jpg",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "e95b944d06b8466feaae9dc8a9952a10a2362260b6f3d92ed9b527f0435bf879",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.3657125062774744,
+      "domain_probability_modern": 0.0020466053451358187,
+      "model_score": 0.9941201606932639,
+      "calibrated_probability": 0.9995227906382689,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9941201606932639,
+        "modern": 0.0028232475258438542
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/316380369bc33b65a3618409be05a8fab7cc4980cb9b8313f45b360b28c60faf.jpg",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "0f6203ac794601151e006de5390010ea13640aa850f5d203812778a8ab1ade9c",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.5094370429831496,
+      "domain_probability_modern": 0.001572001170678161,
+      "model_score": 0.5578683893001979,
+      "calibrated_probability": 0.58578773943581,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5578683893001979,
+        "modern": 0.0023916814828653914
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/7fff420069bc32ccde591610f7b3228547d913fe99a0c4ce42eb90c14135c6e7.jpg",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "242da87a6e1d1ae9b2590dbe4d9d6a05ab8a0ca47bc45be6e6e259488770d4ea",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2766,
+        "height": 4141,
+        "max_side": 4141,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.5009088498305285,
+      "domain_probability_modern": 4.0420352544126564e-05,
+      "model_score": 0.9699778450069995,
+      "calibrated_probability": 0.9944046569885524,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9699778450069995,
+        "modern": 0.008520968541494207
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1368,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.7945081524237025,
+      "domain_probability_modern": 2.3557000346666487e-05,
+      "model_score": 0.9684839706323003,
+      "calibrated_probability": 0.9939734118962048,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9684839706323003,
+        "modern": 0.008187836973212455
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/a5c85ec768d2256c7136bf4e97c7b684af182cb1519fec4b6eb133473fe07a4f.jpg",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "00605dde42c565c810d282fb9406daa64cd0941e610f92b47bb9480e4a3a7749",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.9099851617037995,
+      "domain_probability_modern": 0.00011981620811450713,
+      "model_score": 0.9037559530542717,
+      "calibrated_probability": 0.9657220083162628,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9037559530542717,
+        "modern": 0.0022402284948683437
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/5abb216c51f9a7f6f02ab1dd266971e285ddc32f2d709162401d0370f9dfb527.png",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "d215438205cd3521e8f235dc198c938cb034f4665113acc4daae9acc8f94e648",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2560,
+        "height": 3840,
+        "max_side": 3840,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.405435612343218,
+      "domain_probability_modern": 7.659503623400294e-06,
+      "model_score": 0.9277051565056063,
+      "calibrated_probability": 0.9782011649466547,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9277051565056063,
+        "modern": 0.00034253816027611246
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.092830456790608,
+      "domain_probability_modern": 1.3610208558819674e-05,
+      "model_score": 0.9318147934615246,
+      "calibrated_probability": 0.980114580845997,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9318147934615246,
+        "modern": 0.00039307138336344265
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/4250f0f92f95c6629164ffabe3c81ad02f55b0b80e37bb706894860bcc9ea1ce.png",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "c9a1a497a0fbfe5608662b000fc8fe61c171ef24c1b4a4d51229c0010f2c6697",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "unknown",
+      "domain": "unknown",
+      "route_reason": "router_uncertain",
+      "domain_logit": 0.06471330765782213,
+      "domain_probability_modern": 0.5297167768863064,
+      "model_score": null,
+      "calibrated_probability": null,
+      "threshold": null,
+      "calibrated_threshold": null,
+      "calibration": null,
+      "decision": "abstain",
+      "abstain_reason": "unknown_domain",
+      "branch_scores": {
+        "legacy": 0.963779058904351,
+        "modern": 0.0010191184237318338
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/4a4d37bd5f689e10ee2c3907fd96d97af568f72e04a9512931dacfa63bee63f4.jpg",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "c80d1bf923d96c4d245c6d8504f923c2c9791054a948dcb085f2828a732b4543",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1638,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.134405982656423,
+      "domain_probability_modern": 7.930419364002474e-05,
+      "model_score": 0.3604473217601556,
+      "calibrated_probability": 0.29844296740285686,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.3604473217601556,
+        "modern": 0.0008235584105047491
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/baf1b254058103f6827465a22c5833c4139f314b73a6124ec4a83cf550af5e25.jpg",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "c59f0443eb3a4feadf33e33dd7b4434f7f7901aa0b9d93af79d74cce1ee3c5c9",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2000,
+        "height": 3000,
+        "max_side": 3000,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.0002914364122475,
+      "domain_probability_modern": 0.003999744456906393,
+      "model_score": 0.809394521579541,
+      "calibrated_probability": 0.8961792311354384,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.809394521579541,
+        "modern": 0.009869052479957185
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.9165405916233453,
+      "domain_probability_modern": 0.004662640735491498,
+      "model_score": 0.8053455974906119,
+      "calibrated_probability": 0.8925126671825135,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8053455974906119,
+        "modern": 0.008232576254809337
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/dfea13ba9b6ae143fceb8f680e959f7814f442a8c1acfcacf7e2694877c61c3a.png",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "82852bdb21ea44d287277f23d190edac31ff8dc1b670eefd30b8232c56144dab",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.9701061697547955,
+      "domain_probability_modern": 0.00010727647236549724,
+      "model_score": 0.881508431619096,
+      "calibrated_probability": 0.9521773068055625,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.881508431619096,
+        "modern": 0.0012380436531857684
+      }
+    }
+  },
+  {
+    "path": "Object/0_real/4b9a3990e79bf75b2a6fb7dd703b4c2ab3df3d5d3af574317cf53a6df8f93c39.jpg",
+    "label": 0,
+    "domain": "Object",
+    "sha256": "a248204cf7581348b356acabf48267847de4726144e858df6bc5fdb0a1481883",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.324376634683715,
+      "domain_probability_modern": 8.890763228049837e-06,
+      "model_score": 0.15332893943807016,
+      "calibrated_probability": 0.07263065938166158,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.15332893943807016,
+        "modern": 0.007720289052734182
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/amateurphoto-v6-forcu/img_2391.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "2d334bb71cff095db1a325e2ca35c31bfd4e79612441912f7171da0945637a3d",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.5421361831895375,
+      "domain_probability_modern": 0.0014803931198886418,
+      "model_score": 0.5241154462384038,
+      "calibrated_probability": 0.5359115601488316,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5241154462384038,
+        "modern": 0.014448708838193654
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.5421361831895375,
+      "domain_probability_modern": 0.0014803931198886418,
+      "model_score": 0.5241154462384038,
+      "calibrated_probability": 0.5359115601488316,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5241154462384038,
+        "modern": 0.014448708838193654
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/amateurphoto-v6-forcu/img_3966.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "024efe0b72485450c50a777f09c7ff32d17a465be7003c0c4ecaa57ae6c1b5d5",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.477921981456543,
+      "domain_probability_modern": 0.06192597122882507,
+      "model_score": 0.9169945722009016,
+      "calibrated_probability": 0.9728967349325908,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9169945722009016,
+        "modern": 0.014888730587615702
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.477921981456543,
+      "domain_probability_modern": 0.06192597122882507,
+      "model_score": 0.9169945722009016,
+      "calibrated_probability": 0.9728967349325908,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9169945722009016,
+        "modern": 0.014888730587615702
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/sd3.5/img_6964.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "44ccf3fb85574b5e1fdfaaa1f39df74f23e26ff64d8040081d4f6191e9d6b600",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.2349530314530064,
+      "domain_probability_modern": 0.016141880393668828,
+      "model_score": 0.6243181559428448,
+      "calibrated_probability": 0.6807200836651375,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6243181559428448,
+        "modern": 0.025593627117381192
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.2349530314530064,
+      "domain_probability_modern": 0.016141880393668828,
+      "model_score": 0.6243181559428448,
+      "calibrated_probability": 0.6807200836651375,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6243181559428448,
+        "modern": 0.025593627117381192
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/Flux_xhs_v2/img_1171.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "7c3bab1222a896b9025b951027b8c09949ba4a24cbff68132f36b5348102544d",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.311589782403338,
+      "domain_probability_modern": 0.0003600216028159993,
+      "model_score": 0.4686560642821561,
+      "calibrated_probability": 0.4533545777997222,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.4686560642821561,
+        "modern": 0.03953631135289593
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.311589782403338,
+      "domain_probability_modern": 0.0003600216028159993,
+      "model_score": 0.4686560642821561,
+      "calibrated_probability": 0.4533545777997222,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.4686560642821561,
+        "modern": 0.03953631135289593
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/sd3.5/img_1870.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "f85e30e1b92907ee06e24b7e5d10d26c35308bcd875168812702af498a51a6fd",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.405320887988246,
+      "domain_probability_modern": 7.661119763395505e-06,
+      "model_score": 0.9738325831371764,
+      "calibrated_probability": 0.9954630610332913,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9738325831371764,
+        "modern": 0.7016169479353374
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.405320887988246,
+      "domain_probability_modern": 7.661119763395505e-06,
+      "model_score": 0.9738325831371764,
+      "calibrated_probability": 0.9954630610332913,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9738325831371764,
+        "modern": 0.7016169479353374
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/amateurphoto-v6-forcu/img_3476.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "6203795a56822d6970f5746e43e5f0d8f00ce43b6a83edb31a9ff56d138996f7",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.993108384816713,
+      "domain_probability_modern": 0.00010283367432967738,
+      "model_score": 0.7536898182974214,
+      "calibrated_probability": 0.841179390227035,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7536898182974214,
+        "modern": 0.011897202161247048
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.993108384816713,
+      "domain_probability_modern": 0.00010283367432967738,
+      "model_score": 0.7536898182974214,
+      "calibrated_probability": 0.841179390227035,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7536898182974214,
+        "modern": 0.011897202161247048
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/Digicam/img_4487.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "5b2852d7e2721a8257fc02276f911fc88f3b99883a1959cdb5178e44ed05dba1",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.905207979010287,
+      "domain_probability_modern": 0.000759832168477412,
+      "model_score": 0.35988687823454557,
+      "calibrated_probability": 0.2976845325194572,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.35988687823454557,
+        "modern": 0.27576477137500033
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.905207979010287,
+      "domain_probability_modern": 0.000759832168477412,
+      "model_score": 0.35988687823454557,
+      "calibrated_probability": 0.2976845325194572,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.35988687823454557,
+        "modern": 0.27576477137500033
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/amateurphoto-v6-forcu/img_2903.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "283d4ada2d4d06e9f1c833fa35ea3873618fe1a6909eb29ab9a9df0aafadeb9f",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.736289547667772,
+      "domain_probability_modern": 0.000164899965257839,
+      "model_score": 0.625944684286454,
+      "calibrated_probability": 0.682964416048341,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.625944684286454,
+        "modern": 0.013018630810991963
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.736289547667772,
+      "domain_probability_modern": 0.000164899965257839,
+      "model_score": 0.625944684286454,
+      "calibrated_probability": 0.682964416048341,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.625944684286454,
+        "modern": 0.013018630810991963
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/Digicam/img_4701.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "d4d8faac20df91eb938b0fc0c715218d77c16940ada71b81ac820d73ee869710",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.308288668666026,
+      "domain_probability_modern": 0.00036221304926542183,
+      "model_score": 0.41746129277427746,
+      "calibrated_probability": 0.3783256065762777,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.41746129277427746,
+        "modern": 0.07881064811742115
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.308288668666026,
+      "domain_probability_modern": 0.00036221304926542183,
+      "model_score": 0.41746129277427746,
+      "calibrated_probability": 0.3783256065762777,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.41746129277427746,
+        "modern": 0.07881064811742115
+      }
+    }
+  },
+  {
+    "path": "Object/1_fake/Flux_xhs_v2/img_145.jpg",
+    "label": 1,
+    "domain": "Object",
+    "sha256": "2f62f06a9890820ef3e20e07245c15c4e80450924e22fa98e5e96c96e73e9928",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.7148175845802682,
+      "domain_probability_modern": 0.006742679100895234,
+      "model_score": 0.23417583295371178,
+      "calibrated_probability": 0.1460231690304089,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.23417583295371178,
+        "modern": 0.003463858182443217
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.7148175845802682,
+      "domain_probability_modern": 0.006742679100895234,
+      "model_score": 0.23417583295371178,
+      "calibrated_probability": 0.1460231690304089,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.23417583295371178,
+        "modern": 0.003463858182443217
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/0582e62033d5087ae6872f4f15156d843f8ee00b6c750827c7d09fb28c680d1a.png",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "635421533be7a39884c4da93319bbf458699686c315e839f95d2ced71214d46c",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.259172870305799,
+      "domain_probability_modern": 1.0023387148876073e-05,
+      "model_score": 0.43426811306346774,
+      "calibrated_probability": 0.40270868370471796,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.43426811306346774,
+        "modern": 0.034167757979363854
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/3fbf5afd6a178668aecc5e0d83050fe4660069ae43ae2e5d8791932adc4481ba.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "5df8650afcdceeb493efd207ee4a9a4c8b9ccc83ee37fee9cd25ab9f42b7e5f0",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2169,
+        "height": 3253,
+        "max_side": 3253,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.366558922038048,
+      "domain_probability_modern": 0.0020434286775533757,
+      "model_score": 0.3180806477665367,
+      "calibrated_probability": 0.24292438379037046,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.3180806477665367,
+        "modern": 0.00018835453534734133
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1366,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.5841274174919255,
+      "domain_probability_modern": 0.0013705280188029377,
+      "model_score": 0.3021764398872735,
+      "calibrated_probability": 0.22312723068936627,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.3021764398872735,
+        "modern": 0.00019299954101939054
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/724ed4f5bf25f458dbeb70ad4c26b21d25c1b4032196457c34b84c2dbef29427.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "342b9f76d83e550b2d40d18f599f221d588dbfb99a7a3db6773ab84facbe3de1",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 3024,
+        "height": 4032,
+        "max_side": 4032,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.617723090927576,
+      "domain_probability_modern": 0.0002050680366146969,
+      "model_score": 0.9313147670479887,
+      "calibrated_probability": 0.9798854394533271,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9313147670479887,
+        "modern": 0.009786371652797325
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1536,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.3980148116599365,
+      "domain_probability_modern": 0.00030713330124362023,
+      "model_score": 0.9302213304034389,
+      "calibrated_probability": 0.9793808125588938,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9302213304034389,
+        "modern": 0.00860470434309097
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/664c91cfe1eafdb54f114a9eab2daf688a66f559098f5fef773a7b192061b32a.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "f70073406715364597c21607484de83afcdc698686add0545a1c9c47d832fed4",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1379,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.427742318367582,
+      "domain_probability_modern": 0.0002907981843176093,
+      "model_score": 0.9573538633597511,
+      "calibrated_probability": 0.9904109085941233,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9573538633597511,
+        "modern": 0.0039724731869822975
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/57fd2485aebd25e46af737f47d0fea7a8783b9733977f471babfa8a119895100.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "9c2997dbb7a41e5dec342431495912b8cd92348bac3f1a7e42edb4a2d79be9dc",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.090939566955032,
+      "domain_probability_modern": 0.0005401021192121133,
+      "model_score": 0.5823539360764218,
+      "calibrated_probability": 0.6214080114767281,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5823539360764218,
+        "modern": 0.0006669609968518988
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/68caf29adff29f309cbe2c9fa41ecbba859ce4b4e9dcad282af1dde285cc8241.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "573fd3aa0dde0678dc97cab315d6962670fc9abfe02779306e6b01925442a977",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.957548796583102,
+      "domain_probability_modern": 0.00010978235115876922,
+      "model_score": 0.6700970398767582,
+      "calibrated_probability": 0.7419730099671121,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6700970398767582,
+        "modern": 0.005248691013808026
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/584203b0b0dc2a42e0db79152714f7db12459db60937d072d8ab9cf595d2508e.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "92929b04474a4bdb66027bb4f00e2624230d70025fdc4a077c0de88492af3c22",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 4653,
+        "height": 3106,
+        "max_side": 4653,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "unknown",
+      "domain": "unknown",
+      "route_reason": "router_uncertain",
+      "domain_logit": -0.9875949734021381,
+      "domain_probability_modern": 0.13989276225611838,
+      "model_score": null,
+      "calibrated_probability": null,
+      "threshold": null,
+      "calibrated_threshold": null,
+      "calibration": null,
+      "decision": "abstain",
+      "abstain_reason": "unknown_domain",
+      "branch_scores": {
+        "legacy": 0.9864847271868411,
+        "modern": 0.005695128576078419
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1367,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -1.3168261317633139,
+      "domain_probability_modern": 0.08153773087240902,
+      "model_score": 0.9880969098405373,
+      "calibrated_probability": 0.9986234151261437,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9880969098405373,
+        "modern": 0.005711892421937561
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/8929d44066e664c75b6d0ac6ea2eedc3d88431a9359954add466485bc0198b31.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "f88c5ad1900ca0278ac570891a993f3689fa0c1f4142d12ef272b852d12973de",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2432,
+        "height": 3648,
+        "max_side": 3648,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.007386015641206,
+      "domain_probability_modern": 0.00010016903034682698,
+      "model_score": 0.6338820322253886,
+      "calibrated_probability": 0.6938500491891146,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6338820322253886,
+        "modern": 0.0025312064576769448
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.0216665449424625,
+      "domain_probability_modern": 9.757290630103339e-05,
+      "model_score": 0.6213767185742404,
+      "calibrated_probability": 0.6766499587231896,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6213767185742404,
+        "modern": 0.002439423495739755
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/71f3f718647dcdfce1c40e45c63f80602c6d808f693db5adbf6acbebe33da244.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "4c661e8bfcccdee85f868eab9b03505e90a52e8448616484428bca7029d10e6c",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 2048,
+        "height": 1365,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.220830099094653,
+      "domain_probability_modern": 6.765148182319196e-05,
+      "model_score": 0.6467335973134051,
+      "calibrated_probability": 0.7112291746784014,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6467335973134051,
+        "modern": 0.0004417089623801696
+      }
+    }
+  },
+  {
+    "path": "Scene/0_real/9b4ecf9a91814f2ae8408538e5e7858362aaae990e3abb8de96960d5b18b3efa.jpg",
+    "label": 0,
+    "domain": "Scene",
+    "sha256": "c06e0cf4df8e8dffcfb246e32ce76147e09fae08474b864fbe9d312ffb01caa5",
+    "original": null,
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1365,
+        "height": 2048,
+        "max_side": 2048,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.4788458801060695,
+      "domain_probability_modern": 6.692229840501602e-06,
+      "model_score": 0.5949451088008691,
+      "calibrated_probability": 0.6394647580550615,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.5949451088008691,
+        "modern": 0.000623957477492677
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/realistic_photography_v1/img_6961.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "1f63df9d7b4a2b5fccb9ddd05f0474c403c87d618ed2f48b7ada8674ed8fcd7c",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.824262550784439,
+      "domain_probability_modern": 3.5456843731555027e-06,
+      "model_score": 0.39498769911475107,
+      "calibrated_probability": 0.34624923058500834,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.39498769911475107,
+        "modern": 0.003249042810568231
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.824262550784439,
+      "domain_probability_modern": 3.5456843731555027e-06,
+      "model_score": 0.39498769911475107,
+      "calibrated_probability": 0.34624923058500834,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.39498769911475107,
+        "modern": 0.003249042810568231
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/Flux_xhs_v2/img_698.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "144d2702c8ffb078092da96f5e5199f7e2012ed33d9fd64cdce6cb74a0ce6ef7",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.9829251309443054,
+      "domain_probability_modern": 0.000658706078251067,
+      "model_score": 0.885221724226066,
+      "calibrated_probability": 0.9545651116171897,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.885221724226066,
+        "modern": 0.004117569052339974
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.9829251309443054,
+      "domain_probability_modern": 0.000658706078251067,
+      "model_score": 0.885221724226066,
+      "calibrated_probability": 0.9545651116171897,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.885221724226066,
+        "modern": 0.004117569052339974
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/amateurphoto-v6-forcu/img_3194.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "920b03cf8a93d2a9ee472d6d786f830dd80c258d53fe6a11f18aae9b902b244f",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.7526749532723302,
+      "domain_probability_modern": 0.0010056192969507497,
+      "model_score": 0.4622980427701734,
+      "calibrated_probability": 0.44393277408203996,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.4622980427701734,
+        "modern": 0.0027975276250531
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.7526749532723302,
+      "domain_probability_modern": 0.0010056192969507497,
+      "model_score": 0.4622980427701734,
+      "calibrated_probability": 0.44393277408203996,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.4622980427701734,
+        "modern": 0.0027975276250531
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/Flux_xhs_v2/img_541.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "ae5a58cfabced07fb2c6f65cd8e10b2da69829d86c302751f7104e12dcb9041c",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.518444864898832,
+      "domain_probability_modern": 0.00024613317900599465,
+      "model_score": 0.7056123643826706,
+      "calibrated_probability": 0.7863400175983684,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7056123643826706,
+        "modern": 0.006920946246859866
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.518444864898832,
+      "domain_probability_modern": 0.00024613317900599465,
+      "model_score": 0.7056123643826706,
+      "calibrated_probability": 0.7863400175983684,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7056123643826706,
+        "modern": 0.006920946246859866
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/Flux_xhs_v2/img_437.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "6218f324a6bff74236460a48deb17e6b542c639579793583b1598c56bd9069be",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.5015639448539493,
+      "domain_probability_modern": 0.0015948905144511573,
+      "model_score": 0.48682158942275167,
+      "calibrated_probability": 0.48036230542676195,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.48682158942275167,
+        "modern": 0.0007403947236785429
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -3.5015639448539493,
+      "domain_probability_modern": 0.0015948905144511573,
+      "model_score": 0.48682158942275167,
+      "calibrated_probability": 0.48036230542676195,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.48682158942275167,
+        "modern": 0.0007403947236785429
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/Flux_xhs_v2/img_1014.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "59a31ec2f0000c5559eb1f8fa8e02874648354b9d9a31eacc4909e2fb2912f8c",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.077818375657472,
+      "domain_probability_modern": 1.3991176516391256e-05,
+      "model_score": 0.8305092433772925,
+      "calibrated_probability": 0.914421950028822,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8305092433772925,
+        "modern": 0.26031156709605774
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.077818375657472,
+      "domain_probability_modern": 1.3991176516391256e-05,
+      "model_score": 0.8305092433772925,
+      "calibrated_probability": 0.914421950028822,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8305092433772925,
+        "modern": 0.26031156709605774
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/Flux_xhs_v2/img_61.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "7d2cd4ba6744bb5fe9b4af37482e46fa3a9c86bc7b76256319c1dfd278095363",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.684214243120075,
+      "domain_probability_modern": 0.00018146968285229852,
+      "model_score": 0.10043822703706573,
+      "calibrated_probability": 0.036690465624870744,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.10043822703706573,
+        "modern": 0.006423796668612813
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -4.684214243120075,
+      "domain_probability_modern": 0.00018146968285229852,
+      "model_score": 0.10043822703706573,
+      "calibrated_probability": 0.036690465624870744,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.10043822703706573,
+        "modern": 0.006423796668612813
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/sd3.5/img_1189.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "9e18687a69f22335186b94ea67866367797b290d3040e61492d86dbabc40268e",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.058575784213065,
+      "domain_probability_modern": 1.4495139444499378e-05,
+      "model_score": 0.8615486508093738,
+      "calibrated_probability": 0.9384896229746729,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8615486508093738,
+        "modern": 0.6924214961102789
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.058575784213065,
+      "domain_probability_modern": 1.4495139444499378e-05,
+      "model_score": 0.8615486508093738,
+      "calibrated_probability": 0.9384896229746729,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.8615486508093738,
+        "modern": 0.6924214961102789
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/ultrarealisticFinetune_v4/img_8560.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "8b2c560a7e3e0b5f8183826fe0b68c23ea80dcc35c438a39829e433f9a420b27",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.1771505965164675,
+      "domain_probability_modern": 1.165526360968885e-05,
+      "model_score": 0.7259893939628375,
+      "calibrated_probability": 0.8103610280314179,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7259893939628375,
+        "modern": 0.01398358063463559
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -6.1771505965164675,
+      "domain_probability_modern": 1.165526360968885e-05,
+      "model_score": 0.7259893939628375,
+      "calibrated_probability": 0.8103610280314179,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.7259893939628375,
+        "modern": 0.01398358063463559
+      }
+    }
+  },
+  {
+    "path": "Scene/1_fake/realistic_photography_v1/img_6487.jpg",
+    "label": 1,
+    "domain": "Scene",
+    "sha256": "2997a49d4c05e8a05becec3fe892c5aa83cafb1dc16354475e6471442dbb7ad0",
+    "original": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.8001300823015787,
+      "domain_probability_modern": 0.005769282470949384,
+      "model_score": 0.9714535210885376,
+      "calibrated_probability": 0.9948192070384244,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9714535210885376,
+        "modern": 0.019161069709230313
+      }
+    },
+    "normalized": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 1024,
+        "height": 1024,
+        "max_side": 1024,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -2.8001300823015787,
+      "domain_probability_modern": 0.005769282470949384,
+      "model_score": 0.9714535210885376,
+      "calibrated_probability": 0.9948192070384244,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9714535210885376,
+        "modern": 0.019161069709230313
+      }
+    }
+  }
+]

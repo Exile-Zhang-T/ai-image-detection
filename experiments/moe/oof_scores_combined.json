@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "clip": {
+      "path": "artifacts/models/moe_clip_expert_v1.npz",
+      "sha256": "5d2b02ff23f0fc1476647a041e0451a8a91ea499b72f5aaa15ccbf2f8789afb5"
+    },
+    "dino": {
+      "path": "artifacts/models/moe_dino_expert_v1.npz",
+      "sha256": "4e143f600c218ceadbfda3ca9a6c4c16153093e5dc8f6242c87b1f96f3e5f5ce"
+    },
+    "oof_npz": {
+      "path": "experiments/moe/oof_scores_combined.npz",
+      "sha256": "fe8106e84ffcdbbd7bcbc617169631095931835d2fdd6a41e9b7bfd51294979a"
+    }
+  },
+  "expert_protocol": "one globally shared CLIP probe and one globally shared DINOv2 mean-token probe, both fitted with domain-balanced weights",
+  "openfake_fold_protocol": "stratified",
+  "row_counts": {
+    "non_test": 27992,
+    "openfake": 2500,
+    "wildfake": 25492
+  },
+  "schema_version": 1,
+  "sources": {
+    "openfake_quality": null,
+    "wildfake_quality": null
+  },
+  "test_rows_used": false,
+  "wildfake_fold_protocol": "group"
+}

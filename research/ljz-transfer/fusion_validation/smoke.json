@@ -1,0 +1,76 @@
+[
+  {
+    "file": "real_imagenet_sample.png",
+    "result": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 256,
+        "height": 256,
+        "max_side": 256,
+        "format": "PNG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.244755693888907,
+      "domain_probability_modern": 6.473960535804195e-05,
+      "model_score": 0.6548324778605025,
+      "calibrated_probability": 0.7220155227678472,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "real",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.6548324778605025,
+        "modern": 0.0015804397928274206
+      }
+    },
+    "fusion_score": 0.05195320620915252,
+    "fusion_decision": "real"
+  },
+  {
+    "file": "ai_biggan_sample.jpg",
+    "result": {
+      "schema_version": 1,
+      "system_version": "routed-detector-v1",
+      "input": {
+        "width": 256,
+        "height": 256,
+        "max_side": 256,
+        "format": "JPEG"
+      },
+      "branch_versions": {
+        "legacy": "wildfake-clipdino-mean-latefusion-v1",
+        "modern": "openfake-modern-clip-v1",
+        "specialist": "cifake32-clipdino-specialist-v1",
+        "router": "domain-router-legacy-vs-modern-v1"
+      },
+      "route": "legacy",
+      "domain": "legacy",
+      "route_reason": "router_legacy",
+      "domain_logit": -5.129946199935924,
+      "domain_probability_modern": 7.99572302386467e-05,
+      "model_score": 0.9898695580799158,
+      "calibrated_probability": 0.9989200948994276,
+      "threshold": 0.8605600703803945,
+      "calibrated_threshold": 0.9377747767771173,
+      "calibration": "temperature",
+      "decision": "ai",
+      "abstain_reason": null,
+      "branch_scores": {
+        "legacy": 0.9898695580799158,
+        "modern": 0.01063007291964199
+      }
+    },
+    "fusion_score": 0.5060805729196193,
+    "fusion_decision": "real"
+  }
+]

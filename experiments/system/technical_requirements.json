@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "purpose": "Topic-6 technical-requirements evidence table; no model retraining.",
+  "system_eval": [
+    {
+      "name": "WildFake test (legacy)",
+      "n": 4508,
+      "coverage": 0.985581188997338,
+      "auroc_branch": 0.976056857459583,
+      "precision": 0.9933774834437086,
+      "recall": 0.6813417190775681,
+      "f1": 0.8082901554404145,
+      "pr_auc": 0.9867306086986535
+    },
+    {
+      "name": "OpenFakeTiny core_test (modern)",
+      "n": 1250,
+      "coverage": 0.9456,
+      "auroc_branch": 0.9631553735055808,
+      "precision": 0.9771863117870723,
+      "recall": 0.4269102990033223,
+      "f1": 0.5942196531791908,
+      "pr_auc": 0.9524511733467754
+    },
+    {
+      "name": "OpenFakeTiny Reddit (external)",
+      "n": 1250,
+      "coverage": 0.9696,
+      "auroc_branch": 0.8313213981244671,
+      "precision": 0.993485342019544,
+      "recall": 0.3065326633165829,
+      "f1": 0.46850998463901694,
+      "pr_auc": 0.9597780528575354
+    }
+  ],
+  "external": {
+    "cifake_legacy_fusion": {
+      "confusion": {
+        "true_positive": 9077,
+        "false_positive": 8840,
+        "false_negative": 923,
+        "true_negative": 1160
+      },
+      "precision": 0.5066138304403639,
+      "recall": 0.9077,
+      "f1": 0.6502847727191317
+    },
+    "cifake_specialist_fusion": {
+      "confusion": {
+        "true_positive": 8643,
+        "false_positive": 97,
+        "false_negative": 979,
+        "true_negative": 9903
+      },
+      "precision": 0.9889016018306637,
+      "recall": 0.8982540012471419,
+      "f1": 0.9414007188759395
+    },
+    "synthbuster_legacy_fusion": {
+      "confusion": {
+        "true_positive": 908,
+        "false_positive": 21,
+        "false_negative": 1692,
+        "true_negative": 179
+      },
+      "precision": 0.9773950484391819,
+      "recall": 0.34923076923076923,
+      "f1": 0.5145933692264097
+    },
+    "synthbuster_system": {
+      "n": 2800,
+      "coverage": 0.9789285714285715,
+      "abstain_rate": 0.02107142857142852,
+      "route_legacy": 0.9767857142857143,
+      "route_modern": 0.002142857142857143,
+      "route_unknown": 0.02107142857142857,
+      "confusion_covered": {
+        "tp": 875,
+        "fp": 21,
+        "fn": 1667,
+        "tn": 178
+      },
+      "precision": 0.9765625,
+      "recall": 0.34421715184893786,
+      "f1": 0.5090168702734148
+    }
+  },
+  "synthbuster_modern": {
+    "n": 2800,
+    "auroc": 0.8085192307692308,
+    "tpr_at_1pct_fpr": 0.14115384615384616,
+    "mean_real_score": 0.008378756746696291,
+    "mean_fake_score": 0.0915771635407951,
+    "threshold": 0.8991424286111647,
+    "tpr_at_threshold": 0.013076923076923076,
+    "fpr_at_threshold": 0.0
+  },
+  "degradation": {
+    "biggan": {
+      "clean": {
+        "auroc": 0.994965625,
+        "delta_vs_clean": 0.0
+      },
+      "jpeg70": {
+        "auroc": 0.9954125,
+        "delta_vs_clean": 0.00044687500000006875
+      },
+      "down0.5": {
+        "auroc": 0.9937875,
+        "delta_vs_clean": -0.0011781249999999188
+      },
+      "blur": {
+        "auroc": 0.9909875,
+        "delta_vs_clean": -0.0039781249999999435
+      },
+      "noise": {
+        "auroc": 0.9943249999999999,
+        "delta_vs_clean": -0.0006406250000000613
+      }
+    },
+    "adm": {
+      "clean": {
+        "auroc": 0.8052750000000001,
+        "delta_vs_clean": 0.0
+      },
+      "jpeg70": {
+        "auroc": 0.8113375,
+        "delta_vs_clean": 0.006062499999999971
+      },
+      "down0.5": {
+        "auroc": 0.83499375,
+        "delta_vs_clean": 0.029718749999999905
+      },
+      "blur": {
+        "auroc": 0.83173125,
+        "delta_vs_clean": 0.02645624999999996
+      },
+      "noise": {
+        "auroc": 0.8050624999999999,
+        "delta_vs_clean": -0.00021250000000017089
+      }
+    },
+    "glide": {
+      "clean": {
+        "auroc": 0.9089,
+        "delta_vs_clean": 0.0
+      },
+      "jpeg70": {
+        "auroc": 0.9162187499999999,
+        "delta_vs_clean": 0.0073187499999998185
+      },
+      "down0.5": {
+        "auroc": 0.902675,
+        "delta_vs_clean": -0.006225000000000036
+      },
+      "blur": {
+        "auroc": 0.8967687500000001,
+        "delta_vs_clean": -0.012131249999999927
+      },
+      "noise": {
+        "auroc": 0.9205000000000001,
+        "delta_vs_clean": 0.011600000000000055
+      }
+    }
+  },
+  "unseen": {
+    "modern_new_family": {
+      "auroc": 0.9084,
+      "tpr_at_1pct": 0.3667,
+      "source": "experiments/system/openfake_modern_branch_5seed.json"
+    },
+    "synthbuster_modern": {
+      "auroc": 0.8085192307692308,
+      "tpr_at_1pct": 0.14115384615384616
+    },
+    "target_adaptation_heldout_generator": {
+      "target_fpr": 0.05,
+      "test_tpr": 0.411,
+      "test_fpr": 0.04,
+      "source": "experiments/system/synthbuster_target_adaptation.json"
+    }
+  },
+  "requirements": {
+    "input_jpeg_png_varied": "met",
+    "binary_ai_real_confidence": "partial: specialist confidence currently unavailable",
+    "robust_multi_generator": "partial: modern 0.959, Synthbuster 0.682, third-domain routing fails",
+    "diverse_eval_metrics": "met",
+    "heldout_high_performance": "met on covered domains; precision/recall now reported",
+    "unseen_emerging": "partial",
+    "real_world_perturbations": "partial: legacy/old-baseline degradation only"
+  },
+  "claim_boundary": [
+    "Perturbation results in experiments/degradation.json use the old DINO patch-std fusion, not the final mean-token system.",
+    "Synthbuster was inspected during diagnosis; it is a secondary check, not an untouched benchmark.",
+    "The specialist confidence field is currently unavailable; this table does not change the system artifact."
+  ]
+}

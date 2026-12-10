@@ -22,7 +22,8 @@ from typing import Callable, Mapping
 import numpy as np
 from PIL import Image
 
-from .inference import late_fusion_score, load_model_bundle
+from .adaptation import TargetProfile, TargetSelector
+from .inference import branch_probabilities, late_fusion_score, load_model_bundle
 from .model_runner import FrozenDetector
 
 
@@ -287,6 +288,8 @@ class SystemDetector:
         device: str | None = None,
         allow_download: bool = False,
         abstain_margin: float = 0.0,
+        target_selector: TargetSelector | None = None,
+        registered_target_profile: TargetProfile | None = None,
     ):
         self.legacy_bundle = (
             dict(legacy_bundle)
@@ -316,6 +319,12 @@ class SystemDetector:
         if not 0.0 <= abstain_margin < 0.5:
             raise ValueError("abstain_margin must be in [0, 0.5)")
         self.abstain_margin = float(abstain_margin)
+        if (target_selector is None) != (registered_target_profile is None):
+            raise ValueError(
+                "target_selector and registered_target_profile must be supplied together"
+            )
+        self.target_selector = target_selector
+        self.registered_target_profile = registered_target_profile
         self._feature_detector = FrozenDetector(
             self.legacy_bundle,
             feature_extractor=feature_extractor,
@@ -346,7 +355,30 @@ class SystemDetector:
         except Exception as exc:
             raise ValueError(f"cannot read image: {path}") from exc
 
-    def predict(self, image_path: str | Path) -> dict:
+    def _target_branch_scores(
+        self,
+        clip_features: np.ndarray,
+        dino_features: np.ndarray,
+        legacy_score: float,
+        modern_score: float,
+    ) -> dict[str, float]:
+        p_clip, _ = branch_probabilities(
+            self.legacy_bundle,
+            clip_features=clip_features,
+            dino_features=dino_features,
+        )
+        return {
+            "legacy_fusion": legacy_score,
+            "legacy_clip": float(p_clip[0]),
+            "modern_clip": modern_score,
+        }
+
+    def predict(
+        self,
+        image_path: str | Path,
+        *,
+        target_profile: TargetProfile | None = None,
+    ) -> dict:
         width, height, image_format = self._validate_image(image_path)
         clip_features, dino_features = self._feature_detector.extract_features(image_path)
         return self.predict_features(
@@ -355,6 +387,7 @@ class SystemDetector:
             width=width,
             height=height,
             image_format=image_format,
+            target_profile=target_profile,
         )
 
     def predict_features(
@@ -365,6 +398,7 @@ class SystemDetector:
         width: int,
         height: int,
         image_format: str = "unknown",
+        target_profile: TargetProfile | None = None,
     ) -> dict:
         if width <= 0 or height <= 0:
             raise ValueError("image dimensions must be positive")
@@ -407,6 +441,75 @@ class SystemDetector:
                 "router": self.router.model_version,
             },
         }
+        if self.target_selector is not None:
+            common["selector_probability"] = self.target_selector.target_probability(
+                clip_features
+            )
+            common["branch_versions"]["target_selector"] = (
+                self.target_selector.selector_version
+            )
+            common["target_selector"] = self.target_selector.to_dict()
+
+        profile = target_profile
+        route_reason = "declared_target_profile"
+        if profile is None and self.target_selector is not None:
+            choice = self.target_selector.choose(clip_features)
+            if choice == "target":
+                profile = self.registered_target_profile
+                route_reason = "selector_target"
+            elif choice == "uncertain":
+                target_scores = self._target_branch_scores(
+                    clip_features, dino_features, legacy_score, modern_score
+                )
+                return {
+                    **common,
+                    "route": "target_uncertain",
+                    "domain": "unknown",
+                    "route_reason": "selector_uncertain",
+                    "domain_logit": None,
+                    "domain_probability_modern": None,
+                    "model_score": None,
+                    "calibrated_probability": None,
+                    "threshold": None,
+                    "calibrated_threshold": None,
+                    "calibration": None,
+                    "decision": "abstain",
+                    "abstain_reason": "target_domain_uncertain",
+                    "branch_scores": target_scores,
+                    "target_profile": (
+                        self.registered_target_profile.to_dict()
+                        if self.registered_target_profile is not None
+                        else None
+                    ),
+                }
+
+        if profile is not None:
+            target_scores = self._target_branch_scores(
+                clip_features, dino_features, legacy_score, modern_score
+            )
+            if profile.branch not in target_scores:
+                raise ValueError(
+                    f"target profile branch {profile.branch!r} is not a candidate"
+                )
+            raw_score = float(target_scores[profile.branch])
+            applied = profile.apply(raw_score)
+            return {
+                **common,
+                "route": "target_profile",
+                "domain": profile.domain,
+                "route_reason": route_reason,
+                "domain_logit": None,
+                "domain_probability_modern": None,
+                "model_score": raw_score,
+                "calibrated_probability": applied["calibrated_probability"],
+                "threshold": applied["threshold"],
+                "calibrated_threshold": applied["calibrated_threshold"],
+                "calibration": "platt",
+                "decision": applied["decision"],
+                "abstain_reason": None,
+                "branch_scores": target_scores,
+                "target_profile": profile.to_dict(),
+            }
 
         if max_side <= 32:
             specialist_score = float(
@@ -419,6 +522,25 @@ class SystemDetector:
             specialist_threshold = float(
                 np.asarray(self.specialist_bundle["threshold"]).reshape(())
             )
+            specialist_temperature = None
+            if "temperature" in self.specialist_bundle:
+                specialist_temperature = float(
+                    np.asarray(self.specialist_bundle["temperature"]).reshape(())
+                )
+                if not np.isfinite(specialist_temperature) or specialist_temperature <= 0:
+                    raise ValueError("specialist temperature must be positive and finite")
+            if specialist_temperature is None:
+                calibrated_probability = None
+                calibrated_threshold = None
+                calibration_name = "unavailable"
+            else:
+                calibrated_probability = float(
+                    _sigmoid(_logit(np.asarray(specialist_score)) / specialist_temperature)
+                )
+                calibrated_threshold = float(
+                    _sigmoid(_logit(np.asarray(specialist_threshold)) / specialist_temperature)
+                )
+                calibration_name = "temperature"
             branch_scores["specialist"] = specialist_score
             return {
                 **common,
@@ -428,10 +550,10 @@ class SystemDetector:
                 "domain_logit": None,
                 "domain_probability_modern": None,
                 "model_score": specialist_score,
-                "calibrated_probability": None,
+                "calibrated_probability": calibrated_probability,
                 "threshold": specialist_threshold,
-                "calibrated_threshold": None,
-                "calibration": "unavailable",
+                "calibrated_threshold": calibrated_threshold,
+                "calibration": calibration_name,
                 "decision": binary_decision(specialist_score, specialist_threshold),
                 "abstain_reason": None,
                 "branch_scores": branch_scores,

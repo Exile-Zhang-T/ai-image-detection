@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -136,6 +136,21 @@ def summarize_domain(
     accuracy = (
         float(np.mean(predicted_ai == labels_covered)) if covered.any() else None
     )
+    tp = int(np.sum((predicted_ai == 1) & (labels_covered == 1)))
+    fp = int(np.sum((predicted_ai == 1) & (labels_covered == 0)))
+    fn = int(np.sum((predicted_ai == 0) & (labels_covered == 1)))
+    tn = int(np.sum((predicted_ai == 0) & (labels_covered == 0)))
+    precision = float(tp / (tp + fp)) if tp + fp else None
+    recall = float(tp / (tp + fn)) if tp + fn else None
+    f1 = (
+        float(2 * precision * recall / (precision + recall))
+        if precision is not None and recall is not None and precision + recall > 0
+        else None
+    )
+    scores_covered = np.asarray(
+        [value for value, keep in zip(scores, covered) if keep], dtype=np.float64
+    )
+    pr_auc = float(average_precision_score(labels_covered, scores_covered)) if covered.any() else None
     calibrated_covered = np.asarray(
         [value for value, keep in zip(calibrated, covered) if keep], dtype=np.float64
     )
@@ -158,6 +173,11 @@ def summarize_domain(
         "accuracy_covered": accuracy,
         "tpr_at_branch_threshold_covered": tpr,
         "fpr_at_branch_threshold_covered": fpr,
+        "precision_at_branch_threshold_covered": precision,
+        "recall_at_branch_threshold_covered": recall,
+        "f1_at_branch_threshold_covered": f1,
+        "pr_auc_covered": pr_auc,
+        "confusion_covered": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
         "ece_calibrated_covered": (
             float(ece(labels_covered, calibrated_covered)) if covered.any() else None
         ),

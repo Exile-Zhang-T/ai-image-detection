@@ -1,0 +1,485 @@
+% CVPR 2026 style report for MAIE5421 / ARIN5201 -- final v2 system report.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{cvpr}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\title{From 0.99 to ``I Don't Know'':\\A Routed, Calibrated System for AI-Generated Image Detection}
+
+\author{Jiacheng Bao \quad Jinzhang Li \quad Bingkun Zhang \quad Jintong Zhang \quad Yiran Zong\\
+Hong Kong University of Science and Technology\\
+MAIE5421 / ARIN5201 --- Computer Vision, Fall 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AI-generated image detectors are usually reported as a single AUROC. We argue
+that a deployable detector is a decision system: it must know which domain it is
+in, calibrate its score, and abstain outside its evidence. We first audit two
+public benchmarks and show that container and native resolution, resampling
+kernel, real-domain pairing, and data-shard variance move AUROC by 0.07--0.51
+across the four confounds, exceeding typical model gains. A reproducible frozen
+CLIP+DINOv2 baseline reaches 0.976 in-distribution AUROC, but collapses to 0.579
+on CIFAKE, 0.682 on Synthbuster+, and 0.847 on 2025--2026 generators. We
+therefore build a routed system: a 32$\times$32 specialist (0.995 AUROC, 0.941
+F1), a modern-generator branch trained on 2,500 generator-disjoint images
+(0.959 $\pm$ 0.004 AUROC over five seeds), and a legacy-vs-modern domain router
+(domain AUROC 0.9985) that abstains on 2.31\% of a mixed held-out set. We
+further evaluate target-domain Platt calibration, independent cross-source
+generalization on CommunityForensics (1,494 images) plus frozen logit fusion
+(450 images), final-system robustness under JPEG, downsampling, blur, and noise
+(where spatial blur pushes router abstention to 28--34\% despite high AUROC),
+and a CLIP--DINOv2 local complementarity audit. We report boundaries and
+negative results alongside team responsibilities and milestones: a detector that
+cannot say ``I don't know'' is not deployable.
+\end{abstract}
+
+\section{Introduction}
+
+An AI-generated image detector is often presented as a classifier with a score:
+high means generated, low means real. That product claim hides three decisions.
+Which domain is this image from? How much should we trust the score? And when
+should the system refuse to answer? A detector that answers all three is a
+decision system; one that answers only the first is a benchmark artifact.
+
+The distinction matters because scores look strong where they are measured. On
+the generator families seen in training, our frozen baseline reaches 0.976 AUROC
+and 68.4\% TPR at 1\% FPR. On public external benchmarks it collapses: 0.579 on
+CIFAKE, 0.682 on Synthbuster+, and 0.847 on OpenFakeTiny's 2025--2026
+generators. The failure is a coverage problem---unseen resolutions, generator
+families, and real-image distributions---that no single threshold can fix.
+
+Before building the system, we audited what benchmarks measure. Four confounds
+each shift AUROC by an amount comparable to a model change: container and native
+resolution (GLIDE 0.999$\rightarrow$0.920), resampling kernel (ADM
+0.657$\rightarrow$0.855), pairing each generator with a distinct real domain
+(CLIP 0.913$\rightarrow$0.407), and data-shard variance ($\pm$0.07 vs.\
+$\pm$0.01 seed variance). A benchmark number without a protocol is therefore not
+a deployment estimate.
+
+We treat this audit as a design specification and build a four-part functional
+kernel (Figure~\ref{fig:system}): (1) an auditable evaluation contract with
+pinned revisions, disjoint splits, low-FPR operating metrics, and negative
+controls; (2) a reproducible frozen CLIP+DINOv2 baseline; (3) domain-specific
+branches (a 32$\times$32 specialist and a generator-disjoint modern CLIP branch)
+coordinated by a supervised legacy-vs-modern router with an explicit $\pm$1
+logit abstain band; and (4) a target-domain adaptation prototype for registered
+domains. Our contributions are:
+\begin{enumerate}
+\item \textbf{Quantified benchmark audit.} Container/resolution, resampling,
+real-domain pairing, and shard variance move AUROC by 0.07--0.51 across the four
+confounds; shard variance is 3--8$\times$ seed variance, validated against
+negative controls.
+\item \textbf{Frozen baseline and external failure map.} The baseline reaches
+0.9761 in-distribution AUROC (0.993 precision, 0.681 recall, 0.808 F1) but drops
+to 0.579/0.682/0.847 externally, exposing resolution and modern-generator
+boundaries.
+\item \textbf{Routed decision system with perturbation and cross-source checks.}
+The specialist reaches 0.995 AUROC (0.941 F1) on 32$\times$32 inputs; the modern
+branch reaches 0.959 $\pm$ 0.004 AUROC on 2025--2026 generators; the router
+separates legacy and modern domains at 0.9985 AUROC with explicit
+\texttt{abstain}. Final-system perturbation tests reveal that blur/downsampling
+shift router logits into abstention (20.5--34.3\%) even when AUROC stays high.
+\item \textbf{Target adaptation, cross-source validation, and complementarity
+audit.} On Synthbuster+, branch selection plus Platt calibration yields 41.1\%
+TPR at 4.0\% FPR for a 5\% target. On independent CommunityForensics (1,494
+images), legacy outperforms modern (0.869 vs.\ 0.771 AUROC), and a frozen logit
+fusion slice recovers +9.77 pp TPR at 1.09\% FPR. A CLIP--DINOv2 audit confirms
+in-domain complementarity (+0.184 macro TPR@1\%) but cross-domain instability
+of fixed fusion.
+\item \textbf{Explicit boundary statement.} The router is a two-domain
+fingerprint, not a universal OOD detector; the system is an auditable functional
+kernel, not a deployed service.
+\end{enumerate}
+
+\section{Related Work}
+
+\textbf{Frozen representations and linear probes.} CLIP~\cite{radford2021clip}
+and DINOv2~\cite{oquab2024dinov2} provide strong frozen visual features.
+UniversalFakeDetect~\cite{ojha2023universal} showed that a linear probe on
+frozen CLIP features is a competitive AI-image detector. Our baseline follows
+this line, focusing on the routing, calibration, and abstention layer that
+benchmark papers typically omit.
+
+\textbf{Benchmarks and audits.} GenImage~\cite{zhu2023genimage} and
+CNNDetection~\cite{wang2020cnn} are audited here;
+Synthbuster~\cite{bammey2024synthbuster}, CIFAKE~\cite{bird2024cifake},
+OpenFakeTiny~\cite{livernoche2025openfake,openfake2025dataset}, and
+CommunityForensics~\cite{owenslab2025communityforensics} serve as external
+tests. Prior audits~\cite{grommelt2024fake,yan2025sanity} warned that JPEG and
+dataset artifacts bias detectors; we quantify four specific confounds and keep
+negative controls.
+
+\textbf{Calibration, selective prediction, and OOD.} Temperature
+scaling~\cite{guo2017calibration} and Platt scaling~\cite{platt1999probabilistic}
+calibrate scores, though calibration degrades under shift~\cite{ovadia2019trust}.
+Our \texttt{abstain} output adopts selective prediction~\cite{geifman2017selective}:
+because our router is a supervised two-domain classifier rather than a universal
+OOD detector~\cite{lee2018simple,sun2022out}, it explicitly refuses uncertain
+inputs instead of forcing a binary guess.
+
+\section{What the Benchmark Measures}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Data audit on the GenImage mirror (600 images per source).}
+\label{tab:audit}
+\begin{tabular}{lcccc}
+\toprule
+Source & Size & Format & KB & Pixel std \\
+\midrule
+ImageNet val & $500\times377$ & JPEG & 129.3 & 0.188 \\
+BigGAN & $128\times128$ & PNG & 22.5 & 0.107 \\
+VQDM & $256\times256$ & PNG & 91.9 & 0.135 \\
+ADM & $256\times256$ & PNG & 138.7 & 0.208 \\
+GLIDE & $256\times256$ & PNG & 61.9 & 0.148 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We treat the audit as a requirements analysis. Table~\ref{tab:audit} summarizes
+600 images per source from the GenImage mirror: real images are JPEG at roughly
+$500\times377$, whereas synthetic images are PNG at 128 or 256. On a raw
+pipeline, CLIP reaches 1.000 on seen BigGAN, 0.888 on ADM, and 0.999 on GLIDE.
+After canonicalizing to $128\times128$ with Lanczos, scores drop to 0.995,
+0.855, and 0.920---showing the GLIDE gap is a container artifact.
+
+Even after size equalization, resampling matters. BigGAN is native at 128 while
+ADM and GLIDE are native at 256; bilinear downsampling introduces aliasing
+shortcuts, making 128-bilinear an outlier (ADM 0.657, GLIDE 0.716), whereas
+antialiased resizing is stable across 96--256 (ADM 0.855, GLIDE 0.920).
+
+In CNNDetection, each generator is paired with a different real domain (BigGAN
+with indoor scenes, GauGAN with baseball fields, StarGAN with portraits,
+StyleGAN with cats, StyleGAN2 with horses). Within a generator CLIP averages
+0.913, but leaving each generator out drops AUROC to 0.407 (0.191 on StyleGAN,
+below chance) because both generator and real distribution change together.
+
+Finally, repeating the pipeline across three storage shards yields seed-to-seed
+SD 0.01--0.02 but shard-to-shard SD 0.068--0.077 (3--8$\times$ larger). Per-shard
+means are $0.784 \pm 0.077$ (ADM) and $0.845 \pm 0.068$ (GLIDE); pooling three
+shards gives 0.850 and 0.851, erasing the ADM/GLIDE gap. Real-only features
+identify the shard at AUROC 0.998--1.000. Two negative controls validate the
+pipeline: 20 label shuffles give mean AUROC 0.494, arbitrary real-vs-real splits
+give 0.481, and automated verification passes 19/19 checks. These findings
+dictate four system requirements: pin revisions and splits, report low-FPR
+operating points, report per-domain results, and quantify shard-level risk.
+
+\section{System Design}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig_system_architecture.pdf}
+\caption{A routed, calibrated detector. Validated inputs share frozen CLIP and
+DINOv2 features. The router selects the legacy or modern branch; a 32$\times$32
+specialist handles low-resolution inputs; an optional registered target profile
+selects a branch, calibrates it, and sets a target-FPR threshold. The decision
+is \texttt{ai}, \texttt{real}, or \texttt{abstain}.}
+\label{fig:system}
+\end{figure*}
+
+\paragraph{Evaluation contract.} All system metrics follow one contract: pinned
+dataset revisions and SHA-256 digests; disjoint generator and real-source
+splits; TPR at 1\% FPR plus Precision/Recall/F1 with 1,000-draw stratified
+bootstrap intervals; negative controls; per-domain reporting; and versioned
+model artifacts. Figure~\ref{fig:system} shows the overall architecture.
+
+\paragraph{Frozen baseline.} The CLIP branch extracts ViT-B/32 layer-10 CLS
+(768-d) on canonical $128\times128$ Lanczos/JPEG-90 images with a standardized
+balanced L2 logistic probe ($C=0.01$). The DINO branch extracts DINOv2-small
+mean patch tokens (384-d) on native RGB images ($C=1.0$). The legacy score is
+the 50:50 probability average; the threshold is the 99th percentile of
+validation real scores (0.86056). On the WildFake 30k in-distribution split,
+this reaches 0.9761 AUROC and 0.6837 TPR at 1\% FPR.
+
+\paragraph{External failure boundaries.} Without refitting, the frozen baseline
+drops to 0.5794 AUROC / 0.0265 TPR@1\% on CIFAKE (20k, $32\times32$), 0.6820 /
+0.1135 on Synthbuster+ (2.8k, 13 generators), and 0.8467 / 0.3908 on
+OpenFakeTiny core\_test (2025--2026). Figure~\ref{fig:external} shows marked
+heterogeneity on Synthbuster+: same-content paired fake wins are 50.0\% on
+FLUX.1-dev, 54.5\% on Imagen~3, and 58.5\% on SD3-medium, versus 93.5\% on
+DALL$\cdot$E~3 and 90.0\% on GLIDE. On CIFAKE, scores saturate (median real
+0.9908, fake 0.9956), sending 88.4\% of real images to AI. Same-sample
+resolution controls confirm the cause: resizing in-domain images to
+$32\times32$ JPEG-90 drops AUROC on BigGAN (0.937$\rightarrow$0.554), ADM
+(0.719$\rightarrow$0.492), and GLIDE (0.896$\rightarrow$0.413), while resizing
+Synthbuster+ to $512\times512$ leaves AUROC unchanged (0.688$\rightarrow$0.684).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig2_external_failure.pdf}
+\caption{External failure of the frozen legacy detector. Left: AUROC. Middle:
+TPR at 1\% FPR. Right: same-content paired fake wins on Synthbuster+;
+FLUX.1-dev is at chance (0.500), while DALL$\cdot$E~3 is 0.935.}
+\label{fig:external}
+\end{figure*}
+
+\paragraph{32$\times$32 specialist.} Inputs with max side $\le 32$ route to a
+dedicated CLIP+DINO probe trained on the official CIFAKE train split (70\% fit /
+15\% dev / 15\% calibration) after removing 378 exact train/test duplicates.
+Clean-test AUROC rises from 0.584 to 0.9945 and TPR@1\% from 2.71\% to 90.22\%.
+While the frozen v1 specialist bundle returns \texttt{calibration: unavailable},
+a post-hoc temperature fit on the untouched 3,000-image calibration split
+($T=0.516$) reduces specialist ECE from 0.0427 to 0.0096 (NLL
+0.0999$\rightarrow$0.0789) and is supported by the updated detector schema.
+
+\paragraph{Modern-generator branch.} A CLIP-only probe is trained on 2,500
+generator-disjoint OpenFakeTiny images (\texttt{core\_train} +
+\texttt{core\_validation}) via a label$\times$family stratified 80/20
+fit/calibration split (2,001 fit + 499 calibration), 5-fold $C$ selection, and
+temperature/Platt calibration. Over five seeds, core\_test reaches 0.9592 $\pm$
+0.0036 AUROC and 0.5836 $\pm$ 0.0339 TPR@1\% (seed-0 artifact: 0.9632 / 0.6108).
+Gains concentrate in represented families (seen 0.9654 $\pm$ 0.0038 vs.\ new
+0.9084 $\pm$ 0.0068). Because it collapses on legacy WildFake (0.6550), it must
+be routed rather than substituted globally.
+
+\paragraph{Domain router and decision contract.} A supervised legacy-vs-modern
+CLIP-L10 probe is trained on WildFake train and OpenFakeTiny core\_train,
+calibrated on validation, and tested once on held-out splits (domain AUROC
+0.9985, route accuracy 97.46\%, 2.31\% abstained in the $\pm$1 logit band).
+Every prediction returns \texttt{ai}, \texttt{real}, or \texttt{abstain} along
+with \texttt{model\_score}, \texttt{calibrated\_probability} where evidence
+exists (legacy test ECE 0.053$\rightarrow$0.028), threshold, route, branch
+versions, and input metadata. For registered third domains with a small labelled
+sample, a \texttt{TargetProfile} selects the best branch, fits Platt
+calibration, and sets a target-FPR threshold; an opt-in three-class selector
+probe can auto-apply it at high confidence.
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Routed system on held-out domains. Precision, Recall (TPR at the fixed branch threshold), F1, and FPR are evaluated on covered inputs; modern row is the seed-0 artifact (5-seed: $0.9592 \pm 0.0036$ AUROC, $0.5836 \pm 0.0339$ TPR@1\%).}
+\label{tab:system}
+\begin{tabular}{lcccccccc}
+\toprule
+Domain & Route & AUROC & TPR@1\% & Cov. & Prec. & Rec. & F1 & FPR@thr \\
+\midrule
+WildFake test (legacy) & legacy 98.5\% & 0.9761 & 0.6837 & 98.6\% & 0.993 & 0.681 & 0.808 & 0.82\% \\
+OpenFake core\_test (2025--26) & modern 93.6\% & 0.9632 & 0.6108 & 94.6\% & 0.977 & 0.427 & 0.594 & 1.03\% \\
+OpenFake Reddit (external) & modern 96.6\% & 0.8313 & 0.3490 & 97.0\% & 0.993 & 0.307 & 0.469 & 0.92\% \\
+CIFAKE 32$\times$32 & specialist & 0.9945 & 0.9022 & 100\% & 0.989 & 0.898 & 0.941 & 0.97\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Routed system per-domain results.} Table~\ref{tab:system} reports
+per-domain ranking and operating-point metrics rather than one pooled average.
+Precision stays high across all covered domains (0.977--0.993) with controlled
+FPR (0.82--1.03\%), while Recall/F1 expose real operating-point gaps: on
+OpenFake core\_test, transferred-threshold Recall is 42.7\% (F1 0.594) versus
+61.1\% oracle TPR@1\% FPR, and coverage is 94.6\% because 5.4\% fall into the
+abstain band. Over five seeds, the modern branch yields core\_test 0.9592 $\pm$
+0.0036 AUROC / 0.5836 $\pm$ 0.0339 TPR@1\%, Reddit 0.8234 $\pm$ 0.0077 / 0.3114
+$\pm$ 0.0331, seen families 0.9654 $\pm$ 0.0038, and 66 new-family fakes 0.9084
+$\pm$ 0.0068 (+0.1165 AUROC and +0.220 TPR@1\% over legacy CLIP on seed 0).
+
+\paragraph{Synthbuster+ secondary check and target adaptation.} Because
+Synthbuster+ was inspected during diagnosis, it is a secondary check (no fitting
+on it). The modern branch lifts ranking AUROC from 0.6820 to 0.8085 (+0.1265),
+improving FLUX.1-dev (0.491$\rightarrow$0.868), Imagen~3 (0.508$\rightarrow$0.815),
+SD3-medium (0.567$\rightarrow$0.779), and SDXL (0.832$\rightarrow$0.903), while
+regressing on DALL$\cdot$E~2 (0.742$\rightarrow$0.714) and GLIDE
+(0.839$\rightarrow$0.772). Yet the routed system does not capture this gain: the
+router sends 97.7\% to legacy, 0.2\% to modern, and 2.1\% to abstain (coverage
+97.9\%, Precision 0.977, Recall 0.344, F1 0.509, FPR 10.6\%, ECE 0.2265), and
+the modern branch's OpenFake threshold yields only 1.31\% TPR.
+
+Target adaptation (Figure~\ref{fig:adaptation}) selects modern CLIP on both
+Synthbuster+ splits. On the held-out-generator split, default routing gives
+34.1\% TPR at 10.0\% FPR; adaptation reaches 41.1\% TPR at 4.0\% FPR (ECE 0.032)
+for a 5\% target. A 1\% target is overly conservative with 100 target reals
+(13.0\% TPR at 0.0\% FPR vs.\ 28.6\% oracle). A three-class registered-domain
+selector probe reaches 63.7\% target match at probability 0.9 with 1.3\% false
+target on WildFake (AUROC 0.968), confirming supervised selection rather than
+open-set OOD.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\columnwidth]{figures/fig3_target_adaptation.pdf}
+\caption{Target adaptation on Synthbuster+. The adapted modern branch improves
+the operating point over the default router at a 5\% target FPR, while a 1\%
+target with 100 target reals is too conservative. The oracle marks the best
+test TPR at 1\% FPR.}
+\label{fig:adaptation}
+\end{figure}
+
+\paragraph{Independent cross-source and frozen fusion validation.} To test
+cross-dataset transfer without retuning, we evaluated the frozen system on 1,494
+unique CommunityForensics-Eval images~\cite{owenslab2025communityforensics} (788
+real / 706 AI, 12 systematically spaced shards, zero exact-byte overlap with
+prior external sets). The original router reaches 72.49\% accuracy and 56.23\%
+AI TPR at 7.11\% real FPR (74 abstentions), whereas an out-of-source
+conservative modern profile lowers FPR to 2.66\% (Wilson 95\% CI 1.75--4.04\%,
+LAION alone 4.28\%) at the cost of TPR dropping to 25.35\%. Critically, legacy
+AUROC (0.8689) exceeds modern AUROC (0.7707), reversing the OpenFake/Synthbuster
+ordering and showing that branch utility is distribution-dependent. On a fresh
+450-image CommunityForensics validation slice (184 real / 266 AI), a frozen
+equal-weight logit fusion (\texttt{logit50\_conservative}, developed on prior
+CommunityForensics splits as target-benchmark adaptation) achieves 60.00\%
+accuracy and 33.08\% AI TPR at 1.09\% real FPR (Wilson 0.30--3.88\%), improving
+paired TPR by +9.77 pp (95\% CI [+5.64, +14.29]) and FPR by $-$0.54 pp over the
+conservative modern profile.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Final routed system under synthetic perturbations (200 images/source, ImageNet val + GenImage shard 0). AUROC is legacy-branch ranking; Cov.\ and F1 are routed-system metrics at the fixed threshold.}
+\label{tab:perturb}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{BigGAN} & \multicolumn{2}{c}{ADM} & \multicolumn{2}{c}{GLIDE} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Condition & AUROC & Cov./F1 & AUROC & Cov./F1 & AUROC & Cov./F1 \\
+\midrule
+Clean & 0.922 & 97\% / .838 & 0.754 & 95\% / .543 & 0.863 & 95\% / .761 \\
+JPEG-70 & 0.932 & 77\% / .847 & 0.733 & 97\% / .426 & 0.802 & 97\% / .607 \\
+Down 0.5$\times$ & 0.931 & 73\% / .702 & 0.705 & 69\% / .461 & 0.829 & 80\% / .741 \\
+Blur & 0.934 & 72\% / .480 & 0.700 & 66\% / .220 & 0.794 & 71\% / .669 \\
+Noise & 0.956 & 97\% / .882 & 0.793 & 96\% / .557 & 0.798 & 97\% / .585 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Perturbation robustness on the final routed system.}
+Table~\ref{tab:perturb} evaluates the final mean-token routed system under four
+synthetic degradations (JPEG-70, 0.5$\times$ downsampling, Gaussian blur, and
+Gaussian noise; 200 images/source from ImageNet val and GenImage shard 0). Two
+system-level behaviors emerge. First, ranking AUROC remains relatively stable
+(BigGAN 0.922$\rightarrow$0.931--0.956; GLIDE 0.863$\rightarrow$0.794--0.829;
+ADM 0.754$\rightarrow$0.700--0.793), yet spatial degradations push CLIP-L10
+router logits into the abstain band: coverage drops from 94.8--97.0\% on clean
+images to 65.7--79.5\% under 0.5$\times$ downsampling and blur (20.5--34.3\%
+abstention), and to 76.7\% on JPEG-70 BigGAN. Second, fixed-threshold F1 drops
+sharply under blur (ADM 0.543$\rightarrow$0.220, precision 0.282, recall 0.180;
+BigGAN 0.838$\rightarrow$0.480) and under JPEG-70/noise on GLIDE (recall
+0.741$\rightarrow$0.474/0.442). Synthetic corruptions do not equate to full
+social-media laundering, but they confirm that AUROC alone hides severe
+operating-point and routing shifts.
+
+\paragraph{Ablations and CLIP--DINOv2 complementarity audit.} Five seeds of
+native vs.\ canonical DINO mean (S5 vs.\ S6) give $0.9768 \pm 0.0025$ /
+$0.6760 \pm 0.0364$ vs.\ $0.9707 \pm 0.0029$ / $0.5607 \pm 0.0520$, negative on
+all five seeds. A dedicated CLIP--DINOv2 local complementarity audit clarifies
+the dual-encoder role: on WildFake (five seeds), macro TPR@1\% FPR rises from
+CLIP ($0.557 \pm 0.028$) to fixed 50:50 ($0.677 \pm 0.035$) and joint CLIP+DINO
+mean concat ($0.741 \pm 0.024$, $\Delta$AUROC $+0.0158$, 95\% CI
+$[+0.0094, +0.0242]$), whereas 29-d DINO local patch statistics alone reach only
+$0.134 \pm 0.020$. Across six frozen external tests, however, fixed 50:50
+underperforms CLIP on Reddit (0.305 vs.\ 0.428), Synthbuster+ (0.066 vs.\ 0.249,
+fixing 30 misses while breaking 507 correct AI calls), and StyleGAN3 (0.004 vs.\
+0.023), and a score-only residual gate still regresses on Synthbuster+ (0.107)
+and StyleGAN3 (0.006). Thus DINOv2 offers conditional in-domain complementarity,
+not universal local forgery detection; unknown domains should retain CLIP
+fallback or abstain. Strict LORSO yields LAION-5B $0.5794 \pm 0.0123$ and
+ImageNet $0.7580$; Reddit ECE is 0.2592. The earlier 0.967--0.986 LORSO range is
+retracted after fixing real-source leakage, and historical GenImage row identity
+remains UNVERIFIED.
+
+\section{Lessons, Limitations, and Project Execution}
+
+\textbf{Key lessons and boundaries.} (1) Benchmark confounds (0.07--0.51 AUROC)
+exceed typical architectural gains. (2) Coverage shift dominates: the same
+frozen detector spans 0.976 in-domain to 0.579 on CIFAKE, and branch rankings
+reverse between OpenFake and CommunityForensics. (3) Data coverage beats
+architecture: 2,500 generator-disjoint images raise 2025--2026 AUROC from 0.847
+to 0.959 $\pm$ 0.004, but collapse on WildFake (0.655), necessitating routing
+and abstention. (4) Calibration, routing, and perturbation robustness are
+operating-point properties: high AUROC masks 0.259 Reddit ECE, 97.7\%
+misrouting on Synthbuster+, and 28--34\% abstention under blur. The system is an
+auditable functional kernel for moderation triage---not autonomous accusation or
+a production service---and raw images are not redistributed.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\caption{Team responsibilities and concrete deliverables.}
+\label{tab:team}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{5.85cm}}
+\toprule
+Member & Responsibilities and Delivered Artifacts \\
+\midrule
+Jiacheng Bao & Data provenance manifest, Stage A/B evaluation protocol, cache-identity contract \& 20 synthetic tests (PRs \#5, \#6, \#10). \\
+Jinzhang Li & Single-image JPEG/PNG CLI \& tests, method draft, independent CommunityForensics (1,494 images) \& low-FPR validation (PRs \#7, \#8, \#28). \\
+Bingkun Zhang & Ablation matrix \& harness, pooled/shard-0 tables, 5-seed S5/S6 native-vs-canonical study \& checkers (PRs \#3, \#9). \\
+Jintong Zhang & Frozen CLIP+DINOv2 baseline, routed system kernel, modern branch, router, target adaptation, CLIP--DINOv2 audit \& report (PRs \#4, \#11--\#27). \\
+Yiran Zong & Interactive local Detection Lab (corruptions, ROC/calibration diagnostics), frozen 450-image fusion validation, presentation/report figures. \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\caption{Project timeline and execution milestones (Fall 2026).}
+\label{tab:timeline}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{5.85cm}}
+\toprule
+Period & Completed Milestones \\
+\midrule
+Wk 7 (Oct 12--18) & Proposal submitted; GenImage/CNNDetection confound audit \& v1 audit draft. \\
+Wk 8--10 (Oct 19--Nov 8) & WildFake 30k pipeline, frozen CLIP+DINOv2 baseline, Stage A/B provenance \& inference CLI. \\
+Wk 11 (Nov 9--15) & Strict LOGO/LORSO leakage fix, S5/S6 5-seed ablations, external failure map (CIFAKE/Synthbuster/OpenFake). \\
+Wk 12 (Nov 16--24) & Routed kernel (32$\times$32 specialist, modern branch, router, abstain), target adaptation, Detection Lab, CommunityForensics pilot. \\
+Wk 13 (Nov 25--29) & Final presentation (Nov 27), specialist temperature calibration, precision/recall audit, 450-image frozen fusion check. \\
+Wk 14--15 (Nov 30--Dec 12) & CLIP--DINOv2 complementarity audit, final-system perturbation evaluation, 6-page CVPR technical report finalization. \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table*}
+
+\textbf{Limitations, ethics, and future work.} The router is a supervised
+two-domain fingerprint and can misroute unseen domains; Synthbuster+ is a
+secondary check; target adaptation relies on 100 target reals (insufficient for
+reliable 1\% FPR thresholding); and synthetic corruptions do not capture full
+social-media laundering. Intended use is moderation assistance and forensic
+triage with human review, not autonomous accusation. Next engineering gates are
+open-set OOD detection, perturbation-aware routing calibration, broader modern
+generator coverage, and a hardened serving layer.
+
+\textbf{Teamwork and timeline.} Tables~\ref{tab:team} and~\ref{tab:timeline}
+summarize member responsibilities and milestones from proposal through final
+report; every major claim is backed by versioned code, unit tests (167 passing
+in the integrated suite), and machine-readable JSON artifacts.
+
+\newpage
+\section{Conclusion}
+
+A detector is deployable only when it knows its domain, reports a calibrated
+risk, and abstains outside its evidence. We audited benchmark confounds, built a
+reproducible frozen CLIP+DINOv2 baseline, mapped external and perturbation
+failure boundaries, and turned them into a routed system with a 32$\times$32
+specialist, modern-generator branch, supervised domain router, and explicit
+abstention. Target adaptation, independent CommunityForensics validation, frozen
+logit fusion, and our CLIP--DINOv2 complementarity audit together show both how
+far lightweight frozen probes can reach and exactly where their boundaries lie.
+
+\clearpage
+\begingroup
+\footnotesize
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+\endgroup
+
+\end{document}
