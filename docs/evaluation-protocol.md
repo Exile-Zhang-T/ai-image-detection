@@ -62,6 +62,39 @@ Within-generator CNNDetection (`scripts/crossmodel_within.py`, M) independently 
 
 Implementation status: existing index splits are observed CODE; parent-group isolation and complete identity sidecars are PROPOSED. A historical cache cannot be upgraded to identity-verified by assigning new IDs to unknown row order. Parent-group splitting may change class balance and sample counts; owner review is needed before new experiments.
 
+### Population-level shard_scope — post-merge correction, 2026-11-23
+
+`shard_scope` names the source population from which feature rows and evaluation
+partitions are selected. Record it independently of the physical row-level
+`shard`, `protocol_id`, seed/fold, split membership, dataset `condition`,
+model preprocessing and `feature_row_index`. One population can support several
+protocols and seed/fold assignments, each with its own selection ledger.
+
+| Population family | Illustrative shard_scope identifier | Evidence to retain |
+|---|---|---|
+| GenImage shard 0 | `example/genimage-shard-0` | Dataset IDs and immutable revisions, exact shard-0 files per source, selection rules and available member ledger |
+| GenImage pooled three-shard | `example/genimage-pooled-3shard` | Dataset IDs and immutable revisions, all three component shard files per source, pooling/selection rules and available member ledger |
+| Named WildFake handoff | `example/wildfake-frozen-30k-handoff` | Exact handoff version and artifact references, underlying source/component inventory and available member ledger |
+
+These identifiers are examples only. They assign no historical population identity.
+The frozen WildFake 30k name is a recorded handoff designation; the name alone
+provides no independently counted population or sample mapping.
+
+A producer's companion population record should bind the chosen identifier to
+the dataset/source versions, component shard or archive-member inventory and
+immutable revision evidence. Retain locally verified artifact hashes, exact
+physical source-row or member identities, selection/pooling and decode-skip rules,
+and a versioned membership ledger with its digest where that evidence exists.
+Keep protocol-specific split membership, seeds/folds and conditions separately
+recorded. Distinguish source-advertised metadata from locally verified bytes.
+
+For unavailable historical membership, hashes or producer records, explicitly
+record `UNVERIFIED` in the human inventory and leave unsupported values absent.
+Do not reconstruct unknown row mappings from feature positions. A producer may
+add the optional declaration to a v1 sidecar under the
+[compatibility rules](cache-identity-contract.md#optional-population-declaration--2026-11-23);
+the current auditor does not enforce it.
+
 ## 4. Result-to-claim boundaries
 
 | Claim / record | Required scope label | Current evidence |
