@@ -119,6 +119,27 @@ class SystemDetectorTests(unittest.TestCase):
         self.assertEqual(result["decision"], "ai")
         self.assertIsNone(result["calibrated_probability"])
 
+    def test_low_resolution_specialist_temperature(self):
+        specialist = _legacy_bundle("specialist-test")
+        specialist["temperature"] = np.asarray(0.5)
+        detector = SystemDetector(
+            _legacy_bundle("legacy-test"),
+            _modern_bundle(),
+            specialist,
+            _router_bundle(),
+            _calibration(),
+        )
+        result = detector.predict_features(
+            np.array([[2.0, 0.0]]),
+            np.array([[2.0, 0.0]]),
+            width=32,
+            height=32,
+        )
+        self.assertEqual(result["calibration"], "temperature")
+        self.assertIsNotNone(result["calibrated_probability"])
+        self.assertIsNotNone(result["calibrated_threshold"])
+        self.assertEqual(result["decision"], "ai")
+
     def test_predict_reads_image_size_and_runs(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.png"

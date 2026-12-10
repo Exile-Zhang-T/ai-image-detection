@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "purpose": "Final mean-token system under JPEG/resample/blur/noise perturbations.",
+  "protocol": {
+    "data": "ImageNet_val + GenImage BigGAN/ADM/GLIDE, shard 0",
+    "limit_per_source": 200,
+    "conditions": [
+      "clean",
+      "jpeg70",
+      "down0.5",
+      "blur",
+      "noise"
+    ],
+    "branches": "legacy fusion (CLIP L10 + DINO mean), modern CLIP, router"
+  },
+  "results": [
+    {
+      "condition": "clean",
+      "limit_per_source": 200,
+      "targets": {
+        "biggan": {
+          "n": 400,
+          "legacy_auroc": 0.9215,
+          "legacy_tpr_at_1pct": 0.24,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 173,
+              "fp": 43,
+              "fn": 27,
+              "tn": 157
+            },
+            "precision": 0.8009259259259259,
+            "recall": 0.865,
+            "f1": 0.8317307692307693
+          },
+          "modern_auroc": 0.5200250000000001,
+          "modern_tpr_at_1pct": 0.01,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.97,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 173,
+              "fp": 40,
+              "fn": 27,
+              "tn": 148
+            },
+            "precision": 0.812206572769953,
+            "recall": 0.865,
+            "f1": 0.837772397094431
+          },
+          "routes": {
+            "legacy": 0.97,
+            "modern": 0.0,
+            "unknown": 0.03
+          }
+        },
+        "adm": {
+          "n": 400,
+          "legacy_auroc": 0.75355,
+          "legacy_tpr_at_1pct": 0.07,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 91,
+              "fp": 43,
+              "fn": 109,
+              "tn": 157
+            },
+            "precision": 0.6791044776119403,
+            "recall": 0.455,
+            "f1": 0.5449101796407186
+          },
+          "modern_auroc": 0.5918999999999999,
+          "modern_tpr_at_1pct": 0.015,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.9475,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 86,
+              "fp": 40,
+              "fn": 105,
+              "tn": 148
+            },
+            "precision": 0.6825396825396826,
+            "recall": 0.450261780104712,
+            "f1": 0.5425867507886436
+          },
+          "routes": {
+            "legacy": 0.9475,
+            "modern": 0.0,
+            "unknown": 0.0525
+          }
+        },
+        "glide": {
+          "n": 400,
+          "legacy_auroc": 0.86265,
+          "legacy_tpr_at_1pct": 0.23,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 150,
+              "fp": 43,
+              "fn": 50,
+              "tn": 157
+            },
+            "precision": 0.7772020725388601,
+            "recall": 0.75,
+            "f1": 0.7633587786259541
+          },
+          "modern_auroc": 0.707625,
+          "modern_tpr_at_1pct": 0.1,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.9525,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 143,
+              "fp": 40,
+              "fn": 50,
+              "tn": 148
+            },
+            "precision": 0.7814207650273224,
+            "recall": 0.7409326424870466,
+            "f1": 0.7606382978723404
+          },
+          "routes": {
+            "legacy": 0.9525,
+            "modern": 0.0,
+            "unknown": 0.0475
+          }
+        }
+      }
+    },
+    {
+      "condition": "jpeg70",
+      "limit_per_source": 200,
+      "targets": {
+        "biggan": {
+          "n": 400,
+          "legacy_auroc": 0.9319999999999999,
+          "legacy_tpr_at_1pct": 0.24,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 159,
+              "fp": 18,
+              "fn": 41,
+              "tn": 182
+            },
+            "precision": 0.8983050847457628,
+            "recall": 0.795,
+            "f1": 0.8435013262599469
+          },
+          "modern_auroc": 0.709125,
+          "modern_tpr_at_1pct": 0.035,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.7675,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 97,
+              "fp": 17,
+              "fn": 18,
+              "tn": 175
+            },
+            "precision": 0.8508771929824561,
+            "recall": 0.8434782608695652,
+            "f1": 0.8471615720524017
+          },
+          "routes": {
+            "legacy": 0.7625,
+            "modern": 0.005,
+            "unknown": 0.2325
+          }
+        },
+        "adm": {
+          "n": 400,
+          "legacy_auroc": 0.7325249999999999,
+          "legacy_tpr_at_1pct": 0.02,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 59,
+              "fp": 18,
+              "fn": 141,
+              "tn": 182
+            },
+            "precision": 0.7662337662337663,
+            "recall": 0.295,
+            "f1": 0.42599277978339345
+          },
+          "modern_auroc": 0.5389,
+          "modern_tpr_at_1pct": 0.005,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.9725,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 58,
+              "fp": 17,
+              "fn": 139,
+              "tn": 175
+            },
+            "precision": 0.7733333333333333,
+            "recall": 0.29441624365482233,
+            "f1": 0.42647058823529416
+          },
+          "routes": {
+            "legacy": 0.9725,
+            "modern": 0.0,
+            "unknown": 0.0275
+          }
+        },
+        "glide": {
+          "n": 400,
+          "legacy_auroc": 0.8016999999999999,
+          "legacy_tpr_at_1pct": 0.065,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 95,
+              "fp": 18,
+              "fn": 105,
+              "tn": 182
+            },
+            "precision": 0.8407079646017699,
+            "recall": 0.475,
+            "f1": 0.6070287539936102
+          },
+          "modern_auroc": 0.6614499999999999,
+          "modern_tpr_at_1pct": 0.075,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.965,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 92,
+              "fp": 17,
+              "fn": 102,
+              "tn": 175
+            },
+            "precision": 0.8440366972477065,
+            "recall": 0.4742268041237113,
+            "f1": 0.6072607260726073
+          },
+          "routes": {
+            "legacy": 0.965,
+            "modern": 0.0,
+            "unknown": 0.035
+          }
+        }
+      }
+    },
+    {
+      "condition": "down0.5",
+      "limit_per_source": 200,
+      "targets": {
+        "biggan": {
+          "n": 400,
+          "legacy_auroc": 0.931425,
+          "legacy_tpr_at_1pct": 0.515,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 186,
+              "fp": 61,
+              "fn": 14,
+              "tn": 139
+            },
+            "precision": 0.7530364372469636,
+            "recall": 0.93,
+            "f1": 0.8322147651006713
+          },
+          "modern_auroc": 0.7043249999999999,
+          "modern_tpr_at_1pct": 0.04,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.7275,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 93,
+              "fp": 51,
+              "fn": 28,
+              "tn": 119
+            },
+            "precision": 0.6458333333333334,
+            "recall": 0.768595041322314,
+            "f1": 0.7018867924528301
+          },
+          "routes": {
+            "legacy": 0.6575,
+            "modern": 0.07,
+            "unknown": 0.2725
+          }
+        },
+        "adm": {
+          "n": 400,
+          "legacy_auroc": 0.704475,
+          "legacy_tpr_at_1pct": 0.075,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 107,
+              "fp": 61,
+              "fn": 93,
+              "tn": 139
+            },
+            "precision": 0.6369047619047619,
+            "recall": 0.535,
+            "f1": 0.5815217391304348
+          },
+          "modern_auroc": 0.68695,
+          "modern_tpr_at_1pct": 0.02,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.69,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 47,
+              "fp": 51,
+              "fn": 59,
+              "tn": 119
+            },
+            "precision": 0.47959183673469385,
+            "recall": 0.44339622641509435,
+            "f1": 0.46078431372549017
+          },
+          "routes": {
+            "legacy": 0.625,
+            "modern": 0.065,
+            "unknown": 0.31
+          }
+        },
+        "glide": {
+          "n": 400,
+          "legacy_auroc": 0.8289,
+          "legacy_tpr_at_1pct": 0.26,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 160,
+              "fp": 61,
+              "fn": 40,
+              "tn": 139
+            },
+            "precision": 0.7239819004524887,
+            "recall": 0.8,
+            "f1": 0.7600950118764846
+          },
+          "modern_auroc": 0.734475,
+          "modern_tpr_at_1pct": 0.115,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.795,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 117,
+              "fp": 51,
+              "fn": 31,
+              "tn": 119
+            },
+            "precision": 0.6964285714285714,
+            "recall": 0.7905405405405406,
+            "f1": 0.740506329113924
+          },
+          "routes": {
+            "legacy": 0.775,
+            "modern": 0.02,
+            "unknown": 0.205
+          }
+        }
+      }
+    },
+    {
+      "condition": "blur",
+      "limit_per_source": 200,
+      "targets": {
+        "biggan": {
+          "n": 400,
+          "legacy_auroc": 0.933625,
+          "legacy_tpr_at_1pct": 0.565,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 187,
+              "fp": 68,
+              "fn": 13,
+              "tn": 132
+            },
+            "precision": 0.7333333333333333,
+            "recall": 0.935,
+            "f1": 0.8219780219780219
+          },
+          "modern_auroc": 0.6510250000000001,
+          "modern_tpr_at_1pct": 0.02,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.72,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 59,
+              "fp": 51,
+              "fn": 77,
+              "tn": 101
+            },
+            "precision": 0.5363636363636364,
+            "recall": 0.4338235294117647,
+            "f1": 0.4796747967479675
+          },
+          "routes": {
+            "legacy": 0.52,
+            "modern": 0.2,
+            "unknown": 0.28
+          }
+        },
+        "adm": {
+          "n": 400,
+          "legacy_auroc": 0.699925,
+          "legacy_tpr_at_1pct": 0.075,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 117,
+              "fp": 68,
+              "fn": 83,
+              "tn": 132
+            },
+            "precision": 0.6324324324324324,
+            "recall": 0.585,
+            "f1": 0.6077922077922078
+          },
+          "modern_auroc": 0.6985500000000001,
+          "modern_tpr_at_1pct": 0.015,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.6575,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 20,
+              "fp": 51,
+              "fn": 91,
+              "tn": 101
+            },
+            "precision": 0.28169014084507044,
+            "recall": 0.18018018018018017,
+            "f1": 0.21978021978021978
+          },
+          "routes": {
+            "legacy": 0.4675,
+            "modern": 0.19,
+            "unknown": 0.3425
+          }
+        },
+        "glide": {
+          "n": 400,
+          "legacy_auroc": 0.793975,
+          "legacy_tpr_at_1pct": 0.26,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 153,
+              "fp": 68,
+              "fn": 47,
+              "tn": 132
+            },
+            "precision": 0.6923076923076923,
+            "recall": 0.765,
+            "f1": 0.7268408551068885
+          },
+          "modern_auroc": 0.712125,
+          "modern_tpr_at_1pct": 0.12,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.71,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 92,
+              "fp": 51,
+              "fn": 40,
+              "tn": 101
+            },
+            "precision": 0.6433566433566433,
+            "recall": 0.696969696969697,
+            "f1": 0.6690909090909091
+          },
+          "routes": {
+            "legacy": 0.67,
+            "modern": 0.04,
+            "unknown": 0.29
+          }
+        }
+      }
+    },
+    {
+      "condition": "noise",
+      "limit_per_source": 200,
+      "targets": {
+        "biggan": {
+          "n": 400,
+          "legacy_auroc": 0.95615,
+          "legacy_tpr_at_1pct": 0.355,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 169,
+              "fp": 15,
+              "fn": 31,
+              "tn": 185
+            },
+            "precision": 0.9184782608695652,
+            "recall": 0.845,
+            "f1": 0.8802083333333334
+          },
+          "modern_auroc": 0.7281750000000001,
+          "modern_tpr_at_1pct": 0.17,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.9725,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 168,
+              "fp": 14,
+              "fn": 31,
+              "tn": 176
+            },
+            "precision": 0.9230769230769231,
+            "recall": 0.8442211055276382,
+            "f1": 0.8818897637795277
+          },
+          "routes": {
+            "legacy": 0.9725,
+            "modern": 0.0,
+            "unknown": 0.0275
+          }
+        },
+        "adm": {
+          "n": 400,
+          "legacy_auroc": 0.7933000000000001,
+          "legacy_tpr_at_1pct": 0.055,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 84,
+              "fp": 15,
+              "fn": 116,
+              "tn": 185
+            },
+            "precision": 0.8484848484848485,
+            "recall": 0.42,
+            "f1": 0.5618729096989966
+          },
+          "modern_auroc": 0.5069,
+          "modern_tpr_at_1pct": 0.005,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.9575,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 80,
+              "fp": 14,
+              "fn": 113,
+              "tn": 176
+            },
+            "precision": 0.851063829787234,
+            "recall": 0.41450777202072536,
+            "f1": 0.5574912891986062
+          },
+          "routes": {
+            "legacy": 0.9575,
+            "modern": 0.0,
+            "unknown": 0.0425
+          }
+        },
+        "glide": {
+          "n": 400,
+          "legacy_auroc": 0.7979250000000001,
+          "legacy_tpr_at_1pct": 0.06,
+          "legacy_at_threshold": {
+            "confusion": {
+              "tp": 89,
+              "fp": 15,
+              "fn": 111,
+              "tn": 185
+            },
+            "precision": 0.8557692307692307,
+            "recall": 0.445,
+            "f1": 0.5855263157894738
+          },
+          "modern_auroc": 0.589375,
+          "modern_tpr_at_1pct": 0.045,
+          "modern_at_threshold": {
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 200,
+              "tn": 200
+            },
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "coverage": 0.9725,
+          "system_at_threshold": {
+            "confusion": {
+              "tp": 88,
+              "fp": 14,
+              "fn": 111,
+              "tn": 176
+            },
+            "precision": 0.8627450980392157,
+            "recall": 0.44221105527638194,
+            "f1": 0.584717607973422
+          },
+          "routes": {
+            "legacy": 0.9725,
+            "modern": 0.0,
+            "unknown": 0.0275
+          }
+        }
+      }
+    }
+  ],
+  "claim_boundary": [
+    "Perturbations are synthetic, not social-media laundering.",
+    "Limit per source is a sample; full shard not evaluated.",
+    "The system remains a functional kernel, not a product."
+  ]
+}

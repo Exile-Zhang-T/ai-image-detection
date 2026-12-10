@@ -419,6 +419,25 @@ class SystemDetector:
             specialist_threshold = float(
                 np.asarray(self.specialist_bundle["threshold"]).reshape(())
             )
+            specialist_temperature = None
+            if "temperature" in self.specialist_bundle:
+                specialist_temperature = float(
+                    np.asarray(self.specialist_bundle["temperature"]).reshape(())
+                )
+                if not np.isfinite(specialist_temperature) or specialist_temperature <= 0:
+                    raise ValueError("specialist temperature must be positive and finite")
+            if specialist_temperature is None:
+                calibrated_probability = None
+                calibrated_threshold = None
+                calibration_name = "unavailable"
+            else:
+                calibrated_probability = float(
+                    _sigmoid(_logit(np.asarray(specialist_score)) / specialist_temperature)
+                )
+                calibrated_threshold = float(
+                    _sigmoid(_logit(np.asarray(specialist_threshold)) / specialist_temperature)
+                )
+                calibration_name = "temperature"
             branch_scores["specialist"] = specialist_score
             return {
                 **common,
@@ -428,10 +447,10 @@ class SystemDetector:
                 "domain_logit": None,
                 "domain_probability_modern": None,
                 "model_score": specialist_score,
-                "calibrated_probability": None,
+                "calibrated_probability": calibrated_probability,
                 "threshold": specialist_threshold,
-                "calibrated_threshold": None,
-                "calibration": "unavailable",
+                "calibrated_threshold": calibrated_threshold,
+                "calibration": calibration_name,
                 "decision": binary_decision(specialist_score, specialist_threshold),
                 "abstain_reason": None,
                 "branch_scores": branch_scores,

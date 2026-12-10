@@ -28,6 +28,16 @@
       "accuracy_covered": 0.79180733738465,
       "tpr_at_branch_threshold_covered": 0.6813417190775681,
       "fpr_at_branch_threshold_covered": 0.008222643896268185,
+      "precision_at_branch_threshold_covered": 0.9933774834437086,
+      "recall_at_branch_threshold_covered": 0.6813417190775681,
+      "f1_at_branch_threshold_covered": 0.8082901554404145,
+      "pr_auc_covered": 0.9867306086986535,
+      "confusion_covered": {
+        "tp": 1950,
+        "fp": 13,
+        "fn": 912,
+        "tn": 1568
+      },
       "ece_calibrated_covered": 0.029476607317389516,
       "decisions": {
         "ai": 1963,
@@ -54,6 +64,16 @@
       "accuracy_covered": 0.7030456852791879,
       "tpr_at_branch_threshold_covered": 0.4269102990033223,
       "fpr_at_branch_threshold_covered": 0.010344827586206896,
+      "precision_at_branch_threshold_covered": 0.9771863117870723,
+      "recall_at_branch_threshold_covered": 0.4269102990033223,
+      "f1_at_branch_threshold_covered": 0.5942196531791908,
+      "pr_auc_covered": 0.9524511733467754,
+      "confusion_covered": {
+        "tp": 257,
+        "fp": 6,
+        "fn": 345,
+        "tn": 574
+      },
       "ece_calibrated_covered": 0.07230381292819077,
       "decisions": {
         "ai": 263,
@@ -80,6 +100,16 @@
       "accuracy_covered": 0.429042904290429,
       "tpr_at_branch_threshold_covered": 0.3065326633165829,
       "fpr_at_branch_threshold_covered": 0.009216589861751152,
+      "precision_at_branch_threshold_covered": 0.993485342019544,
+      "recall_at_branch_threshold_covered": 0.3065326633165829,
+      "f1_at_branch_threshold_covered": 0.46850998463901694,
+      "pr_auc_covered": 0.9597780528575354,
+      "confusion_covered": {
+        "tp": 305,
+        "fp": 2,
+        "fn": 690,
+        "tn": 215
+      },
       "ece_calibrated_covered": 0.2592011748206036,
       "decisions": {
         "ai": 307,
@@ -89,10 +119,10 @@
     }
   ],
   "artifacts": {
-    "legacy": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/clipdino_mean_latefusion_v1.npz",
-    "modern": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/openfake_modern_clip_v1.npz",
-    "router": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/domain_router_legacy_vs_modern_v1.npz",
-    "calibration": "/Users/zhangjintong/deepseek/cv-work/artifacts/models/legacy_calibration_v1.npz"
+    "legacy": "/Users/zhangjintong/HKUST/ai-image-detection/artifacts/models/clipdino_mean_latefusion_v1.npz",
+    "modern": "/Users/zhangjintong/HKUST/ai-image-detection/artifacts/models/openfake_modern_clip_v1.npz",
+    "router": "/Users/zhangjintong/HKUST/ai-image-detection/artifacts/models/domain_router_legacy_vs_modern_v1.npz",
+    "calibration": "/Users/zhangjintong/HKUST/ai-image-detection/artifacts/models/legacy_calibration_v1.npz"
   },
   "claim_boundary": [
     "The router is a supervised domain fingerprint; unknown domains must abstain.",
