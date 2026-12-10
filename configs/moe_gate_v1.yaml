@@ -1,0 +1,48 @@
+version: moe_gate_v1
+seed: 0
+oof_folds: 5
+experts:
+  clip:
+    model_id: openai/clip-vit-base-patch32
+    feature: layer_10_cls
+    dimension: 768
+    c: 0.01
+  dino:
+    model_id: facebook/dinov2-small
+    feature: patch_standard_deviation
+    dimension: 384
+    c: 1.0
+fusion:
+  form: clip_first_residual
+  equation: p_clip + lambda_x * (p_dino - p_clip)
+  lambda_min: 0
+  lambda_max: 0.5
+gate:
+  model: bounded_residual_logistic
+  c_grid: [0.001, 0.01, 0.1, 1.0]
+  upper_grid: [0.25, 0.5]
+  selection_metric: macro_validation_auroc
+  tie_break: worst_domain_auroc_then_macro_tpr_at_1pct
+  features:
+    score:
+      - clip_logit
+      - dino_logit
+      - branch_disagreement
+      - clip_entropy
+      - dino_entropy
+    proxy_quality:
+      - high_frequency_energy_proxy
+      - blur_score_proxy
+      - jpeg_blockiness_score_proxy
+abstention:
+  target_answered_error: 0.25
+  minimum_coverage: 0.8
+  calibration: train_fold_0
+selection:
+  train_split: train
+  validation_split: validation
+  test_policy: frozen_gate_and_single_open
+decision:
+  winner: clip_only
+  rule: keep_clip_only
+  reason: no stable low_fpr improvement over clip_only

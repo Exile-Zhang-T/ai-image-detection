@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "clip": "/Users/zhangjintong/HKUST/.worktrees/ai-image-detection-moe-gate-v1/artifacts/models/moe_proxy_clip_expert_v1_seed3.npz",
+    "dino_patch_std": "/Users/zhangjintong/HKUST/.worktrees/ai-image-detection-moe-gate-v1/artifacts/models/moe_proxy_dino_patch_std_expert_v1_seed3.npz",
+    "oof_npz": "/Users/zhangjintong/HKUST/.worktrees/ai-image-detection-moe-gate-v1/experiments/moe/oof_scores_proxy_seed3.npz",
+    "oof_sha256": "1f1775f37140c2c945610e19a22a5d4338adea6cfbe0d4eaea6e80c926b9a8b3"
+  },
+  "dino_representation": "DINOv2 patch standard deviation",
+  "limitations": [
+    "Reliability features are explicit spectral proxies, not exact pixel metrics.",
+    "OpenFake core_validation is omitted because the proxy cache covers core_train only."
+  ],
+  "row_counts": {
+    "non_test": 26555,
+    "openfake": 1063,
+    "wildfake": 25492
+  },
+  "schema_version": 1,
+  "seed": 3,
+  "sources": {
+    "openfake_proxy": {
+      "path": "/Users/zhangjintong/HKUST/.worktrees/ai-image-detection-moe-gate-v1/experiments/moe/openfake_quality_proxy.npz",
+      "sha256": "f2a52bac2574be1e62f190bf2cb8d21c0b3034adfc31afa8e1570db02616a194"
+    },
+    "wildfake_proxy": {
+      "path": "/Users/zhangjintong/HKUST/.worktrees/ai-image-detection-moe-gate-v1/experiments/moe/wildfake_quality_proxy.npz",
+      "sha256": "bf8f691a69acf273293417562fb3dc44b87b3d1f1a59e7b843793227127316ad"
+    }
+  },
+  "status": "proxy_reliability_variant",
+  "test_rows_used": false
+}

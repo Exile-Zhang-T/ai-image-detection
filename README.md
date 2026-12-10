@@ -32,6 +32,7 @@ unstable unless shard-level uncertainty is reported.
 | Routed system kernel | [`docs/SYSTEM_KERNEL.md`](docs/SYSTEM_KERNEL.md) |
 | Modern-generator branch | [`docs/MODERN_BRANCH.md`](docs/MODERN_BRANCH.md) |
 | Secondary Synthbuster+ check | [`docs/SYNTHBUSTER_SECONDARY.md`](docs/SYNTHBUSTER_SECONDARY.md) |
+| CLIP + DINOv2 local audit | [`docs/CLIP_DINO_LOCAL_AUDIT.md`](docs/CLIP_DINO_LOCAL_AUDIT.md) |
 | Team branch and merge status | [`docs/TEAM_STATUS.md`](docs/TEAM_STATUS.md) |
 
 ## Key results
@@ -233,7 +234,7 @@ pip install -r requirements-dev.txt
 bash scripts/run_tests.sh
 ```
 
-The current suite is **88 passed, 2 skipped, 54 subtests passed**; the two
+The current suite is **146 passed, 2 skipped, 54 subtests passed**; the two
 skips are pretrained-model integration tests that require downloaded weights.
 
 ## Data

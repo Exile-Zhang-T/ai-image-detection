@@ -401,6 +401,12 @@ class FrozenBatchExtractor:
     def extract_features(
         self, images: Sequence[Image.Image]
     ) -> tuple[np.ndarray, np.ndarray]:
+        clip_features, dino_mean, _ = self.extract_feature_bundle(images)
+        return clip_features, dino_mean
+
+    def extract_feature_bundle(
+        self, images: Sequence[Image.Image]
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         import torch
 
         clip_images = [canonicalize_for_clip(image) for image in images]
@@ -418,10 +424,10 @@ class FrozenBatchExtractor:
             )
             dino_output = self.dino_model(**dino_inputs)
         clip_features = clip_output.hidden_states[10][:, 0].cpu().numpy()
-        dino_features = (
-            dino_output.last_hidden_state[:, 1:].mean(dim=1).cpu().numpy()
-        )
-        return clip_features, dino_features
+        dino_tokens = dino_output.last_hidden_state[:, 1:]
+        dino_mean = dino_tokens.mean(dim=1).cpu().numpy()
+        dino_std = dino_tokens.std(dim=1, unbiased=False).cpu().numpy()
+        return clip_features, dino_mean, dino_std
 
     def predict(self, images: Sequence[Image.Image]) -> dict[str, np.ndarray]:
         clip_features, dino_features = self.extract_features(images)

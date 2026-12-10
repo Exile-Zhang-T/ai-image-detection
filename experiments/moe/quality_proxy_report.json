@@ -1,0 +1,22 @@
+{
+  "blur_score_proxy": "1 / (1 + positive residual standard deviation)",
+  "exact_pixel_quality_features": false,
+  "high_frequency_energy_proxy": "spectral band_high",
+  "jpeg_blockiness_score_proxy": "hypot(jpeg_grid_x, jpeg_grid_y)",
+  "outputs": {
+    "openfake": "/Users/zhangjintong/HKUST/.worktrees/ai-image-detection-moe-gate-v1/experiments/moe/openfake_quality_proxy.npz",
+    "wildfake": "/Users/zhangjintong/HKUST/.worktrees/ai-image-detection-moe-gate-v1/experiments/moe/wildfake_quality_proxy.npz"
+  },
+  "schema_version": 1,
+  "sources": {
+    "openfake": {
+      "path": "/Users/zhangjintong/HKUST/HKUST-CV/Uncharted/results/openfake_spectral.npz",
+      "sha256": "142a864631ee0448b6b2b55870c47295c5507e3626def254244e7387899fffd7"
+    },
+    "wildfake": {
+      "path": "/Users/zhangjintong/HKUST/HKUST-CV/Uncharted/kaggle_outputs/wildfake_spectral.npz",
+      "sha256": "89c516069dfb360cd10d9c9cc898f441131a9e88e71aa20179c4dc26936c179e"
+    }
+  },
+  "status": "proxy"
+}
