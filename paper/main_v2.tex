@@ -84,9 +84,9 @@ real-domain pairing, and shard variance move AUROC by 0.07--0.51 across the four
 confounds; shard variance is 3--8$\times$ seed variance, validated against
 negative controls.
 \item \textbf{Frozen baseline and external failure map.} The baseline reaches
-0.9761 in-distribution AUROC (0.993 precision, 0.681 recall, 0.808 F1) but drops
-to 0.579/0.682/0.847 externally, exposing resolution and modern-generator
-boundaries.
+0.9761 in-distribution AUROC (0.993 precision, 0.681 recall, 0.808 F1 on covered
+inputs) but drops to 0.579/0.682/0.847 externally, exposing resolution and
+modern-generator boundaries.
 \item \textbf{Routed decision system with perturbation and cross-source checks.}
 The specialist reaches 0.995 AUROC (0.941 F1) on 32$\times$32 inputs; the modern
 branch reaches 0.959 $\pm$ 0.004 AUROC on 2025--2026 generators; the router
@@ -209,8 +209,8 @@ this reaches 0.9761 AUROC and 0.6837 TPR at 1\% FPR.
 
 \paragraph{External failure boundaries.} Without refitting, the frozen baseline
 drops to 0.5794 AUROC / 0.0265 TPR@1\% on CIFAKE (20k, $32\times32$), 0.6820 /
-0.1135 on Synthbuster+ (2.8k, 13 generators), and 0.8467 / 0.3908 on
-OpenFakeTiny core\_test (2025--2026). Figure~\ref{fig:external} shows marked
+0.1135 on Synthbuster+ (2.8k, 13 generators), and 0.8467 / 0.3908 (legacy CLIP
+branch) on OpenFakeTiny core\_test (2025--2026). Figure~\ref{fig:external} shows marked
 heterogeneity on Synthbuster+: same-content paired fake wins are 50.0\% on
 FLUX.1-dev, 54.5\% on Imagen~3, and 58.5\% on SD3-medium, versus 93.5\% on
 DALL$\cdot$E~3 and 90.0\% on GLIDE. On CIFAKE, scores saturate (median real
@@ -218,7 +218,7 @@ DALL$\cdot$E~3 and 90.0\% on GLIDE. On CIFAKE, scores saturate (median real
 resolution controls confirm the cause: resizing in-domain images to
 $32\times32$ JPEG-90 drops AUROC on BigGAN (0.937$\rightarrow$0.554), ADM
 (0.719$\rightarrow$0.492), and GLIDE (0.896$\rightarrow$0.413), while resizing
-Synthbuster+ to $512\times512$ leaves AUROC unchanged (0.688$\rightarrow$0.684).
+Synthbuster+ to $512\times512$ leaves CLIP AUROC unchanged (0.688$\rightarrow$0.684).
 
 \begin{figure*}[t]
 \centering
@@ -242,7 +242,7 @@ a post-hoc temperature fit on the untouched 3,000-image calibration split
 generator-disjoint OpenFakeTiny images (\texttt{core\_train} +
 \texttt{core\_validation}) via a label$\times$family stratified 80/20
 fit/calibration split (2,001 fit + 499 calibration), 5-fold $C$ selection, and
-temperature/Platt calibration. Over five seeds, core\_test reaches 0.9592 $\pm$
+temperature scaling. Over five seeds, core\_test reaches 0.9592 $\pm$
 0.0036 AUROC and 0.5836 $\pm$ 0.0339 TPR@1\% (seed-0 artifact: 0.9632 / 0.6108).
 Gains concentrate in represented families (seen 0.9654 $\pm$ 0.0038 vs.\ new
 0.9084 $\pm$ 0.0068). Because it collapses on legacy WildFake (0.6550), it must
