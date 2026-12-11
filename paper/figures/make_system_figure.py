@@ -33,8 +33,8 @@ def box(ax, x, y, w, h, title, lines, color=INK, fill=LIGHT, dashed=False):
         (x, y),
         w,
         h,
-        boxstyle="round,pad=0.02,rounding_size=0.06",
-        linewidth=1.2 if not dashed else 1.1,
+        boxstyle="round,pad=0.02,rounding_size=0.08",
+        linewidth=1.3 if not dashed else 1.2,
         edgecolor=color,
         facecolor=fill,
         linestyle="--" if dashed else "-",
@@ -55,11 +55,11 @@ def box(ax, x, y, w, h, title, lines, color=INK, fill=LIGHT, dashed=False):
     for index, line in enumerate(lines):
         ax.text(
             x + w / 2,
-            y + h - 0.36 - index * 0.16,
+            y + h - 0.42 - index * 0.21,
             line,
             ha="center",
             va="top",
-            fontsize=8,
+            fontsize=8.2,
             color=MUTED,
             zorder=3,
         )
@@ -71,8 +71,8 @@ def arrow(ax, start, end, color=MUTED, dashed=False, rad=0.0):
             start,
             end,
             arrowstyle="-|>",
-            mutation_scale=10,
-            linewidth=1.1,
+            mutation_scale=11,
+            linewidth=1.25,
             color=color,
             linestyle="--" if dashed else "-",
             connectionstyle=f"arc3,rad={rad}",
@@ -81,112 +81,158 @@ def arrow(ax, start, end, color=MUTED, dashed=False, rad=0.0):
     )
 
 
+def elbow_arrow(ax, points, color=MUTED, dashed=False):
+    xs = [p[0] for p in points[:-1]]
+    ys = [p[1] for p in points[:-1]]
+    ax.plot(
+        xs,
+        ys,
+        color=color,
+        linewidth=1.25,
+        linestyle="--" if dashed else "-",
+        solid_capstyle="round",
+        zorder=1,
+    )
+    arrow(ax, points[-2], points[-1], color=color, dashed=dashed, rad=0.0)
+
+
 def main() -> None:
-    fig, ax = plt.subplots(figsize=(13.5, 6.2))
+    fig, ax = plt.subplots(figsize=(13.5, 5.8))
     ax.set_xlim(0, 13.5)
-    ax.set_ylim(0, 6.2)
+    ax.set_ylim(0, 5.8)
     ax.axis("off")
 
-    # Input and shared features
-    box(ax, 0.25, 3.35, 2.1, 1.55, "Input", ["JPEG / PNG", "size / pixel checks"])
+    # Input and shared frozen features
+    box(ax, 0.20, 3.65, 2.00, 1.45, "Input", ["JPEG / PNG", "size / pixel checks"])
     box(
         ax,
-        2.75,
-        3.35,
-        2.7,
-        1.55,
+        2.65,
+        3.65,
+        2.65,
+        1.45,
         "Frozen features",
         ["CLIP L10 CLS (768-d)", "DINOv2 mean token (384-d)"],
         BLUE,
     )
-    arrow(ax, (2.35, 4.12), (2.75, 4.12))
+    arrow(ax, (2.22, 4.38), (2.63, 4.38), color=INK)
 
-    # Low-resolution branch
+    # Domain router
     box(
         ax,
-        2.75,
-        1.35,
-        2.7,
-        1.25,
-        "32×32 specialist",
-        ["CIFAKE train split", "max side ≤ 32"],
-        GREEN,
-    )
-    arrow(ax, (1.3, 3.35), (1.3, 2.0), color=GREEN)
-    arrow(ax, (1.3, 2.0), (2.75, 2.0), color=GREEN)
-
-    # Router
-    box(
-        ax,
-        6.0,
-        3.35,
-        2.2,
-        1.55,
+        5.90,
+        3.65,
+        2.25,
+        1.45,
         "Domain router",
-        ["CLIP L10 logit", "legacy vs modern", "±1 band → abstain"],
+        ["CLIP L10 logit", "legacy vs modern", "|logit| ≤ 1 → abstain"],
         RED,
     )
-    arrow(ax, (5.45, 4.12), (6.0, 4.12), color=RED)
+    arrow(ax, (5.32, 4.38), (5.88, 4.38), color=RED)
+    ax.text(5.60, 4.54, "> 32 px", ha="center", va="bottom", fontsize=7.5, color=MUTED)
 
-    # Branches
+    # Legacy & Modern branches
     box(
         ax,
         8.75,
-        4.35,
-        2.15,
-        1.2,
+        4.45,
+        2.10,
+        1.15,
         "Legacy branch",
-        ["CLIP + DINO fusion", "temperature"],
+        ["CLIP + DINO fusion", "temperature scaling"],
         BLUE,
     )
     box(
         ax,
         8.75,
-        2.95,
-        2.15,
-        1.2,
+        3.05,
+        2.10,
+        1.15,
         "Modern branch",
-        ["OpenFakeTiny CLIP", "Platt / target profile"],
+        ["OpenFakeTiny CLIP", "temperature scaling"],
         GREEN,
     )
-    arrow(ax, (8.2, 4.25), (8.75, 4.85), color=BLUE, rad=-0.1)
-    arrow(ax, (8.2, 3.95), (8.75, 3.55), color=GREEN, rad=0.1)
+    arrow(ax, (8.17, 4.60), (8.73, 5.02), color=BLUE, rad=-0.08)
+    arrow(ax, (8.17, 4.15), (8.73, 3.62), color=GREEN, rad=0.08)
 
-    # Decision
+    # Decision box (tall enough to receive all branches cleanly)
     box(
         ax,
-        11.35,
-        3.35,
-        1.9,
-        2.2,
+        11.40,
+        2.65,
+        1.90,
+        2.95,
         "Decision",
-        ["temperature / Platt", "model_score", "calibrated p", "ai / real / abstain"],
+        ["model_score", "calibrated p", "threshold & route", "ai / real / abstain"],
         INK,
         fill="#FFFFFF",
     )
-    arrow(ax, (10.9, 4.9), (11.35, 4.7), color=BLUE)
-    arrow(ax, (10.9, 3.55), (11.35, 3.8), color=GREEN)
-    arrow(ax, (5.45, 1.975), (11.35, 2.3), color=GREEN, rad=-0.12)
+    arrow(ax, (10.87, 5.02), (11.38, 5.02), color=BLUE)
+    arrow(ax, (10.87, 3.62), (11.38, 3.90), color=GREEN)
 
-    # Registered target profile
+    # Registered target profile (optional) -- placed cleanly below Router & Modern branch
     box(
         ax,
-        6.0,
-        0.55,
-        4.7,
-        1.1,
+        5.90,
+        1.55,
+        4.95,
+        1.10,
         "Registered target profile (optional)",
-        ["labelled target sample → branch + Platt + target FPR", "selector: apply / abstain / fallback"],
+        [
+            "labelled target sample → selects best branch + Platt + target FPR",
+            "selector: apply / abstain / fallback",
+        ],
         RED,
         fill="#FFFFFF",
         dashed=True,
     )
-    arrow(ax, (8.35, 1.65), (8.35, 2.95), color=RED, dashed=True)
-    ax.text(8.55, 2.25, "declared or selected", fontsize=7.5, color=RED, rotation=90)
+    arrow(ax, (7.02, 3.63), (7.02, 2.67), color=RED, dashed=True)
+    ax.text(
+        7.14,
+        3.15,
+        "declared or\nauto-selected",
+        ha="left",
+        va="center",
+        fontsize=7.5,
+        color=RED,
+    )
+    elbow_arrow(
+        ax,
+        [(10.87, 2.10), (11.15, 2.10), (11.15, 3.15), (11.38, 3.15)],
+        color=RED,
+        dashed=True,
+    )
 
-    # Legend
-    ax.text(0.25, 0.35, "solid: automatic path", fontsize=8, color=MUTED)
-    ax.text(0.25, 0.12, "dashed: optional registered-domain path", fontsize=8, color=MUTED)
+    # Low-resolution specialist -- placed at bottom-left, elbow routes cleanly underneath to Decision
+    box(
+        ax,
+        2.65,
+        0.45,
+        2.65,
+        1.20,
+        "32×32 specialist",
+        ["CIFAKE train split", "CLIP + DINO (max side ≤ 32)"],
+        GREEN,
+    )
+    arrow(ax, (3.98, 3.63), (3.98, 1.67), color=GREEN)
+    ax.text(
+        4.10,
+        2.65,
+        "max side ≤ 32",
+        ha="left",
+        va="center",
+        fontsize=7.5,
+        color=GREEN,
+    )
+    elbow_arrow(
+        ax,
+        [(5.32, 1.05), (12.35, 1.05), (12.35, 2.63)],
+        color=GREEN,
+        dashed=False,
+    )
+
+    # Legend (cleanly below all boxes)
+    ax.text(0.20, 0.06, "solid: automatic path", fontsize=8.2, color=MUTED)
+    ax.text(2.55, 0.06, "dashed: optional registered-domain path", fontsize=8.2, color=RED)
 
     fig.savefig(HERE / "fig_system_architecture.png", dpi=300, bbox_inches="tight", facecolor="white")
     fig.savefig(HERE / "fig_system_architecture.pdf", bbox_inches="tight", facecolor="white")
