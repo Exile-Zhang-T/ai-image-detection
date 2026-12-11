@@ -46,10 +46,11 @@ def figure_external() -> None:
         ax.set_ylabel(ylabel, color=INK)
         ax.set_title(title, color=INK, fontsize=10, loc="left", pad=8)
         for bar, value in zip(bars, values):
+            label_str = f"{value + 1e-9:.3f}"
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
                 value + ymax * 0.025,
-                f"{value:.3f}",
+                label_str,
                 ha="center",
                 va="bottom",
                 fontsize=8,
@@ -90,8 +91,8 @@ def figure_adaptation() -> None:
     seen = [(0.0, 0.150), (4.0, 0.454), (5.0, 0.508)]
     held = [(0.0, 0.130), (4.0, 0.411), (5.0, 0.470)]
     for points, label, color, marker, offsets in (
-        (seen, "seen generators", BLUE, "o", [(4, 8), (-26, 7), (6, 4)]),
-        (held, "held-out generators", GREEN, "s", [(6, -10), (6, -10), (6, -10)]),
+        (seen, "seen generators", BLUE, "o", [(-12, 22), (-32, 7), (6, 4)]),
+        (held, "held-out generators", GREEN, "s", [(6, -11), (6, -11), (6, -11)]),
     ):
         xs = [p[0] for p in points]
         ys = [100 * p[1] for p in points]
